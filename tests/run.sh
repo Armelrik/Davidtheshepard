@@ -10,3 +10,4 @@ GODOT="${GODOT:-godot}"
 "$GODOT" --headless --path . --script res://tests/world_scene.gd
 "$GODOT" --headless --path . --fixed-fps 60 --script res://tests/flock_steering.gd
 "$GODOT" --headless --path . --fixed-fps 60 --script res://tests/camera_controller.gd
+"$GODOT" --headless --path . --script res://tests/mobile_controls.gd

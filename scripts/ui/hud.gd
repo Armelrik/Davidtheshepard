@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+const MobileControls = preload("res://scripts/ui/mobile_controls.gd")
+
 var title_label: Label
 var hint_label: Label
 var counter_label: Label
@@ -57,6 +59,8 @@ func _ready() -> void:
 	controls.add_child(control_rows)
 	control_rows.add_child(label("ZQSD / WASD / flèches : marcher   •   E / ESPACE : appeler   •   R : recommencer", 15))
 	control_rows.add_child(label("Clic droit + souris : tourner   •   Molette : zoom   •   C : recentrer au nord", 15))
+	if MobileControls.enabled():
+		controls.hide()
 	ending = panel(Color("#203b2bf5"))
 	root.add_child(ending)
 	ending.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
@@ -71,7 +75,7 @@ func _ready() -> void:
 		["Tu as ramené les dix brebis.", 21],
 		["La fidélité se vit dans les petites choses.", 17],
 		["Inspiré de 1 Samuel 16–17 et Luc 16:10.", 15],
-		["R pour recommencer", 17],
+		["Rejouer" if MobileControls.enabled() else "R pour recommencer", 17],
 	]:
 		var line := label(item[0], item[1])
 		line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -80,7 +84,7 @@ func _ready() -> void:
 
 func refresh(title: String, hint: String, recruited: int, direction: String, complete: bool) -> void:
 	title_label.text = title
-	hint_label.text = hint
+	hint_label.text = hint.replace("E ou ESPACE", "Appeler").replace("avec E.", "avec Appeler.").replace("R pour recommencer", "Rejouer") if MobileControls.enabled() else hint
 	counter_label.text = "Brebis : %d / 10" % recruited
 	direction_label.text = direction
 	ending.visible = complete
