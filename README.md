@@ -1,0 +1,49 @@
+# David le Berger — Melrik Studio
+**Starter Kit 0.1.0 · prototype 3D original · Godot 4.8 · GDScript**
+
+Un jeu d'aventure biblique familial : apprendre la fidélité à travers le soin d'un troupeau. Le premier chapitre est une fiction pédagogique inspirée de 1 Samuel 16–17 ; il ne prétend pas reconstituer des événements bibliques précis.
+
+## Démarrage en 3 minutes
+1. Décompresser l'archive dans un dossier de travail. Ne pas importer le ZIP directement si le projet est déjà extrait.
+2. Ouvrir Godot 4.8 (édition standard, pas besoin de .NET). Dans le gestionnaire de projets : **Importer** → choisir `project.godot` → Importer et modifier.
+3. Appuyer sur **F5** (ou le bouton ▶). La scène principale est `scenes/world/chapter_one.tscn`.
+4. Se déplacer par ZQSD, WASD ou flèches ; E ou Espace appelle les brebis à proximité ; R recommence.
+5. Suivre le repère doré et les indications du HUD : rassembler neuf brebis, pâturage, eau, retrouver la dixième, retour à l'enclos. Le marqueur et la distance indiquent chaque destination. Attendre les brebis si elles sont en retard.
+
+Aucun modèle externe ni téléchargement d'asset n'est requis. Les graphismes sont des primitives low-poly générées par code ; le rendu est un **prototype**, pas la direction artistique finale. PC d'abord, mobile plus tard. Aucun compte, réseau, plugin ou dépendance d'exécution.
+
+## Tests locaux
+Linux/macOS (adapter le chemin au binaire) : `GODOT=/chemin/vers/godot bash tests/run.sh`.
+Windows PowerShell (adapter le chemin) :
+```powershell
+$godot = "C:\Godot\Godot_v4.8-stable_win64_console.exe"
+& $godot --headless --path . --editor --import --quit
+& $godot --headless --path . --quit-after 120
+& $godot --headless --path . --script res://tests/smoke.gd
+& $godot --headless --path . --fixed-fps 60 --script res://tests/playthrough.gd
+```
+Le script sort avec le code 1 si un contrôle échoue. Vérifier aussi l'absence de SCRIPT ERROR dans les logs. Voir `docs/VALIDATION.md` pour ce qui a réellement été testé.
+
+## Production avec agents
+- `AGENTS.md` : règles communes et zones de propriété.
+- `docs/GAME_DESIGN.md` : vision, narration, mécaniques, progression.
+- `docs/ARCHITECTURE.md` : scènes, API, collisions, conventions.
+- `docs/BIBLE_REFERENCES.md` : distinction Texte / extrapolation et garde-fous.
+- `docs/AGENT_PROMPTS.md` : huit briefs prêts à lancer.
+- `docs/BACKLOG.md` et `docs/tickets/` : trente tickets indépendants, dépendances, critères.
+- `.github/workflows/godot-ci.yml` : pipeline d'import et tests.
+- `.github/pull_request_template.md` : validation humaine avant fusion.
+
+## GitHub
+Dépôt identifié : https://github.com/Armelrik/Davidtheshepard
+Si le dépôt est vide, le cloner puis copier **le contenu** de ce dossier dans le clone (hors .godot). Vérifier que le dépôt est privé si le projet n'est pas destiné à une publication ouverte. Puis :
+```bash
+git add .
+git commit -m "chore: initialize David le Berger starter kit"
+git push -u origin main
+```
+Ne pas écraser un dépôt existant ; créer une branche dédiée si du code est présent.
+Pour chaque ticket : branche `feat/<id>-<slug>`, tests locaux, PR, revue agent QA, test humain, fusion par Armel. Les huit rôles sont des responsabilités, pas huit tâches obligatoirement concurrentes.
+
+## Propriété et assets
+Pas de licence open source supposée ; le propriétaire décidera de la licence et des conditions de diffusion. Aucun actif tiers intégré. Tenir un registre des sources/licences avant toute intégration (`assets/README.md`).
