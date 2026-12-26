@@ -52,8 +52,11 @@ func _ready() -> void:
 	root.add_child(controls)
 	controls.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 	controls.offset_left = 22
-	controls.offset_top = -76
-	controls.add_child(label("ZQSD / WASD / flèches : marcher   •   E / ESPACE : appeler   •   R : recommencer", 15))
+	controls.offset_top = -98
+	var control_rows := VBoxContainer.new()
+	controls.add_child(control_rows)
+	control_rows.add_child(label("ZQSD / WASD / flèches : marcher   •   E / ESPACE : appeler   •   R : recommencer", 15))
+	control_rows.add_child(label("Clic droit + souris : tourner   •   Molette : zoom   •   C : recentrer au nord", 15))
 	ending = panel(Color("#203b2bf5"))
 	root.add_child(ending)
 	ending.set_anchors_and_offsets_preset(Control.PRESET_CENTER)

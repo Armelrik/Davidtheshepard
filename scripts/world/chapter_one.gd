@@ -4,6 +4,7 @@ const Geometry = preload("res://scripts/world/geometry.gd")
 const Controls = preload("res://scripts/core/controls.gd")
 const State = preload("res://scripts/core/chapter_state.gd")
 const PlayerScene = preload("res://scenes/player/player.tscn")
+const CameraController = preload("res://scripts/player/camera_controller.gd")
 const SheepScene = preload("res://scenes/animals/sheep.tscn")
 const HUDScene = preload("res://scenes/ui/hud.tscn")
 const WorldScene = preload("res://scenes/world/world_map.tscn")
@@ -34,10 +35,11 @@ func _ready() -> void:
 		animal.position = (PEN + Vector3(cos(angle) * 5.2, 0.1, sin(angle) * 5.2)) if id < 9 else LOST + Vector3(0, 0.1, 0)
 		add_child(animal)
 		sheep.append(animal)
-	camera = Camera3D.new()
+	camera = CameraController.new()
 	add_child(camera)
 	camera.current = true
-	camera.fov = 52.0
+	camera.set_target(player)
+	# First collision query happens on the physics tick, when the space is ready.
 	camera.position = player.position + Vector3(0, 10.5, 14)
 	camera.look_at(player.position + Vector3(0, 0.9, 0))
 	hud = HUDScene.instantiate()
@@ -89,8 +91,8 @@ func refresh_hud() -> void:
 		beacon.visible = state.stage not in [State.Stage.GATHER, State.Stage.COMPLETE]
 
 func _physics_process(delta: float) -> void:
-	camera.position = camera.position.lerp(player.global_position + Vector3(0, 10.5, 14), minf(delta * 6.0, 1.0))
-	camera.look_at(player.global_position + Vector3(0, 0.9, 0))
+	camera.update_follow(delta)
+	player.view_yaw = camera.yaw
 	advance_objective()
 	refresh_hud()
 	if Input.is_action_just_pressed("restart"):

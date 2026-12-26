@@ -3,17 +3,19 @@ extends CharacterBody3D
 signal flock_called(origin: Vector3)
 
 @export var speed := 6.5
+var view_yaw := 0.0
 @onready var visual: Node3D = $Visual
 
 func _physics_process(delta: float) -> void:
 	var direction := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-	velocity.x = direction.x * speed
-	velocity.z = direction.y * speed
+	var world_direction := Vector3(direction.x, 0.0, direction.y).rotated(Vector3.UP, view_yaw)
+	velocity.x = world_direction.x * speed
+	velocity.z = world_direction.z * speed
 	velocity.y = 0.0 if is_on_floor() else velocity.y - 20.0 * delta
 	move_and_slide()
 
 	if direction.length() > 0.01:
-		var target := atan2(-direction.x, -direction.y)
+		var target := atan2(-world_direction.x, -world_direction.z)
 		visual.rotation.y = lerp_angle(visual.rotation.y, target, 1.0 - exp(-12.0 * delta))
 
 	var actual := get_real_velocity()
