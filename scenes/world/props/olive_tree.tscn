@@ -1,0 +1,117 @@
+[gd_scene load_steps=14 format=3]
+
+[sub_resource type="StandardMaterial3D" id="mat_Trunk"]
+resource_name = "Trunk"
+albedo_color = Color(0.41961, 0.31373, 0.22353, 1)
+roughness = 1.0
+
+[sub_resource type="CylinderMesh" id="mesh_Trunk"]
+material = SubResource("mat_Trunk")
+top_radius = 0.2
+bottom_radius = 0.34
+height = 2.6
+radial_segments = 7
+
+[sub_resource type="StandardMaterial3D" id="mat_BranchLeft"]
+resource_name = "BranchLeft"
+albedo_color = Color(0.47843, 0.36471, 0.25098, 1)
+roughness = 1.0
+
+[sub_resource type="CylinderMesh" id="mesh_BranchLeft"]
+material = SubResource("mat_BranchLeft")
+top_radius = 0.11
+bottom_radius = 0.2
+height = 1.25
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="mesh_BranchRight"]
+material = SubResource("mat_BranchLeft")
+top_radius = 0.1
+bottom_radius = 0.18
+height = 1.2
+radial_segments = 6
+
+[sub_resource type="StandardMaterial3D" id="mat_CrownWest"]
+resource_name = "CrownWest"
+albedo_color = Color(0.34118, 0.44706, 0.27843, 1)
+roughness = 1.0
+
+[sub_resource type="SphereMesh" id="mesh_CrownWest"]
+material = SubResource("mat_CrownWest")
+radius = 0.5
+height = 1.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="mat_CrownEast"]
+resource_name = "CrownEast"
+albedo_color = Color(0.44314, 0.52549, 0.31373, 1)
+roughness = 1.0
+
+[sub_resource type="SphereMesh" id="mesh_CrownEast"]
+material = SubResource("mat_CrownEast")
+radius = 0.5
+height = 1.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="mat_CrownTop"]
+resource_name = "CrownTop"
+albedo_color = Color(0.5098, 0.58824, 0.36471, 1)
+roughness = 1.0
+
+[sub_resource type="SphereMesh" id="mesh_CrownTop"]
+material = SubResource("mat_CrownTop")
+radius = 0.5
+height = 1.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="mat_CrownNorth"]
+resource_name = "CrownNorth"
+albedo_color = Color(0.28235, 0.39216, 0.24706, 1)
+roughness = 1.0
+
+[sub_resource type="SphereMesh" id="mesh_CrownNorth"]
+material = SubResource("mat_CrownNorth")
+radius = 0.5
+height = 1.0
+radial_segments = 8
+rings = 4
+
+[node name="OliveTree" type="Node3D"]
+
+[node name="Trunk" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.3, 0)
+rotation = Vector3(0, 0, -0.07)
+mesh = SubResource("mesh_Trunk")
+
+[node name="BranchLeft" type="MeshInstance3D" parent="."]
+position = Vector3(-0.5, 2.02, 0)
+rotation = Vector3(0, 0, -0.75)
+mesh = SubResource("mesh_BranchLeft")
+
+[node name="BranchRight" type="MeshInstance3D" parent="."]
+position = Vector3(0.45, 2.18, 0.05)
+rotation = Vector3(0.18, 0, 0.65)
+mesh = SubResource("mesh_BranchRight")
+
+[node name="CrownWest" type="MeshInstance3D" parent="."]
+position = Vector3(-0.72, 2.78, 0)
+scale = Vector3(2.55, 1.72, 2.4)
+mesh = SubResource("mesh_CrownWest")
+
+[node name="CrownEast" type="MeshInstance3D" parent="."]
+position = Vector3(0.82, 2.92, -0.1)
+scale = Vector3(2.78, 1.84, 2.42)
+mesh = SubResource("mesh_CrownEast")
+
+[node name="CrownTop" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.54, 0.2)
+scale = Vector3(2.4, 1.75, 2.33)
+mesh = SubResource("mesh_CrownTop")
+
+[node name="CrownNorth" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.9, -0.78)
+scale = Vector3(2.22, 1.5, 1.72)
+mesh = SubResource("mesh_CrownNorth")

@@ -1,0 +1,191 @@
+[gd_scene load_steps=25 format=3]
+
+[sub_resource type="StandardMaterial3D" id="mat_StoneWalls"]
+resource_name = "StoneWalls"
+albedo_color = Color(0.73725, 0.64706, 0.48235, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="mesh_StoneWalls"]
+material = SubResource("mat_StoneWalls")
+size = Vector3(4, 2, 4)
+
+[sub_resource type="BoxShape3D" id="collision_SolidShelter"]
+size = Vector3(4, 2, 4)
+
+[sub_resource type="StandardMaterial3D" id="mat_DoorFrame"]
+resource_name = "DoorFrame"
+albedo_color = Color(0.53725, 0.43922, 0.3098, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="mesh_DoorFrame"]
+material = SubResource("mat_DoorFrame")
+size = Vector3(1.18, 1.58, 0.075)
+
+[sub_resource type="StandardMaterial3D" id="mat_Door"]
+resource_name = "Door"
+albedo_color = Color(0.4, 0.30196, 0.21961, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="mesh_Door"]
+material = SubResource("mat_Door")
+size = Vector3(0.86, 1.42, 0.09)
+
+[sub_resource type="StandardMaterial3D" id="mat_DoorPlank1"]
+resource_name = "DoorPlank1"
+albedo_color = Color(0.47451, 0.3451, 0.23137, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="mesh_DoorPlank1"]
+material = SubResource("mat_DoorPlank1")
+size = Vector3(0.23, 1.35, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="mat_Lintel"]
+resource_name = "Lintel"
+albedo_color = Color(0.83922, 0.73333, 0.54902, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="mesh_Lintel"]
+material = SubResource("mat_Lintel")
+size = Vector3(1.34, 0.19, 0.15)
+
+[sub_resource type="StandardMaterial3D" id="mat_Window"]
+resource_name = "Window"
+albedo_color = Color(0.34118, 0.30588, 0.25098, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="mesh_Window"]
+material = SubResource("mat_Window")
+size = Vector3(0.53, 0.5, 0.07)
+
+[sub_resource type="BoxMesh" id="mesh_WindowLintel"]
+material = SubResource("mat_Lintel")
+size = Vector3(0.67, 0.13, 0.13)
+
+[sub_resource type="StandardMaterial3D" id="mat_FacadeStone1"]
+resource_name = "FacadeStone1"
+albedo_color = Color(0.80784, 0.72941, 0.56471, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="mesh_FacadeStone1"]
+material = SubResource("mat_FacadeStone1")
+size = Vector3(0.6, 0.17, 0.07)
+
+[sub_resource type="StandardMaterial3D" id="mat_RoofLeft"]
+resource_name = "RoofLeft"
+albedo_color = Color(0.6, 0.40784, 0.27451, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="mesh_RoofLeft"]
+material = SubResource("mat_RoofLeft")
+size = Vector3(2.41, 0.23, 4.52)
+
+[sub_resource type="StandardMaterial3D" id="mat_RoofRight"]
+resource_name = "RoofRight"
+albedo_color = Color(0.69804, 0.5098, 0.33333, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="mesh_RoofRight"]
+material = SubResource("mat_RoofRight")
+size = Vector3(2.41, 0.23, 4.52)
+
+[sub_resource type="StandardMaterial3D" id="mat_Ridge"]
+resource_name = "Ridge"
+albedo_color = Color(0.47451, 0.34118, 0.22353, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="mesh_Ridge"]
+material = SubResource("mat_Ridge")
+size = Vector3(0.3, 0.18, 4.6)
+
+[sub_resource type="StandardMaterial3D" id="mat_Threshold"]
+resource_name = "Threshold"
+albedo_color = Color(0.67843, 0.6, 0.46275, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="mesh_Threshold"]
+material = SubResource("mat_Threshold")
+size = Vector3(1.42, 0.24, 0.63)
+
+[node name="ShepherdShelter" type="Node3D"]
+
+[node name="StoneWalls" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1, 0)
+mesh = SubResource("mesh_StoneWalls")
+
+[node name="SolidShelter" type="StaticBody3D" parent="."]
+position = Vector3(0, 1, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SolidShelter"]
+shape = SubResource("collision_SolidShelter")
+
+[node name="DoorFrame" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.79, 2.025)
+mesh = SubResource("mesh_DoorFrame")
+
+[node name="Door" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.73, 2.074)
+mesh = SubResource("mesh_Door")
+
+[node name="DoorPlank1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.29, 0.72, 2.13)
+mesh = SubResource("mesh_DoorPlank1")
+
+[node name="DoorPlank2" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.72, 2.13)
+mesh = SubResource("mesh_DoorPlank1")
+
+[node name="DoorPlank3" type="MeshInstance3D" parent="."]
+position = Vector3(0.29, 0.72, 2.13)
+mesh = SubResource("mesh_DoorPlank1")
+
+[node name="Lintel" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.61, 2.08)
+mesh = SubResource("mesh_Lintel")
+
+[node name="Window" type="MeshInstance3D" parent="."]
+position = Vector3(1.25, 1.22, 2.045)
+mesh = SubResource("mesh_Window")
+
+[node name="WindowLintel" type="MeshInstance3D" parent="."]
+position = Vector3(1.25, 1.53, 2.06)
+mesh = SubResource("mesh_WindowLintel")
+
+[node name="FacadeStone1" type="MeshInstance3D" parent="."]
+position = Vector3(-1.35, 0.33, 2.03)
+mesh = SubResource("mesh_FacadeStone1")
+
+[node name="FacadeStone2" type="MeshInstance3D" parent="."]
+position = Vector3(-1.42, 1.12, 2.03)
+mesh = SubResource("mesh_FacadeStone1")
+
+[node name="FacadeStone3" type="MeshInstance3D" parent="."]
+position = Vector3(-0.7, 1.82, 2.03)
+mesh = SubResource("mesh_FacadeStone1")
+
+[node name="FacadeStone4" type="MeshInstance3D" parent="."]
+position = Vector3(1.25, 0.39, 2.03)
+mesh = SubResource("mesh_FacadeStone1")
+
+[node name="FacadeStone5" type="MeshInstance3D" parent="."]
+position = Vector3(1.37, 1.8, 2.03)
+mesh = SubResource("mesh_FacadeStone1")
+
+[node name="RoofLeft" type="MeshInstance3D" parent="."]
+position = Vector3(-1.08, 2.32, 0)
+rotation = Vector3(0, 0, 0.24)
+mesh = SubResource("mesh_RoofLeft")
+
+[node name="RoofRight" type="MeshInstance3D" parent="."]
+position = Vector3(1.08, 2.32, 0)
+rotation = Vector3(0, 0, -0.24)
+mesh = SubResource("mesh_RoofRight")
+
+[node name="Ridge" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.64, 0)
+mesh = SubResource("mesh_Ridge")
+
+[node name="Threshold" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.12, 2.26)
+mesh = SubResource("mesh_Threshold")
