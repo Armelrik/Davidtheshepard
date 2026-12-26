@@ -1,0 +1,56 @@
+[gd_scene load_steps=7 format=3]
+
+[sub_resource type="StandardMaterial3D" id="mat_MainStone"]
+resource_name = "MainStone"
+albedo_color = Color(0.61569, 0.57255, 0.48627, 1)
+roughness = 1.0
+
+[sub_resource type="SphereMesh" id="mesh_MainStone"]
+material = SubResource("mat_MainStone")
+radius = 0.5
+height = 1.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="mat_CompanionStone"]
+resource_name = "CompanionStone"
+albedo_color = Color(0.70196, 0.65098, 0.54118, 1)
+roughness = 1.0
+
+[sub_resource type="SphereMesh" id="mesh_CompanionStone"]
+material = SubResource("mat_CompanionStone")
+radius = 0.5
+height = 1.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="mat_SmallStone"]
+resource_name = "SmallStone"
+albedo_color = Color(0.5098, 0.48235, 0.41569, 1)
+roughness = 1.0
+
+[sub_resource type="SphereMesh" id="mesh_SmallStone"]
+material = SubResource("mat_SmallStone")
+radius = 0.5
+height = 1.0
+radial_segments = 8
+rings = 4
+
+[node name="StoneCluster" type="Node3D"]
+
+[node name="MainStone" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.43, 0)
+rotation = Vector3(0, 0.35, -0.1)
+scale = Vector3(1.6, 0.89, 1.13)
+mesh = SubResource("mesh_MainStone")
+
+[node name="CompanionStone" type="MeshInstance3D" parent="."]
+position = Vector3(0.79, 0.25, 0.22)
+rotation = Vector3(0, -0.5, 0.1)
+scale = Vector3(0.94, 0.54, 0.73)
+mesh = SubResource("mesh_CompanionStone")
+
+[node name="SmallStone" type="MeshInstance3D" parent="."]
+position = Vector3(-0.68, 0.17, -0.28)
+scale = Vector3(0.65, 0.39, 0.61)
+mesh = SubResource("mesh_SmallStone")

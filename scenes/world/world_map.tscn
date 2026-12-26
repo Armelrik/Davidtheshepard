@@ -1,0 +1,980 @@
+[gd_scene load_steps=52 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/pen.tscn" id="scene_pen"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/pasture.tscn" id="scene_pasture"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/water.tscn" id="scene_water"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/lost_sheep.tscn" id="scene_lost_sheep"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/props/olive_tree.tscn" id="scene_olive_tree"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/props/stone_cluster.tscn" id="scene_stone_cluster"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/props/grass_tuft.tscn" id="scene_grass_tuft"]
+
+[sub_resource type="ProceduralSkyMaterial" id="sky_material"]
+sky_top_color = Color(0.44706, 0.62353, 0.72941, 1)
+sky_horizon_color = Color(0.83922, 0.85098, 0.73333, 1)
+ground_bottom_color = Color(0.54118, 0.58824, 0.47059, 1)
+ground_horizon_color = Color(0.83922, 0.85098, 0.73333, 1)
+sun_angle_max = 18.0
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_material")
+
+[sub_resource type="Environment" id="daylight"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.9098, 0.89412, 0.81961, 1)
+ambient_light_energy = 0.65
+
+[sub_resource type="StandardMaterial3D" id="mat_Ground"]
+resource_name = "Ground"
+albedo_color = Color(0.52941, 0.59608, 0.33725, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="mesh_Ground"]
+material = SubResource("mat_Ground")
+size = Vector3(84, 1, 84)
+
+[sub_resource type="BoxShape3D" id="collision_GroundCollision"]
+size = Vector3(84, 1, 84)
+
+[sub_resource type="StandardMaterial3D" id="mat_TerrainPatch1"]
+resource_name = "TerrainPatch1"
+albedo_color = Color(0.56863, 0.62745, 0.37647, 1)
+roughness = 1.0
+
+[sub_resource type="CylinderMesh" id="mesh_TerrainPatch1"]
+material = SubResource("mat_TerrainPatch1")
+top_radius = 10
+bottom_radius = 10
+height = 0.01
+radial_segments = 9
+
+[sub_resource type="StandardMaterial3D" id="mat_TerrainPatch2"]
+resource_name = "TerrainPatch2"
+albedo_color = Color(0.59216, 0.64314, 0.4, 1)
+roughness = 1.0
+
+[sub_resource type="CylinderMesh" id="mesh_TerrainPatch2"]
+material = SubResource("mat_TerrainPatch2")
+top_radius = 10
+bottom_radius = 10
+height = 0.01
+radial_segments = 9
+
+[sub_resource type="StandardMaterial3D" id="mat_TerrainPatch3"]
+resource_name = "TerrainPatch3"
+albedo_color = Color(0.48627, 0.56078, 0.32157, 1)
+roughness = 1.0
+
+[sub_resource type="CylinderMesh" id="mesh_TerrainPatch3"]
+material = SubResource("mat_TerrainPatch3")
+top_radius = 8
+bottom_radius = 8
+height = 0.01
+radial_segments = 9
+
+[sub_resource type="StandardMaterial3D" id="mat_TerrainPatch4"]
+resource_name = "TerrainPatch4"
+albedo_color = Color(0.56078, 0.63922, 0.39608, 1)
+roughness = 1.0
+
+[sub_resource type="CylinderMesh" id="mesh_TerrainPatch4"]
+material = SubResource("mat_TerrainPatch4")
+top_radius = 9
+bottom_radius = 9
+height = 0.01
+radial_segments = 9
+
+[sub_resource type="StandardMaterial3D" id="mat_TerrainPatch5"]
+resource_name = "TerrainPatch5"
+albedo_color = Color(0.50588, 0.58431, 0.32549, 1)
+roughness = 1.0
+
+[sub_resource type="CylinderMesh" id="mesh_TerrainPatch5"]
+material = SubResource("mat_TerrainPatch5")
+top_radius = 7
+bottom_radius = 7
+height = 0.01
+radial_segments = 9
+
+[sub_resource type="StandardMaterial3D" id="mat_TerrainPatch6"]
+resource_name = "TerrainPatch6"
+albedo_color = Color(0.56078, 0.64314, 0.38039, 1)
+roughness = 1.0
+
+[sub_resource type="CylinderMesh" id="mesh_TerrainPatch6"]
+material = SubResource("mat_TerrainPatch6")
+top_radius = 7
+bottom_radius = 7
+height = 0.01
+radial_segments = 9
+
+[sub_resource type="StandardMaterial3D" id="mat_TerrainPatch7"]
+resource_name = "TerrainPatch7"
+albedo_color = Color(0.58431, 0.63137, 0.39216, 1)
+roughness = 1.0
+
+[sub_resource type="CylinderMesh" id="mesh_TerrainPatch7"]
+material = SubResource("mat_TerrainPatch7")
+top_radius = 5
+bottom_radius = 5
+height = 0.01
+radial_segments = 9
+
+[sub_resource type="StandardMaterial3D" id="mat_Segment1"]
+resource_name = "Segment1"
+albedo_color = Color(0.72549, 0.67843, 0.47451, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="mesh_Segment1"]
+material = SubResource("mat_Segment1")
+size = Vector3(2.3, 0.012, 6.14332)
+
+[sub_resource type="BoxMesh" id="mesh_Segment2"]
+material = SubResource("mat_Segment1")
+size = Vector3(2.3, 0.012, 7.26863)
+
+[sub_resource type="BoxMesh" id="mesh_Segment3"]
+material = SubResource("mat_Segment1")
+size = Vector3(2.3, 0.012, 5.22902)
+
+[sub_resource type="CylinderMesh" id="mesh_Bend1"]
+material = SubResource("mat_Segment1")
+top_radius = 1.219
+bottom_radius = 1.219
+height = 0.012
+radial_segments = 14
+
+[sub_resource type="BoxMesh" id="mesh_Segment12"]
+material = SubResource("mat_Segment1")
+size = Vector3(2.1, 0.012, 7.31053)
+
+[sub_resource type="BoxMesh" id="mesh_Segment22"]
+material = SubResource("mat_Segment1")
+size = Vector3(2.1, 0.012, 5.5531)
+
+[sub_resource type="BoxMesh" id="mesh_Segment32"]
+material = SubResource("mat_Segment1")
+size = Vector3(2.1, 0.012, 5.15494)
+
+[sub_resource type="CylinderMesh" id="mesh_Bend12"]
+material = SubResource("mat_Segment1")
+top_radius = 1.113
+bottom_radius = 1.113
+height = 0.012
+radial_segments = 14
+
+[sub_resource type="BoxMesh" id="mesh_Segment13"]
+material = SubResource("mat_Segment1")
+size = Vector3(2.1, 0.012, 7.20107)
+
+[sub_resource type="BoxMesh" id="mesh_Segment23"]
+material = SubResource("mat_Segment1")
+size = Vector3(2.1, 0.012, 8.19226)
+
+[sub_resource type="BoxMesh" id="mesh_Segment33"]
+material = SubResource("mat_Segment1")
+size = Vector3(2.1, 0.012, 6.21276)
+
+[sub_resource type="BoxMesh" id="mesh_Segment24"]
+material = SubResource("mat_Segment1")
+size = Vector3(2.1, 0.012, 7.74577)
+
+[sub_resource type="BoxMesh" id="mesh_Segment34"]
+material = SubResource("mat_Segment1")
+size = Vector3(2.1, 0.012, 6.45456)
+
+[sub_resource type="CylinderMesh" id="mesh_Crossroads"]
+material = SubResource("mat_Segment1")
+top_radius = 2.6
+bottom_radius = 2.6
+height = 0.013
+radial_segments = 16
+
+[sub_resource type="BoxShape3D" id="collision_WestCollision"]
+size = Vector3(1, 2, 84)
+
+[sub_resource type="StandardMaterial3D" id="mat_WestRidge"]
+resource_name = "WestRidge"
+albedo_color = Color(0.53725, 0.52549, 0.42353, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="mesh_WestRidge"]
+material = SubResource("mat_WestRidge")
+size = Vector3(1, 0.5, 84)
+
+[sub_resource type="BoxShape3D" id="collision_NorthCollision"]
+size = Vector3(84, 2, 1)
+
+[sub_resource type="BoxMesh" id="mesh_NorthRidge"]
+material = SubResource("mat_WestRidge")
+size = Vector3(84, 0.5, 1)
+
+[sub_resource type="StandardMaterial3D" id="mat_Hill1"]
+resource_name = "Hill1"
+albedo_color = Color(0.48235, 0.5451, 0.40784, 1)
+roughness = 1.0
+
+[sub_resource type="SphereMesh" id="mesh_Hill1"]
+material = SubResource("mat_Hill1")
+radius = 0.5
+height = 1.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="mat_Hill2"]
+resource_name = "Hill2"
+albedo_color = Color(0.53725, 0.58431, 0.4549, 1)
+roughness = 1.0
+
+[sub_resource type="SphereMesh" id="mesh_Hill2"]
+material = SubResource("mat_Hill2")
+radius = 0.5
+height = 1.0
+radial_segments = 8
+rings = 4
+
+[node name="WorldMap" type="Node3D"]
+
+[node name="Lighting" type="Node3D" parent="."]
+
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Lighting"]
+environment = SubResource("daylight")
+
+[node name="Sun" type="DirectionalLight3D" parent="Lighting"]
+rotation = Vector3(-0.90757, -0.69813, 0)
+light_color = Color(1, 0.9451, 0.8, 1)
+light_energy = 1.3
+shadow_enabled = true
+
+[node name="Terrain" type="Node3D" parent="."]
+
+
+[node name="Ground" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(0, -0.5, 0)
+mesh = SubResource("mesh_Ground")
+
+[node name="GroundCollision" type="StaticBody3D" parent="Terrain"]
+position = Vector3(0, -0.5, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain/GroundCollision"]
+shape = SubResource("collision_GroundCollision")
+
+[node name="TerrainPatch1" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(-28, 0.005, 23)
+mesh = SubResource("mesh_TerrainPatch1")
+
+[node name="TerrainPatch2" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(24, 0.005, 22)
+mesh = SubResource("mesh_TerrainPatch2")
+
+[node name="TerrainPatch3" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(-24, 0.005, -24)
+mesh = SubResource("mesh_TerrainPatch3")
+
+[node name="TerrainPatch4" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(27, 0.005, -25)
+mesh = SubResource("mesh_TerrainPatch4")
+
+[node name="TerrainPatch5" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(-15, 0.005, 8)
+mesh = SubResource("mesh_TerrainPatch5")
+
+[node name="TerrainPatch6" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(12, 0.005, -5)
+mesh = SubResource("mesh_TerrainPatch6")
+
+[node name="TerrainPatch7" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(11, 0.005, 10)
+mesh = SubResource("mesh_TerrainPatch7")
+
+[node name="Paths" type="Node3D" parent="."]
+
+
+[node name="PenRoute" type="Node3D" parent="Paths"]
+
+
+[node name="Segment1" type="MeshInstance3D" parent="Paths/PenRoute"]
+position = Vector3(0.2, 0.019, 15)
+rotation = Vector3(0, 3.07502, 0)
+mesh = SubResource("mesh_Segment1")
+
+[node name="Segment2" type="MeshInstance3D" parent="Paths/PenRoute"]
+position = Vector3(-0.3, 0.019, 8.5)
+rotation = Vector3(0, -2.9442, 0)
+mesh = SubResource("mesh_Segment2")
+
+[node name="Segment3" type="MeshInstance3D" parent="Paths/PenRoute"]
+position = Vector3(-0.5, 0.019, 2.5)
+rotation = Vector3(0, 2.9442, 0)
+mesh = SubResource("mesh_Segment3")
+
+[node name="Bend1" type="MeshInstance3D" parent="Paths/PenRoute"]
+position = Vector3(0.4, 0.02, 12)
+mesh = SubResource("mesh_Bend1")
+
+[node name="Bend2" type="MeshInstance3D" parent="Paths/PenRoute"]
+position = Vector3(-1, 0.02, 5)
+mesh = SubResource("mesh_Bend1")
+
+[node name="PastureRoute" type="Node3D" parent="Paths"]
+
+
+[node name="Segment1" type="MeshInstance3D" parent="Paths/PastureRoute"]
+position = Vector3(0.8, 0.019, -3.5)
+rotation = Vector3(0, 2.91688, 0)
+mesh = SubResource("mesh_Segment12")
+
+[node name="Segment2" type="MeshInstance3D" parent="Paths/PastureRoute"]
+position = Vector3(0.55, 0.019, -9.5)
+rotation = Vector3(0, -2.74396, 0)
+mesh = SubResource("mesh_Segment22")
+
+[node name="Segment3" type="MeshInstance3D" parent="Paths/PastureRoute"]
+position = Vector3(-0.25, 0.019, -14.5)
+rotation = Vector3(0, 3.04192, 0)
+mesh = SubResource("mesh_Segment32")
+
+[node name="Bend1" type="MeshInstance3D" parent="Paths/PastureRoute"]
+position = Vector3(1.6, 0.02, -7)
+mesh = SubResource("mesh_Bend12")
+
+[node name="Bend2" type="MeshInstance3D" parent="Paths/PastureRoute"]
+position = Vector3(-0.5, 0.02, -12)
+mesh = SubResource("mesh_Bend12")
+
+[node name="WaterRoute" type="Node3D" parent="Paths"]
+
+
+[node name="Segment1" type="MeshInstance3D" parent="Paths/WaterRoute"]
+position = Vector3(-3.5, 0.019, 0.5)
+rotation = Vector3(0, -1.4289, 0)
+mesh = SubResource("mesh_Segment13")
+
+[node name="Segment2" type="MeshInstance3D" parent="Paths/WaterRoute"]
+position = Vector3(-10.5, 0.019, -1)
+rotation = Vector3(0, -2.08994, 0)
+mesh = SubResource("mesh_Segment23")
+
+[node name="Segment3" type="MeshInstance3D" parent="Paths/WaterRoute"]
+position = Vector3(-17, 0.019, -3.5)
+rotation = Vector3(0, -1.73595, 0)
+mesh = SubResource("mesh_Segment33")
+
+[node name="Bend1" type="MeshInstance3D" parent="Paths/WaterRoute"]
+position = Vector3(-7, 0.02, 1)
+mesh = SubResource("mesh_Bend12")
+
+[node name="Bend2" type="MeshInstance3D" parent="Paths/WaterRoute"]
+position = Vector3(-14, 0.02, -3)
+mesh = SubResource("mesh_Bend12")
+
+[node name="LostRoute" type="Node3D" parent="Paths"]
+
+
+[node name="Segment1" type="MeshInstance3D" parent="Paths/LostRoute"]
+position = Vector3(4, 0.019, -0.5)
+rotation = Vector3(0, 1.69515, 0)
+mesh = SubResource("mesh_Segment23")
+
+[node name="Segment2" type="MeshInstance3D" parent="Paths/LostRoute"]
+position = Vector3(11.5, 0.019, -2.5)
+rotation = Vector3(0, 1.97569, 0)
+mesh = SubResource("mesh_Segment24")
+
+[node name="Segment3" type="MeshInstance3D" parent="Paths/LostRoute"]
+position = Vector3(18, 0.019, -5)
+rotation = Vector3(0, 1.89255, 0)
+mesh = SubResource("mesh_Segment34")
+
+[node name="Bend1" type="MeshInstance3D" parent="Paths/LostRoute"]
+position = Vector3(8, 0.02, -1)
+mesh = SubResource("mesh_Bend12")
+
+[node name="Bend2" type="MeshInstance3D" parent="Paths/LostRoute"]
+position = Vector3(15, 0.02, -4)
+mesh = SubResource("mesh_Bend12")
+
+[node name="Crossroads" type="MeshInstance3D" parent="Paths"]
+position = Vector3(0, 0.022, 0)
+mesh = SubResource("mesh_Crossroads")
+
+[node name="Boundaries" type="Node3D" parent="."]
+
+
+[node name="WestCollision" type="StaticBody3D" parent="Boundaries"]
+position = Vector3(-42, 1, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Boundaries/WestCollision"]
+shape = SubResource("collision_WestCollision")
+
+[node name="WestRidge" type="MeshInstance3D" parent="Boundaries"]
+position = Vector3(-42, 0.25, 0)
+mesh = SubResource("mesh_WestRidge")
+
+[node name="EastCollision" type="StaticBody3D" parent="Boundaries"]
+position = Vector3(42, 1, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Boundaries/EastCollision"]
+shape = SubResource("collision_WestCollision")
+
+[node name="EastRidge" type="MeshInstance3D" parent="Boundaries"]
+position = Vector3(42, 0.25, 0)
+mesh = SubResource("mesh_WestRidge")
+
+[node name="NorthCollision" type="StaticBody3D" parent="Boundaries"]
+position = Vector3(0, 1, -42)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Boundaries/NorthCollision"]
+shape = SubResource("collision_NorthCollision")
+
+[node name="NorthRidge" type="MeshInstance3D" parent="Boundaries"]
+position = Vector3(0, 0.25, -42)
+mesh = SubResource("mesh_NorthRidge")
+
+[node name="SouthCollision" type="StaticBody3D" parent="Boundaries"]
+position = Vector3(0, 1, 42)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Boundaries/SouthCollision"]
+shape = SubResource("collision_NorthCollision")
+
+[node name="SouthRidge" type="MeshInstance3D" parent="Boundaries"]
+position = Vector3(0, 0.25, 42)
+mesh = SubResource("mesh_NorthRidge")
+
+[node name="Landmarks" type="Node3D" parent="."]
+
+
+[node name="Pen" parent="Landmarks" instance=ExtResource("scene_pen")]
+position = Vector3(0, 0, 25)
+
+[node name="Pasture" parent="Landmarks" instance=ExtResource("scene_pasture")]
+position = Vector3(0, 0, -25)
+
+[node name="Water" parent="Landmarks" instance=ExtResource("scene_water")]
+position = Vector3(-27, 0, -4)
+
+[node name="LostSheep" parent="Landmarks" instance=ExtResource("scene_lost_sheep")]
+position = Vector3(27, 0, -6)
+
+[node name="Scenery" type="Node3D" parent="."]
+
+
+[node name="Trees" type="Node3D" parent="Scenery"]
+
+
+[node name="Olive1" parent="Scenery/Trees" instance=ExtResource("scene_olive_tree")]
+position = Vector3(-31, 0, 29)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1.2, 1.2, 1.2)
+
+[node name="Olive2" parent="Scenery/Trees" instance=ExtResource("scene_olive_tree")]
+position = Vector3(-28, 0, 33)
+rotation = Vector3(0, 0.71, 0)
+scale = Vector3(0.89, 0.89, 0.89)
+
+[node name="Olive3" parent="Scenery/Trees" instance=ExtResource("scene_olive_tree")]
+position = Vector3(-20, 0, 25)
+rotation = Vector3(0, 1.42, 0)
+scale = Vector3(0.75, 0.75, 0.75)
+
+[node name="Olive4" parent="Scenery/Trees" instance=ExtResource("scene_olive_tree")]
+position = Vector3(29, 0, 30)
+rotation = Vector3(0, 2.13, 0)
+scale = Vector3(1.14, 1.14, 1.14)
+
+[node name="Olive5" parent="Scenery/Trees" instance=ExtResource("scene_olive_tree")]
+position = Vector3(34, 0, 22)
+rotation = Vector3(0, 2.84, 0)
+scale = Vector3(0.86, 0.86, 0.86)
+
+[node name="Olive6" parent="Scenery/Trees" instance=ExtResource("scene_olive_tree")]
+position = Vector3(22, 0, 28)
+rotation = Vector3(0, 3.55, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+
+[node name="Olive7" parent="Scenery/Trees" instance=ExtResource("scene_olive_tree")]
+position = Vector3(-34, 0, -29)
+rotation = Vector3(0, 4.26, 0)
+scale = Vector3(1.16, 1.16, 1.16)
+
+[node name="Olive8" parent="Scenery/Trees" instance=ExtResource("scene_olive_tree")]
+position = Vector3(-27, 0, -34)
+rotation = Vector3(0, 4.97, 0)
+scale = Vector3(0.84, 0.84, 0.84)
+
+[node name="Olive9" parent="Scenery/Trees" instance=ExtResource("scene_olive_tree")]
+position = Vector3(-22, 0, -29)
+rotation = Vector3(0, 5.68, 0)
+scale = Vector3(0.72, 0.72, 0.72)
+
+[node name="Olive10" parent="Scenery/Trees" instance=ExtResource("scene_olive_tree")]
+position = Vector3(31, 0, -34)
+rotation = Vector3(0, 6.39, 0)
+scale = Vector3(1.05, 1.05, 1.05)
+
+[node name="Olive11" parent="Scenery/Trees" instance=ExtResource("scene_olive_tree")]
+position = Vector3(35, 0, -25)
+rotation = Vector3(0, 7.1, 0)
+scale = Vector3(0.84, 0.84, 0.84)
+
+[node name="Olive12" parent="Scenery/Trees" instance=ExtResource("scene_olive_tree")]
+position = Vector3(25, 0, -30)
+rotation = Vector3(0, 7.81, 0)
+scale = Vector3(0.74, 0.74, 0.74)
+
+[node name="Olive13" parent="Scenery/Trees" instance=ExtResource("scene_olive_tree")]
+position = Vector3(-15, 0, -11)
+rotation = Vector3(0, 8.52, 0)
+scale = Vector3(0.66, 0.66, 0.66)
+
+[node name="Olive14" parent="Scenery/Trees" instance=ExtResource("scene_olive_tree")]
+position = Vector3(16, 0, 14)
+rotation = Vector3(0, 9.23, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+
+[node name="Rocks" type="Node3D" parent="Scenery"]
+
+
+[node name="Stone1" parent="Scenery/Rocks" instance=ExtResource("scene_stone_cluster")]
+position = Vector3(21.58486, 0, 8.52258)
+rotation = Vector3(0, 0.52829, 0)
+scale = Vector3(0.70484, 0.70484, 0.70484)
+
+[node name="Stone2" parent="Scenery/Rocks" instance=ExtResource("scene_stone_cluster")]
+position = Vector3(21.05477, 0, 18.07713)
+rotation = Vector3(0, 0.11768, 0)
+scale = Vector3(0.66814, 0.66814, 0.66814)
+
+[node name="Stone3" parent="Scenery/Rocks" instance=ExtResource("scene_stone_cluster")]
+position = Vector3(-13.29937, 0, -30.2233)
+rotation = Vector3(0, 1.73693, 0)
+scale = Vector3(0.6522, 0.6522, 0.6522)
+
+[node name="Stone4" parent="Scenery/Rocks" instance=ExtResource("scene_stone_cluster")]
+position = Vector3(9.43262, 0, 33.71518)
+rotation = Vector3(0, -3.12439, 0)
+scale = Vector3(0.62095, 0.62095, 0.62095)
+
+[node name="Stone5" parent="Scenery/Rocks" instance=ExtResource("scene_stone_cluster")]
+position = Vector3(29.68199, 0, 29.08985)
+rotation = Vector3(0, 0.3414, 0)
+scale = Vector3(0.61512, 0.61512, 0.61512)
+
+[node name="Stone6" parent="Scenery/Rocks" instance=ExtResource("scene_stone_cluster")]
+position = Vector3(-20.55093, 0, -15.00579)
+rotation = Vector3(0, 1.9524, 0)
+scale = Vector3(0.60633, 0.60633, 0.60633)
+
+[node name="Stone7" parent="Scenery/Rocks" instance=ExtResource("scene_stone_cluster")]
+position = Vector3(-33.58169, 0, 33.06381)
+rotation = Vector3(0, -2.43849, 0)
+scale = Vector3(0.81163, 0.81163, 0.81163)
+
+[node name="Stone8" parent="Scenery/Rocks" instance=ExtResource("scene_stone_cluster")]
+position = Vector3(12.93271, 0, -12.21748)
+rotation = Vector3(0, 1.26276, 0)
+scale = Vector3(0.65727, 0.65727, 0.65727)
+
+[node name="Stone9" parent="Scenery/Rocks" instance=ExtResource("scene_stone_cluster")]
+position = Vector3(8.52809, 0, -16.08164)
+rotation = Vector3(0, 2.76801, 0)
+scale = Vector3(0.63046, 0.63046, 0.63046)
+
+[node name="Stone10" parent="Scenery/Rocks" instance=ExtResource("scene_stone_cluster")]
+position = Vector3(-26.31685, 0, -25.79034)
+rotation = Vector3(0, -2.09946, 0)
+scale = Vector3(0.97222, 0.97222, 0.97222)
+
+[node name="Stone11" parent="Scenery/Rocks" instance=ExtResource("scene_stone_cluster")]
+position = Vector3(15.20512, 0, 33.14858)
+rotation = Vector3(0, -1.13202, 0)
+scale = Vector3(0.54755, 0.54755, 0.54755)
+
+[node name="Stone12" parent="Scenery/Rocks" instance=ExtResource("scene_stone_cluster")]
+position = Vector3(35.73219, 0, -31.43313)
+rotation = Vector3(0, -1.70319, 0)
+scale = Vector3(0.80328, 0.80328, 0.80328)
+
+[node name="Stone13" parent="Scenery/Rocks" instance=ExtResource("scene_stone_cluster")]
+position = Vector3(-14.63235, 0, 21.07301)
+rotation = Vector3(0, -1.4713, 0)
+scale = Vector3(0.88717, 0.88717, 0.88717)
+
+[node name="Stone14" parent="Scenery/Rocks" instance=ExtResource("scene_stone_cluster")]
+position = Vector3(18.18814, 0, 5.75545)
+rotation = Vector3(0, -0.57806, 0)
+scale = Vector3(1.00802, 1.00802, 1.00802)
+
+[node name="Stone15" parent="Scenery/Rocks" instance=ExtResource("scene_stone_cluster")]
+position = Vector3(18.43707, 0, -34.88339)
+rotation = Vector3(0, -2.9379, 0)
+scale = Vector3(0.54353, 0.54353, 0.54353)
+
+[node name="Stone16" parent="Scenery/Rocks" instance=ExtResource("scene_stone_cluster")]
+position = Vector3(21.64671, 0, 31.13766)
+rotation = Vector3(0, 1.15676, 0)
+scale = Vector3(0.80926, 0.80926, 0.80926)
+
+[node name="Stone17" parent="Scenery/Rocks" instance=ExtResource("scene_stone_cluster")]
+position = Vector3(-28.39079, 0, 27.09447)
+rotation = Vector3(0, 1.02659, 0)
+scale = Vector3(0.55095, 0.55095, 0.55095)
+
+[node name="Stone18" parent="Scenery/Rocks" instance=ExtResource("scene_stone_cluster")]
+position = Vector3(30.28858, 0, -21.37362)
+rotation = Vector3(0, 0.74224, 0)
+scale = Vector3(0.57853, 0.57853, 0.57853)
+
+[node name="Grass" type="Node3D" parent="Scenery"]
+
+
+[node name="Tuft1" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(8.97757, 0, 6.07538)
+rotation = Vector3(0, -1.41116, 0)
+scale = Vector3(1.1264, 1.1264, 1.1264)
+
+[node name="Tuft2" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(29.19629, 0, -27.87868)
+rotation = Vector3(0, -2.322, 0)
+scale = Vector3(0.83829, 0.83829, 0.83829)
+
+[node name="Tuft3" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(-21.19043, 0, -25.28036)
+rotation = Vector3(0, -1.86487, 0)
+scale = Vector3(0.62757, 0.62757, 0.62757)
+
+[node name="Tuft4" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(-18.23991, 0, -26.17267)
+rotation = Vector3(0, 2.30915, 0)
+scale = Vector3(1.20759, 1.20759, 1.20759)
+
+[node name="Tuft5" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(5.55144, 0, 3.42605)
+rotation = Vector3(0, -1.32812, 0)
+scale = Vector3(0.97458, 0.97458, 0.97458)
+
+[node name="Tuft6" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(-25.78246, 0, 17.71257)
+rotation = Vector3(0, -0.11134, 0)
+scale = Vector3(0.76037, 0.76037, 0.76037)
+
+[node name="Tuft7" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(26.59783, 0, 12.79829)
+rotation = Vector3(0, -0.82513, 0)
+scale = Vector3(0.74289, 0.74289, 0.74289)
+
+[node name="Tuft8" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(35.49278, 0, -24.14399)
+rotation = Vector3(0, -1.7627, 0)
+scale = Vector3(0.96747, 0.96747, 0.96747)
+
+[node name="Tuft9" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(-34.14, 0, -16.75394)
+rotation = Vector3(0, 1.84292, 0)
+scale = Vector3(1.19471, 1.19471, 1.19471)
+
+[node name="Tuft10" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(-7.97432, 0, -14.63886)
+rotation = Vector3(0, 0.1974, 0)
+scale = Vector3(0.60648, 0.60648, 0.60648)
+
+[node name="Tuft11" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(11.40711, 0, 20.1553)
+rotation = Vector3(0, -0.0845, 0)
+scale = Vector3(1.013, 1.013, 1.013)
+
+[node name="Tuft12" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(-37.05012, 0, 35.16662)
+rotation = Vector3(0, -1.73633, 0)
+scale = Vector3(0.71132, 0.71132, 0.71132)
+
+[node name="Tuft13" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(15.25727, 0, -22.14486)
+rotation = Vector3(0, 1.68205, 0)
+scale = Vector3(0.82325, 0.82325, 0.82325)
+
+[node name="Tuft14" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(19.29361, 0, 4.2473)
+rotation = Vector3(0, 0.74479, 0)
+scale = Vector3(0.80907, 0.80907, 0.80907)
+
+[node name="Tuft15" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(10.90041, 0, 7.53995)
+rotation = Vector3(0, 3.00861, 0)
+scale = Vector3(0.67598, 0.67598, 0.67598)
+
+[node name="Tuft16" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(17.89297, 0, 29.85889)
+rotation = Vector3(0, -0.63035, 0)
+scale = Vector3(0.87572, 0.87572, 0.87572)
+
+[node name="Tuft17" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(-34.94147, 0, 4.36877)
+rotation = Vector3(0, 2.68742, 0)
+scale = Vector3(0.74159, 0.74159, 0.74159)
+
+[node name="Tuft18" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(-11.55445, 0, 17.02237)
+rotation = Vector3(0, 2.99835, 0)
+scale = Vector3(0.74502, 0.74502, 0.74502)
+
+[node name="Tuft19" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(8.67909, 0, -15.29081)
+rotation = Vector3(0, -0.28819, 0)
+scale = Vector3(1.06606, 1.06606, 1.06606)
+
+[node name="Tuft20" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(9.58885, 0, 13.30441)
+rotation = Vector3(0, 2.87043, 0)
+scale = Vector3(1.19917, 1.19917, 1.19917)
+
+[node name="Tuft21" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(-25.69886, 0, 23.74524)
+rotation = Vector3(0, -2.48718, 0)
+scale = Vector3(0.73383, 0.73383, 0.73383)
+
+[node name="Tuft22" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(8.83977, 0, 37.10802)
+rotation = Vector3(0, -0.17066, 0)
+scale = Vector3(0.87927, 0.87927, 0.87927)
+
+[node name="Tuft23" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(-26.25266, 0, -18.23888)
+rotation = Vector3(0, -2.4433, 0)
+scale = Vector3(0.98345, 0.98345, 0.98345)
+
+[node name="Tuft24" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(23.72193, 0, 7.77101)
+rotation = Vector3(0, 0.7203, 0)
+scale = Vector3(0.71845, 0.71845, 0.71845)
+
+[node name="Tuft25" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(14.68491, 0, 26.99679)
+rotation = Vector3(0, -0.51788, 0)
+scale = Vector3(0.76649, 0.76649, 0.76649)
+
+[node name="Tuft26" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(18.95614, 0, 17.86705)
+rotation = Vector3(0, -0.00394, 0)
+scale = Vector3(0.67968, 0.67968, 0.67968)
+
+[node name="Tuft27" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(-22.50068, 0, -20.07299)
+rotation = Vector3(0, -2.11508, 0)
+scale = Vector3(0.60402, 0.60402, 0.60402)
+
+[node name="Tuft28" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(-31.09952, 0, -37.70549)
+rotation = Vector3(0, -0.87229, 0)
+scale = Vector3(0.82195, 0.82195, 0.82195)
+
+[node name="Tuft29" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(22.01023, 0, 7.44899)
+rotation = Vector3(0, -0.22946, 0)
+scale = Vector3(1.09468, 1.09468, 1.09468)
+
+[node name="Tuft30" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(-19.39702, 0, -26.23155)
+rotation = Vector3(0, 1.90153, 0)
+scale = Vector3(0.74261, 0.74261, 0.74261)
+
+[node name="Tuft31" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(-35.74203, 0, 23.46347)
+rotation = Vector3(0, 2.63883, 0)
+scale = Vector3(0.83984, 0.83984, 0.83984)
+
+[node name="Tuft32" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(14.7836, 0, 17.7037)
+rotation = Vector3(0, -1.12305, 0)
+scale = Vector3(0.87243, 0.87243, 0.87243)
+
+[node name="Tuft33" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(11.18049, 0, -9.73921)
+rotation = Vector3(0, -1.52055, 0)
+scale = Vector3(0.98133, 0.98133, 0.98133)
+
+[node name="Tuft34" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(22.74844, 0, 33.17733)
+rotation = Vector3(0, 1.46624, 0)
+scale = Vector3(1.04534, 1.04534, 1.04534)
+
+[node name="Tuft35" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(-29.74714, 0, 31.68026)
+rotation = Vector3(0, 1.7817, 0)
+scale = Vector3(0.71339, 0.71339, 0.71339)
+
+[node name="Tuft36" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(19.66749, 0, 3.22781)
+rotation = Vector3(0, -1.31205, 0)
+scale = Vector3(0.67987, 0.67987, 0.67987)
+
+[node name="Tuft37" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(-8.2927, 0, -15.92249)
+rotation = Vector3(0, 1.0809, 0)
+scale = Vector3(0.75391, 0.75391, 0.75391)
+
+[node name="Tuft38" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(-11.94291, 0, -31.00781)
+rotation = Vector3(0, 0.31986, 0)
+scale = Vector3(1.11107, 1.11107, 1.11107)
+
+[node name="Tuft39" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(-6.8446, 0, -37.06407)
+rotation = Vector3(0, 0.2933, 0)
+scale = Vector3(0.78101, 0.78101, 0.78101)
+
+[node name="Tuft40" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(14.36034, 0, -24.858)
+rotation = Vector3(0, -1.06895, 0)
+scale = Vector3(1.15936, 1.15936, 1.15936)
+
+[node name="Tuft41" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(12.43628, 0, 37.87458)
+rotation = Vector3(0, 0.78612, 0)
+scale = Vector3(1.17992, 1.17992, 1.17992)
+
+[node name="Tuft42" parent="Scenery/Grass" instance=ExtResource("scene_grass_tuft")]
+position = Vector3(-6.13683, 0, -7.66506)
+rotation = Vector3(0, -3.02176, 0)
+scale = Vector3(1.11859, 1.11859, 1.11859)
+
+[node name="DistantHills" type="Node3D" parent="."]
+
+
+[node name="Hill1" type="MeshInstance3D" parent="DistantHills"]
+position = Vector3(55, 0.3, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(15.65441, 11.49588, 13.60762)
+mesh = SubResource("mesh_Hill1")
+
+[node name="Hill2" type="MeshInstance3D" parent="DistantHills"]
+position = Vector3(57.06339, 0.3, 18.54102)
+rotation = Vector3(0, 0.31416, 0)
+scale = Vector3(16.01752, 7.00736, 15.08553)
+mesh = SubResource("mesh_Hill2")
+
+[node name="Hill3" type="MeshInstance3D" parent="DistantHills"]
+position = Vector3(44.49593, 0.3, 32.32819)
+rotation = Vector3(0, 0.62832, 0)
+scale = Vector3(19.53655, 6.72949, 13.02202)
+mesh = SubResource("mesh_Hill2")
+
+[node name="Hill4" type="MeshInstance3D" parent="DistantHills"]
+position = Vector3(35.26712, 0.3, 48.54102)
+rotation = Vector3(0, 0.94248, 0)
+scale = Vector3(15.79247, 9.09757, 14.99834)
+mesh = SubResource("mesh_Hill1")
+
+[node name="Hill5" type="MeshInstance3D" parent="DistantHills"]
+position = Vector3(16.99593, 0.3, 52.30811)
+rotation = Vector3(0, 1.25664, 0)
+scale = Vector3(15.56222, 10.22174, 13.48466)
+mesh = SubResource("mesh_Hill2")
+
+[node name="Hill6" type="MeshInstance3D" parent="DistantHills"]
+position = Vector3(0, 0.3, 60)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(16.56215, 9.4878, 13.67457)
+mesh = SubResource("mesh_Hill2")
+
+[node name="Hill7" type="MeshInstance3D" parent="DistantHills"]
+position = Vector3(-16.99593, 0.3, 52.30811)
+rotation = Vector3(0, 1.88496, 0)
+scale = Vector3(16.8448, 8.99617, 12.77482)
+mesh = SubResource("mesh_Hill1")
+
+[node name="Hill8" type="MeshInstance3D" parent="DistantHills"]
+position = Vector3(-35.26712, 0.3, 48.54102)
+rotation = Vector3(0, 2.19911, 0)
+scale = Vector3(15.74526, 10.83113, 15.8218)
+mesh = SubResource("mesh_Hill2")
+
+[node name="Hill9" type="MeshInstance3D" parent="DistantHills"]
+position = Vector3(-44.49593, 0.3, 32.32819)
+rotation = Vector3(0, 2.51327, 0)
+scale = Vector3(18.5061, 8.39117, 12.58164)
+mesh = SubResource("mesh_Hill2")
+
+[node name="Hill10" type="MeshInstance3D" parent="DistantHills"]
+position = Vector3(-57.06339, 0.3, 18.54102)
+rotation = Vector3(0, 2.82743, 0)
+scale = Vector3(17.84837, 6.73193, 12.214)
+mesh = SubResource("mesh_Hill1")
+
+[node name="Hill11" type="MeshInstance3D" parent="DistantHills"]
+position = Vector3(-55, 0.3, 0)
+rotation = Vector3(0, 3.14159, 0)
+scale = Vector3(18.42038, 8.85522, 14.75493)
+mesh = SubResource("mesh_Hill2")
+
+[node name="Hill12" type="MeshInstance3D" parent="DistantHills"]
+position = Vector3(-57.06339, 0.3, -18.54102)
+rotation = Vector3(0, 3.45575, 0)
+scale = Vector3(19.9911, 7.8055, 12.77683)
+mesh = SubResource("mesh_Hill2")
+
+[node name="Hill13" type="MeshInstance3D" parent="DistantHills"]
+position = Vector3(-44.49593, 0.3, -32.32819)
+rotation = Vector3(0, 3.76991, 0)
+scale = Vector3(16.21948, 11.04317, 13.39947)
+mesh = SubResource("mesh_Hill1")
+
+[node name="Hill14" type="MeshInstance3D" parent="DistantHills"]
+position = Vector3(-35.26712, 0.3, -48.54102)
+rotation = Vector3(0, 4.08407, 0)
+scale = Vector3(15.9324, 6.74883, 12.7189)
+mesh = SubResource("mesh_Hill2")
+
+[node name="Hill15" type="MeshInstance3D" parent="DistantHills"]
+position = Vector3(-16.99593, 0.3, -52.30811)
+rotation = Vector3(0, 4.39823, 0)
+scale = Vector3(18.2633, 9.6086, 15.01331)
+mesh = SubResource("mesh_Hill2")
+
+[node name="Hill16" type="MeshInstance3D" parent="DistantHills"]
+position = Vector3(0, 0.3, -60)
+rotation = Vector3(0, 4.71239, 0)
+scale = Vector3(15.33942, 7.82569, 13.25457)
+mesh = SubResource("mesh_Hill1")
+
+[node name="Hill17" type="MeshInstance3D" parent="DistantHills"]
+position = Vector3(16.99593, 0.3, -52.30811)
+rotation = Vector3(0, 5.02655, 0)
+scale = Vector3(15.45968, 8.51657, 12.50289)
+mesh = SubResource("mesh_Hill2")
+
+[node name="Hill18" type="MeshInstance3D" parent="DistantHills"]
+position = Vector3(35.26712, 0.3, -48.54102)
+rotation = Vector3(0, 5.34071, 0)
+scale = Vector3(16.59948, 8.51443, 14.5324)
+mesh = SubResource("mesh_Hill2")
+
+[node name="Hill19" type="MeshInstance3D" parent="DistantHills"]
+position = Vector3(44.49593, 0.3, -32.32819)
+rotation = Vector3(0, 5.65487, 0)
+scale = Vector3(19.64811, 11.91988, 13.64616)
+mesh = SubResource("mesh_Hill1")
+
+[node name="Hill20" type="MeshInstance3D" parent="DistantHills"]
+position = Vector3(57.06339, 0.3, -18.54102)
+rotation = Vector3(0, 5.96903, 0)
+scale = Vector3(18.29106, 10.7293, 12.28974)
+mesh = SubResource("mesh_Hill2")
