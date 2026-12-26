@@ -1,0 +1,31 @@
+4.8.stable.official.6b1d9928d
+PASS: Eight sheep cannot pass gather
+PASS: Nine sheep unlock pasture
+PASS: Pasture rejects incomplete flock
+PASS: Pasture rejects player outside zone
+PASS: Pasture -> water
+PASS: Water -> lost
+PASS: Lost requires ten recruits
+PASS: Lost -> return
+PASS: Return rejects missing sheep
+PASS: Return -> complete
+PASS: Completion idempotent
+PASS: World contains ten sheep
+PASS: Flock starts uncalled
+PASS: Controls installed
+PASS: Player stays above ground
+PASS: Actual input moves player north
+PASS: Local call recruits nine, not distant sheep
+PASS: Gather transitions in live scene
+PASS: Live objective at (0.0, 0.0, -25.0)
+PASS: Live objective at (-27.0, 0.0, -4.0)
+PASS: Lost sheep recruited in live scene
+PASS: Live chapter completes
+PASS: Completion panel is visible
+RESULT: 23 checks, 0 failures
+PASS: Initial flock
+PASS: Pasture with flock
+PASS: Water with flock
+PASS: Find tenth sheep
+PASS: Return with ten sheep
+PLAYTHROUGH RESULT: 0 failures

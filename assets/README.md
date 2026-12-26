@@ -1,0 +1,2 @@
+# Assets
+Aucun asset tiers n'est livré. Les meshes, couleurs et décor du prototype sont générés en GDScript. Réserver models/, textures/, animations/, audio/ au fur et à mesure. Chaque actif futur : fichier, auteur, source exacte, licence (incluant usage commercial), attribution exigée, modifications, date et validation. Ne jamais importer un actif dont les droits sont incertains. Ne pas présenter ces placeholders comme modèles finaux.

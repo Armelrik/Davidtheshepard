@@ -1,0 +1,11 @@
+# Références et intégrité biblique
+| Référence | Ce que le passage établit | Usage créatif autorisé |
+|---|---|---|
+| 1 Samuel 16:11–13 | David gardait les brebis lorsqu'il fut appelé ; Samuel l'oint. | Introduire sa responsabilité de berger ; scène d'onction à relire avant production. |
+| 1 Samuel 17:34–37 | David évoque ses expériences de protection du troupeau et sa confiance en Dieu. | Évoquer le courage et le soin ; ne pas inventer le détail d'un incident comme s'il était attesté. |
+| 1 Samuel 16:14–23 | David joue pour Saül. | Un chapitre de service et musique, après validation chronologique. |
+| Luc 16:10 | Jésus enseigne la fidélité dans ce qui est petit. | Réflexion thématique distincte de l'époque de David. |
+| Luc 15:3–7 | Jésus présente la parabole de la brebis perdue. | Thème de chaque brebis qui compte ; ne pas mettre les paroles de Jésus anachroniquement dans la bouche de David. |
+| Jean 10:11–18 | Jésus se présente comme le bon berger. | Épilogue ou carnet de réflexion chrétien, pas assimilation de David à Jésus. |
+
+Les dix brebis, lieux précis et quêtes du prototype sont des inventions pédagogiques, non des détails attestés. Ne pas attribuer à Dieu des promesses inventées ; aucun système de « niveau de foi », ni de guérison garantie par une mécanique. Préférer références et paraphrases explicitement identifiées ; toute citation exacte doit être vérifiée dans une édition autorisée. Armel procède à la validation théologique finale. Les futurs dialogues, choix narratifs et contenus destinés aux enfants requièrent une relecture.
