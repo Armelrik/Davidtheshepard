@@ -1,0 +1,176 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/props/stone_cluster.tscn" id="scene_stone_cluster"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/props/grass_tuft.tscn" id="scene_grass_tuft"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/props/olive_tree.tscn" id="scene_olive_tree"]
+
+[sub_resource type="StandardMaterial3D" id="mat_SandyBank"]
+resource_name = "SandyBank"
+albedo_color = Color(0.77647, 0.69804, 0.54118, 1)
+roughness = 1.0
+
+[sub_resource type="CylinderMesh" id="mesh_SandyBank"]
+material = SubResource("mat_SandyBank")
+top_radius = 6.8
+bottom_radius = 6.8
+height = 0.035
+radial_segments = 22
+
+[sub_resource type="StandardMaterial3D" id="mat_ShallowRim"]
+resource_name = "ShallowRim"
+albedo_color = Color(0.54902, 0.73725, 0.75294, 1)
+roughness = 1.0
+
+[sub_resource type="CylinderMesh" id="mesh_ShallowRim"]
+material = SubResource("mat_ShallowRim")
+top_radius = 5.55
+bottom_radius = 5.55
+height = 0.025
+radial_segments = 22
+
+[sub_resource type="StandardMaterial3D" id="mat_DeepWater"]
+resource_name = "DeepWater"
+albedo_color = Color(0.32941, 0.5451, 0.61569, 1)
+roughness = 1.0
+
+[sub_resource type="CylinderMesh" id="mesh_DeepWater"]
+material = SubResource("mat_DeepWater")
+top_radius = 4.42
+bottom_radius = 4.42
+height = 0.018
+radial_segments = 22
+
+[sub_resource type="StandardMaterial3D" id="mat_Ripple1"]
+resource_name = "Ripple1"
+albedo_color = Color(0.68235, 0.82353, 0.81176, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="mesh_Ripple1"]
+material = SubResource("mat_Ripple1")
+size = Vector3(1.65, 0.009, 0.08)
+
+[sub_resource type="BoxMesh" id="mesh_Ripple2"]
+material = SubResource("mat_Ripple1")
+size = Vector3(1.2, 0.009, 0.08)
+
+[sub_resource type="BoxMesh" id="mesh_Ripple3"]
+material = SubResource("mat_Ripple1")
+size = Vector3(1.9, 0.009, 0.08)
+
+[sub_resource type="BoxMesh" id="mesh_Ripple4"]
+material = SubResource("mat_Ripple1")
+size = Vector3(0.9, 0.009, 0.08)
+
+[sub_resource type="BoxMesh" id="mesh_Ripple5"]
+material = SubResource("mat_Ripple1")
+size = Vector3(0.75, 0.009, 0.08)
+
+[node name="Water" type="Node3D"]
+
+[node name="SandyBank" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.023, 0)
+mesh = SubResource("mesh_SandyBank")
+
+[node name="ShallowRim" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.048, 0)
+mesh = SubResource("mesh_ShallowRim")
+
+[node name="DeepWater" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.069, 0)
+mesh = SubResource("mesh_DeepWater")
+
+[node name="Ripple1" type="MeshInstance3D" parent="."]
+position = Vector3(-1.4, 0.085, -1.7)
+rotation = Vector3(0, -0.18, 0)
+mesh = SubResource("mesh_Ripple1")
+
+[node name="Ripple2" type="MeshInstance3D" parent="."]
+position = Vector3(1.8, 0.085, -1)
+rotation = Vector3(0, 0.1, 0)
+mesh = SubResource("mesh_Ripple2")
+
+[node name="Ripple3" type="MeshInstance3D" parent="."]
+position = Vector3(-0.3, 0.085, 1.6)
+rotation = Vector3(0, -0.18, 0)
+mesh = SubResource("mesh_Ripple3")
+
+[node name="Ripple4" type="MeshInstance3D" parent="."]
+position = Vector3(2, 0.085, 2.2)
+rotation = Vector3(0, 0.1, 0)
+mesh = SubResource("mesh_Ripple4")
+
+[node name="Ripple5" type="MeshInstance3D" parent="."]
+position = Vector3(-2.6, 0.085, 0.5)
+rotation = Vector3(0, -0.18, 0)
+mesh = SubResource("mesh_Ripple5")
+
+[node name="BankStone1" parent="." instance=ExtResource("scene_stone_cluster")]
+position = Vector3(6.29203, 0, -1.27546)
+rotation = Vector3(0, -0.2, 0)
+scale = Vector3(0.52, 0.52, 0.52)
+
+[node name="BankStone2" parent="." instance=ExtResource("scene_stone_cluster")]
+position = Vector3(5.2004, 0, 3.18839)
+rotation = Vector3(0, 0.55, 0)
+scale = Vector3(0.52, 0.52, 0.52)
+
+[node name="BankStone3" parent="." instance=ExtResource("scene_stone_cluster")]
+position = Vector3(2.14581, 0, 6.05078)
+rotation = Vector3(0, 1.23, 0)
+scale = Vector3(0.52, 0.52, 0.52)
+
+[node name="BankStone4" parent="." instance=ExtResource("scene_stone_cluster")]
+position = Vector3(-1.85623, 0, 5.81071)
+rotation = Vector3(0, 1.88, 0)
+scale = Vector3(0.52, 0.52, 0.52)
+
+[node name="BankStone5" parent="." instance=ExtResource("scene_stone_cluster")]
+position = Vector3(-5.06547, 0, 3.94428)
+rotation = Vector3(0, 2.48, 0)
+scale = Vector3(0.52, 0.52, 0.52)
+
+[node name="BankStone6" parent="." instance=ExtResource("scene_stone_cluster")]
+position = Vector3(-6.09897, 0, -0.11228)
+rotation = Vector3(0, 3.16, 0)
+scale = Vector3(0.52, 0.52, 0.52)
+
+[node name="BankStone7" parent="." instance=ExtResource("scene_stone_cluster")]
+position = Vector3(-4.99844, 0, -4.0289)
+rotation = Vector3(0, 3.82, 0)
+scale = Vector3(0.52, 0.52, 0.52)
+
+[node name="BankStone8" parent="." instance=ExtResource("scene_stone_cluster")]
+position = Vector3(-1.04637, 0, -6.00958)
+rotation = Vector3(0, 4.54, 0)
+scale = Vector3(0.52, 0.52, 0.52)
+
+[node name="BankStone9" parent="." instance=ExtResource("scene_stone_cluster")]
+position = Vector3(4.07473, 0, -4.96115)
+rotation = Vector3(0, 5.4, 0)
+scale = Vector3(0.52, 0.52, 0.52)
+
+[node name="Reeds1" parent="." instance=ExtResource("scene_grass_tuft")]
+position = Vector3(-5.3, 0.02, 2.5)
+scale = Vector3(1.3, 1.85, 1.3)
+
+[node name="Reeds2" parent="." instance=ExtResource("scene_grass_tuft")]
+position = Vector3(-4.3, 0.02, 3.7)
+scale = Vector3(1.3, 1.85, 1.3)
+
+[node name="Reeds3" parent="." instance=ExtResource("scene_grass_tuft")]
+position = Vector3(-5.7, 0.02, -1.1)
+scale = Vector3(1.3, 1.85, 1.3)
+
+[node name="Reeds4" parent="." instance=ExtResource("scene_grass_tuft")]
+position = Vector3(4.5, 0.02, 3.1)
+scale = Vector3(1.3, 1.85, 1.3)
+
+[node name="Reeds5" parent="." instance=ExtResource("scene_grass_tuft")]
+position = Vector3(3.1, 0.02, 4.5)
+scale = Vector3(1.3, 1.85, 1.3)
+
+[node name="ShadeTree" parent="." instance=ExtResource("scene_olive_tree")]
+position = Vector3(-7.3, 0, -5.7)
+scale = Vector3(1.05, 1.05, 1.05)

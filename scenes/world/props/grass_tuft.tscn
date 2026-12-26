@@ -1,0 +1,49 @@
+[gd_scene load_steps=6 format=3]
+
+[sub_resource type="StandardMaterial3D" id="mat_Blade1"]
+resource_name = "Blade1"
+albedo_color = Color(0.63529, 0.66667, 0.40392, 1)
+roughness = 1.0
+
+[sub_resource type="CylinderMesh" id="mesh_Blade1"]
+material = SubResource("mat_Blade1")
+top_radius = 0
+bottom_radius = 0.085
+height = 0.44
+radial_segments = 4
+
+[sub_resource type="StandardMaterial3D" id="mat_Blade2"]
+resource_name = "Blade2"
+albedo_color = Color(0.50588, 0.59608, 0.35294, 1)
+roughness = 1.0
+
+[sub_resource type="CylinderMesh" id="mesh_Blade2"]
+material = SubResource("mat_Blade2")
+top_radius = 0
+bottom_radius = 0.085
+height = 0.57
+radial_segments = 4
+
+[sub_resource type="CylinderMesh" id="mesh_Blade3"]
+material = SubResource("mat_Blade1")
+top_radius = 0
+bottom_radius = 0.085
+height = 0.4
+radial_segments = 4
+
+[node name="GrassTuft" type="Node3D"]
+
+[node name="Blade1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.18, 0.22, 0)
+rotation = Vector3(0.12, 0, -0.3)
+mesh = SubResource("mesh_Blade1")
+
+[node name="Blade2" type="MeshInstance3D" parent="."]
+position = Vector3(0.02, 0.285, 0.07)
+rotation = Vector3(0.12, 0, 0.07)
+mesh = SubResource("mesh_Blade2")
+
+[node name="Blade3" type="MeshInstance3D" parent="."]
+position = Vector3(0.18, 0.2, -0.07)
+rotation = Vector3(0.12, 0, 0.42)
+mesh = SubResource("mesh_Blade3")
