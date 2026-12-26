@@ -6,6 +6,7 @@ const State = preload("res://scripts/core/chapter_state.gd")
 const PlayerScene = preload("res://scenes/player/player.tscn")
 const CameraController = preload("res://scripts/player/camera_controller.gd")
 const SheepScene = preload("res://scenes/animals/sheep.tscn")
+const MobileControls = preload("res://scripts/ui/mobile_controls.gd")
 const HUDScene = preload("res://scenes/ui/hud.tscn")
 const WorldScene = preload("res://scenes/world/world_map.tscn")
 const PEN := Vector3(0, 0, 25)
@@ -44,6 +45,13 @@ func _ready() -> void:
 	camera.look_at(player.position + Vector3(0, 0.9, 0))
 	hud = HUDScene.instantiate()
 	add_child(hud)
+	if MobileControls.enabled():
+		var touch_layer := CanvasLayer.new()
+		touch_layer.layer = 2
+		add_child(touch_layer)
+		var touch := MobileControls.new()
+		touch.camera = camera
+		touch_layer.add_child(touch)
 	beacon = Node3D.new()
 	add_child(beacon)
 	Geometry.cylinder(beacon, Vector3(0, 3.5, 0), 0.09, 0.17, 7.0, Color("#f7d56f"), 6)
