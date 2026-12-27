@@ -57,3 +57,11 @@ captures PNG du chapitre (pas de maquette) dans une session Godot graphique :
 `godot --path . --script res://tools/capture_art.gd -- /chemin/absolu/captures`.
 La CI Art preview exporte le jeu Web et tente les captures. Ne publie pas
 automatiquement sur GitHub Pages ; attendre la validation humaine finale.
+
+## Préversion Sprint 4 — le hameau
+Voir [guide de préversion](docs/SPRINT4_PREVIEW.md). La zone de Bethléem
+est optionnelle, à l'est de l'enclos. Le bouton d'action bascule sur Parler
+près d'un villageois. Les conversations sont facultatives et fictives.
+Les tests d'animation et le guide de réception des futurs GLB riggés sont dans
+[PLY-03](docs/validation/rig_adapter.md). Le modèle de David actuel reste
+affiché tant qu'aucune scène animée compatible n'est assignée.

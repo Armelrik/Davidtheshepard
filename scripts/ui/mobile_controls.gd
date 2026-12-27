@@ -9,6 +9,7 @@ var move_finger := -1
 var look_finger := -1
 var action_fingers: Dictionary = {}
 var stick := Vector2.ZERO
+var _talk_available := false
 
 static func enabled() -> bool:
 	return OS.has_feature("web") or OS.has_feature("ios") or OS.has_feature("android") or DisplayServer.is_touchscreen_available()
@@ -39,6 +40,12 @@ func button_centers() -> Dictionary:
 func radius_for(action: String) -> float:
 	return (51.0 if action == "call_flock" else 38.0) * control_scale()
 
+func set_talk_available(available: bool) -> void:
+	if _talk_available == available:
+		return
+	_talk_available = available
+	queue_redraw()
+
 func _draw() -> void:
 	var center := joystick_center()
 	var s := control_scale()
@@ -46,7 +53,7 @@ func _draw() -> void:
 	draw_arc(center, (RADIUS + 13) * s, 0, TAU, 48, Color("#e6d6a5bb"), 2, true)
 	draw_circle(center + stick * RADIUS * s, 30 * s, Color("#d7c68be0"))
 	var font := ThemeDB.fallback_font
-	var names := {"call_flock":"Appeler", "restart":"Rejouer", "reset_camera":"Nord", "zoom_in":"+", "zoom_out":"−"}
+	var names := {"call_flock":"Parler" if _talk_available else "Appeler", "restart":"Rejouer", "reset_camera":"Nord", "zoom_in":"+", "zoom_out":"−"}
 	var centers := button_centers()
 	for action in centers:
 		var pos: Vector2 = centers[action]

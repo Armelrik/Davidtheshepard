@@ -42,3 +42,11 @@ Les états « prototype livré » et « partiel » indiquent le code initial, pa
 3. Quêtes/UI : QST-01, UI-01, puis QST-02/03 ; intégrer AI-03 + WLD-01, playtest QST-05.
 4. Save, polish, audio : CORE-04, WLD-03/04/05, AI-04/05, PLY-05, AUD-01. Dépendances selon tableau.
 5. Validation et version PC : QA-01 → REL-01 ; QA-02 seulement quand les contrôles tactiles sont prêts. QST-04 prépare les chapitres suivants après revue.
+
+## Revue Sprint 4
+WLD-02 : hameau et source enrichis, implémentés pour revue.
+QST-02 : dialogues d'Isaï et de l'artisan, boutons tactiles et clavier,
+implémentés pour revue. PLY-03 : adaptateur de maillages animés, prêt pour
+les modèles à recevoir ; retargeting/validation des actifs réels non réalisés.
+La préversion combinée est distincte de main ; tous les états restent soumis
+à l'approbation humaine.

@@ -1,10 +1,12 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/world/props/stone_cluster.tscn" id="scene_stone_cluster"]
 
 [ext_resource type="PackedScene" path="res://scenes/world/props/grass_tuft.tscn" id="scene_grass_tuft"]
 
 [ext_resource type="PackedScene" path="res://scenes/world/props/olive_tree.tscn" id="scene_olive_tree"]
+
+[ext_resource type="Script" path="res://scripts/world/spring_art.gd" id="spring_art"]
 
 [sub_resource type="StandardMaterial3D" id="mat_SandyBank"]
 resource_name = "SandyBank"
@@ -68,6 +70,7 @@ material = SubResource("mat_Ripple1")
 size = Vector3(0.75, 0.009, 0.08)
 
 [node name="Water" type="Node3D"]
+script = ExtResource("spring_art")
 
 [node name="SandyBank" type="MeshInstance3D" parent="."]
 position = Vector3(0, 0.023, 0)

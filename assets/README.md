@@ -14,3 +14,16 @@ Aucun asset tiers n'est livré. Les meshes, couleurs et décor du prototype sont
 - Pas de licence externe ni d'attribution de tiers ; les droits et conditions de
   diffusion du projet sont à définir par son propriétaire. Validation artistique
   humaine non encore effectuée.
+
+## Sprint 4 — WLD-02 / QST-02 / PLY-03
+
+- Hameau, maisons, puits, étal, jarres et source : géométrie procédurale originale
+  (scènes et scripts world), sans import tiers.
+- Isaï et artisan : prototypes de personnages originaux en primitives, destinés
+  à être remplacés par des modèles riggés approuvés ; dialogues originaux de
+  fiction pédagogique (ressources FR).
+- Le nouveau pilote de modèles riggés n'inclut aucun modèle tiers. Avant tout
+  remplacement, consigner le nom du fichier, auteur, URL et version de licence,
+  autorisations d'usage commercial et de redistribution publique, attribution,
+  modifications, animations, décision d'Armel. Un téléchargement gratuit n'est
+  pas une autorisation de publier le modèle source sur GitHub.

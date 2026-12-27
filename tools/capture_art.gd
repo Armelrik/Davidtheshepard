@@ -45,6 +45,18 @@ func _capture() -> void:
 	flock_visual.rotation.y = 0.0
 	await _view("03_brebis", sheep.global_position + Vector3(1.7, 1.3, -2.7), sheep.global_position + Vector3.UP * 0.6, 30.0)
 	await _view("04_paysage", Vector3(9, 14, 33), Vector3(-7, 1, -24), 66.0)
+	# Preview of the new explorable village and an actual optional conversation.
+	await _view("05_village", Vector3(7, 15, 12), Vector3(25, 1.8, 25), 55.0)
+	await _view("07_source", Vector3(-19, 7, 5), Vector3(-27, 0.2, -4), 52.0)
+	var jesse: Node3D = _chapter.villagers[0]
+	player.global_position = jesse.global_position + Vector3(-1.6, 0.1, 0.4)
+	visual.rotation.y = -PI / 2.0
+	if not jesse.interact(player):
+		push_error("Cannot open village conversation for capture")
+		_capture_failed = true
+	else:
+		await _view("06_dialogue", Vector3(16, 5, 24), Vector3(21, 1.0, 19), 48.0)
+		_chapter.dialogue_presenter.close_dialogue(false)
 	quit(1 if _capture_failed else 0)
 
 func _view(label: String, from: Vector3, to: Vector3, fov: float) -> void:
