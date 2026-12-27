@@ -12,6 +12,8 @@ var title_label: Label
 var message_label: Label
 var resume_button: Button
 var restart_button: Button
+var main_menu_button: Button
+var _confirming_menu := false
 var confirm_restart_button: Button
 var cancel_restart_button: Button
 var _owns_pause := false
@@ -68,12 +70,14 @@ func _ready() -> void:
 	rows.add_child(message_label)
 	resume_button = _make_button("Reprendre")
 	restart_button = _make_button("Recommencer le chapitre")
+	main_menu_button = _make_button("Menu principal")
 	confirm_restart_button = _make_button("Oui, recommencer")
 	cancel_restart_button = _make_button("Annuler")
-	for button in [resume_button, restart_button, confirm_restart_button, cancel_restart_button]:
+	for button in [resume_button, restart_button, main_menu_button, confirm_restart_button, cancel_restart_button]:
 		rows.add_child(button)
 	resume_button.pressed.connect(resume)
 	restart_button.pressed.connect(request_restart)
+	main_menu_button.pressed.connect(request_main_menu)
 	confirm_restart_button.pressed.connect(confirm_restart)
 	cancel_restart_button.pressed.connect(cancel_restart)
 	root_control.resized.connect(_layout)
@@ -107,7 +111,7 @@ func _layout() -> void:
 	var compact := size.y < 500 or size.x < 800
 	title_label.add_theme_font_size_override("font_size", 23 if compact else 28)
 	message_label.add_theme_font_size_override("font_size", 14 if compact else 16)
-	for button in [resume_button, restart_button, confirm_restart_button, cancel_restart_button]:
+	for button in [resume_button, restart_button, main_menu_button, confirm_restart_button, cancel_restart_button]:
 		button.custom_minimum_size.y = 42 if compact else 48
 		button.add_theme_font_size_override("font_size", 16 if compact else 19)
 
@@ -155,6 +159,9 @@ func request_pause() -> void:
 
 func _show_initial_choices() -> void:
 	_confirming_restart = false
+	_confirming_menu = false
+	confirm_restart_button.text = "Oui, recommencer"
+	main_menu_button.visible = is_instance_valid(chapter) and chapter.has_method("return_to_main_menu")
 	title_label.text = "Jeu en pause"
 	message_label.text = "L’aventure reprend là où tu en étais."
 	resume_button.show()
@@ -187,9 +194,19 @@ func request_restart() -> void:
 	message_label.text = "La progression de ce chapitre sera réinitialisée."
 	resume_button.hide()
 	restart_button.hide()
+	main_menu_button.hide()
 	confirm_restart_button.show()
 	cancel_restart_button.show()
 	cancel_restart_button.grab_focus()
+
+func request_main_menu() -> void:
+	if not _owns_pause:
+		return
+	request_restart()
+	_confirming_menu = true
+	title_label.text = "Retour au menu ?"
+	message_label.text = "Les chapitres débloqués sont conservés. Une mission en cours peut être perdue."
+	confirm_restart_button.text = "Oui, retourner au menu"
 
 func cancel_restart() -> void:
 	if not _owns_pause:
@@ -200,7 +217,11 @@ func cancel_restart() -> void:
 func confirm_restart() -> void:
 	if not _owns_pause or not _confirming_restart:
 		return
+	var go_to_menu := _confirming_menu
 	resume()
+	if go_to_menu:
+		chapter.call_deferred("return_to_main_menu")
+		return
 	# New save integration owns the restart semantics; keep the original
 	# reload behavior when that independent module is not installed yet.
 	if is_instance_valid(chapter) and chapter.has_method("restart_chapter"):

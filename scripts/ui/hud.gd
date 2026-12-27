@@ -78,7 +78,7 @@ func _ready() -> void:
 		["Tu as ramené les dix brebis.", 21],
 		["La fidélité se vit dans les petites choses.", 17],
 		["Inspiré de 1 Samuel 16–17 et Luc 16:10.", 15],
-		["Rejouer" if MobileControls.enabled() else "R pour recommencer", 17],
+		["Pause → Menu principal · chapitre 2", 17],
 	]:
 		var line := label(item[0], item[1])
 		line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

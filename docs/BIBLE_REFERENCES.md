@@ -15,3 +15,7 @@ La potière, la voisine et la demande de retrouver un panier sont des éléments
 fictifs. Le service dans les petites choses constitue un rapprochement
 pédagogique avec Luc 16:10 (enseignement de Jésus bien après David), pas
 un épisode biblique ni une parole attribuée à Dieu. Validation humaine requise.
+
+### Chapitres 2 et 3 (Sprint 7, à valider)
+- 1 Samuel 16:11–13 : appel de David et onction par Samuel. Les paroles du père et du frère sont des adaptations imaginées.
+- 1 Samuel 17:17–18 : envoi de David avec des provisions. Le panier interactif et la remise simplifiée illustrent le service ; ce n’est pas une reconstitution détaillée du passage. La chronologie du service auprès de Saül n’est pas représentée dans ce prototype.

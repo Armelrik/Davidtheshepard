@@ -20,6 +20,7 @@ const MAX_OFFSET := 12.0
 @export var routine_initial_wait := INITIAL_WAIT
 var presenter: DialoguePresenter
 var actor: Node3D
+var interaction_enabled := true
 var _visual: Node3D
 var _nameplate: Label3D
 var _prompt: Label3D
@@ -60,6 +61,8 @@ func _ready() -> void:
 				break
 
 func can_interact(candidate: Node3D) -> bool:
+	if not interaction_enabled:
+		return false
 	if not is_instance_valid(candidate) or not candidate.is_inside_tree() or not is_instance_valid(presenter):
 		return false
 	if is_instance_valid(actor) and candidate != actor:
