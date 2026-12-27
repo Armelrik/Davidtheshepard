@@ -11,12 +11,16 @@ const Geometry := preload("res://scripts/world/geometry.gd")
 const Mobile := preload("res://scripts/ui/mobile_controls.gd")
 const Pause := preload("res://scripts/ui/pause_menu.gd")
 const Progress := preload("res://scripts/core/level_progress.gd")
+const MissionInventory := preload("res://scripts/core/mission_inventory.gd")
+const InventoryHUD := preload("res://scripts/ui/inventory_hud.gd")
 @export_range(2, 3) var level := 2
 @export var checkpoint_path := Progress.Save.DEFAULT_PATH
 @export var progress_path := Progress.DEFAULT_PATH
 var step := 0
 var complete := false
 var carrying := false
+var inventory := MissionInventory.new()
+var inventory_hud: PanelContainer
 var player: CharacterBody3D
 var camera: Camera3D
 var presenter: Presenter
@@ -112,6 +116,10 @@ func _build_hud() -> void:
 	objective.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	objective.add_theme_font_size_override("font_size", 18)
 	panel.add_child(objective)
+	if level == 3:
+		inventory_hud = InventoryHUD.new()
+		inventory_hud.configure(inventory, MissionInventory.PROVISIONS)
+		layer.add_child(inventory_hud)
 	if Mobile.enabled():
 		var touch_layer := CanvasLayer.new()
 		touch_layer.layer = 2
@@ -129,13 +137,14 @@ func _dialogue_closed(id: StringName, completed: bool) -> void:
 	if targets[step].dialogue_resource.dialogue_id != id:
 		return
 	if level == 3 and step == 2:
-		if not carrying: return
+		if not carrying or not inventory.remove_item(MissionInventory.PROVISIONS): return
 		carrying = false
 		bag.hide()
 	_advance()
 
 func _pickup_collected() -> void:
 	if level != 3 or step != 1 or complete: return
+	if not inventory.add_item(MissionInventory.PROVISIONS): return
 	carrying = true
 	bag.show()
 	_advance()
@@ -159,6 +168,8 @@ func _refresh() -> void:
 		var message := "Mission accomplie ! · Pause → Menu principal"
 		if level == 2 and get_tree().current_scene == self:
 			message = "Chapitre 3 débloqué ! · Pause → Menu principal" if Progress.new(checkpoint_path,progress_path).mark_two_complete() else "Sauvegarde impossible · réessaie ce chapitre."
+		if level == 3 and get_tree().current_scene == self:
+			message = "Chapitre 4 débloqué ! · Pause → Menu principal" if Progress.new(checkpoint_path,progress_path).mark_three_complete() else "Sauvegarde impossible · réessaie ce chapitre."
 		objective.text = message
 
 func _physics_process(delta: float) -> void:

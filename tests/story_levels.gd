@@ -77,7 +77,7 @@ func run() -> void:
 	check(three.carrying and three.bag.visible and three.pickup.taken and not three.pickup.interact(three.player), "Carry once")
 	interact(three,2)
 	check(three.complete and not three.carrying and not three.bag.visible, "Delivery")
-	check(progress.unlocked(3), "Save preserved")
+	check(progress.unlocked(3) and progress.unlocked(4), "Save preserved and chapter four unlocked")
 	current_scene = null
 	three.free()
 	menu = Menu.instantiate()

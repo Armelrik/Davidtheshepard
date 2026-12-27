@@ -118,6 +118,22 @@ func _capture() -> void:
 				story.presenter.advance()
 			await _view("15_provisions", Vector3(17,5,24),Vector3(21,1,19),48.0)
 		story.free()
+	var palace := preload("res://scenes/world/chapter_four.tscn").instantiate()
+	root.add_child(palace)
+	await physics_frame
+	_camera = palace.camera
+	palace.set_physics_process(false)
+	await _view("16_palace", Vector3(15,13,20), Vector3(0,1,-2), 60.0)
+	palace.player.global_position = palace.targets[0].global_position + Vector3(0,0.1,1)
+	if palace.targets[0].interact(palace.player):
+		while palace.presenter.is_active():
+			palace.presenter.advance()
+		palace.player.global_position = palace.pickup.global_position + Vector3(0,0.1,1)
+		await _view("17_lyre", Vector3(9,3.8,7), Vector3(6,0.9,2), 46.0)
+	else:
+		push_error("Cannot open palace dialogue")
+		_capture_failed = true
+	palace.free()
 	quit(1 if _capture_failed else 0)
 
 func _view(label: String, from: Vector3, to: Vector3, fov: float) -> void:

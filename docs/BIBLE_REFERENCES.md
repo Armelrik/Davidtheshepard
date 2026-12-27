@@ -19,3 +19,6 @@ un épisode biblique ni une parole attribuée à Dieu. Validation humaine requis
 ### Chapitres 2 et 3 (Sprint 7, à valider)
 - 1 Samuel 16:11–13 : appel de David et onction par Samuel. Les paroles du père et du frère sont des adaptations imaginées.
 - 1 Samuel 17:17–18 : envoi de David avec des provisions. Le panier interactif et la remise simplifiée illustrent le service ; ce n’est pas une reconstitution détaillée du passage. La chronologie du service auprès de Saül n’est pas représentée dans ce prototype.
+
+## Chapitre 4 — David au service de Saül
+Retour narratif à 1 Samuel 16:14–23 (antérieur à la livraison des provisions de 1 Samuel 17). Le récit biblique rapporte que David joue pour Saül et qu'il trouve du soulagement. Les dialogues, l'intendant, le cheminement et le palais sont des mises en scène pédagogiques ; pas de citation littérale ni d'affirmation sur l'architecture historique ou les techniques musicales anciennes. Le jeu ne simule ni soin médical, ni guérison, ni mesure de foi.

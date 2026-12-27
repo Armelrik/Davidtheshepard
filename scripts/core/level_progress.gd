@@ -1,8 +1,9 @@
 extends RefCounted
-## Separate optional level progress; the original save_v1 schema is untouched.
+## Versioned, chapter completion flags only. Read legacy v1 without touching disk.
 const Save := preload("res://scripts/core/save_service.gd")
 const State := preload("res://scripts/core/chapter_state.gd")
 const DEFAULT_PATH := "user://levels_v1.json"
+const VERSION := 2
 var checkpoint_path: String
 var path: String
 
@@ -11,28 +12,64 @@ func _init(checkpoint := Save.DEFAULT_PATH, progress := DEFAULT_PATH) -> void:
 	path = progress
 
 func _valid_path() -> bool:
-	return path.begins_with("user://") and path.get_base_dir() == "user://" and path.get_file().ends_with(".json") and path != checkpoint_path
+	return path.begins_with("user://") and path.get_base_dir() == "user://" and path.get_file().ends_with(".json") and not path.get_file().begins_with(".") and path != checkpoint_path
 
 func unlocked(level: int) -> bool:
 	if level == 1: return true
+	if level < 2 or level > 4: return false
 	var saved := Save.new(checkpoint_path).load_checkpoint()
 	if saved.is_empty() or saved.stage != State.Stage.COMPLETE: return false
 	if level == 2: return true
-	return level == 3 and chapter_two_complete()
+	var data := _read()
+	if data.is_empty() or not data.chapter_two_complete: return false
+	return level == 3 or (level == 4 and data.chapter_three_complete)
+
+func _read() -> Dictionary:
+	if not _valid_path() or not FileAccess.file_exists(path): return {}
+	var f := FileAccess.open(path, FileAccess.READ)
+	if f == null or f.get_length() > 512: return {}
+	var data: Variant = JSON.parse_string(f.get_as_text())
+	if not data is Dictionary: return {}
+	var version: Variant = data.get("version")
+	if typeof(version) != TYPE_INT and typeof(version) != TYPE_FLOAT: return {}
+	if not is_finite(float(version)): return {}
+	if version == 1 and data.size() == 2 and typeof(data.get("chapter_two_complete")) == TYPE_BOOL and data.chapter_two_complete:
+		return {"version": VERSION, "chapter_two_complete": true, "chapter_three_complete": false, "chapter_four_complete": false}
+	if version != VERSION or data.size() != 4: return {}
+	for flag in ["chapter_two_complete", "chapter_three_complete", "chapter_four_complete"]:
+		if typeof(data.get(flag)) != TYPE_BOOL: return {}
+	if data.chapter_three_complete and not data.chapter_two_complete: return {}
+	if data.chapter_four_complete and not data.chapter_three_complete: return {}
+	return data
 
 func chapter_two_complete() -> bool:
-	if not _valid_path() or not FileAccess.file_exists(path): return false
-	var f := FileAccess.open(path, FileAccess.READ)
-	if f == null or f.get_length() > 256: return false
-	var data: Variant = JSON.parse_string(f.get_as_text())
-	return data is Dictionary and data.size() == 2 and data.get("version") == 1 and typeof(data.get("chapter_two_complete")) == TYPE_BOOL and data.get("chapter_two_complete") == true
+	return bool(_read().get("chapter_two_complete", false))
+
+func chapter_three_complete() -> bool:
+	return bool(_read().get("chapter_three_complete", false))
+
+func chapter_four_complete() -> bool:
+	return bool(_read().get("chapter_four_complete", false))
 
 func mark_two_complete() -> bool:
-	if not _valid_path() or not unlocked(2): return false
+	return _mark(2)
+
+func mark_three_complete() -> bool:
+	return _mark(3)
+
+func mark_four_complete() -> bool:
+	return _mark(4)
+
+func _mark(level: int) -> bool:
+	if not _valid_path() or not unlocked(level): return false
+	var data := _read()
+	if data.is_empty():
+		data = {"version": VERSION, "chapter_two_complete": false, "chapter_three_complete": false, "chapter_four_complete": false}
+	data[["chapter_two_complete", "chapter_three_complete", "chapter_four_complete"][level - 2]] = true
 	var temp := path + ".tmp"
 	var f := FileAccess.open(temp, FileAccess.WRITE)
 	if f == null: return false
-	f.store_string(JSON.stringify({"version": 1, "chapter_two_complete": true}))
+	f.store_string(JSON.stringify(data))
 	f.flush()
 	var error := f.get_error()
 	f.close()
