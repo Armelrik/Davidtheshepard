@@ -27,7 +27,7 @@ jobs:
           set -euo pipefail
           "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee import.log
           mkdir -p "$RUNNER_TEMP/art-captures"
-          LIBGL_ALWAYS_SOFTWARE=1 timeout 90s xvfb-run -a "$GODOT" --path . --rendering-method gl_compatibility --resolution 1280x720 --script res://tools/capture_art.gd -- "$RUNNER_TEMP/art-captures" 2>&1 | tee capture.log
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 90s xvfb-run -a "$GODOT" --path . --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 --script res://tools/capture_art.gd -- "$RUNNER_TEMP/art-captures" 2>&1 | tee capture.log
           if grep -Eq 'SCRIPT ERROR:|Parse Error:|ERROR:' import.log capture.log; then exit 1; fi
           for name in 01_gameplay 02_david 03_brebis 04_paysage; do test -s "$RUNNER_TEMP/art-captures/$name.png"; done
       - uses: actions/upload-artifact@v4

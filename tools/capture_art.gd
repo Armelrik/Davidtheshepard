@@ -36,6 +36,7 @@ func _capture() -> void:
 	await _view("01_gameplay", player.global_position + Vector3(0, 10.5, 14), player.global_position + Vector3.UP, 52.0)
 	_chapter.process_mode = Node.PROCESS_MODE_DISABLED
 	_chapter.hud.hide()
+	_chapter.hud.pause_menu.hide()
 	_chapter.beacon.hide()
 	var visual: Node3D = player.get_node("Visual")
 	visual.rotation.y = 0.0
