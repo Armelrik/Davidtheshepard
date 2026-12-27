@@ -85,3 +85,6 @@ Le menu principal permet de poursuivre le chapitre 1, déverrouiller la rencontr
 
 ### Sprint 8 — Casting riggé
 David a un bâton et une morphologie adaptée. Les autres personnages du village sont animés et les interactions sont conservées. Voir [guide Sprint 8](docs/SPRINT8_PREVIEW.md).
+
+### Sprint 9 — Le palais
+Nouveau chapitre 3D inspiré de 1 Samuel 16:14–23 (retour en arrière), inventaire de mission et migration des sauvegardes. Voir [la préversion et les limites](docs/SPRINT9_PREVIEW.md). Les exports Windows et Web sont préparés par les workflows de la branche `preview/sprint-9-palace` et restent soumis à la validation humaine.

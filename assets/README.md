@@ -30,3 +30,6 @@ Aucun asset tiers n'est livré. Les meshes, couleurs et décor du prototype sont
 
 ## Sprint 8 — Modèles Quaternius
 Casting et animations issus de trois packs CC0 fournis par Armel, adaptés par Melrik Studio. Voir [provenance](models/quaternius/README.md).
+
+## Sprint 9 — Le palais
+Décors du palais et modèle de lyre : géométrie low-poly originale créée dans GDScript pour le projet. Personnages : réutilisation des modèles du Sprint 8. Aucun nouveau pack de tiers ni actif Fab payant inclus.
