@@ -2,9 +2,12 @@ extends CharacterBody3D
 
 signal flock_called(origin: Vector3)
 
+const Interaction = preload("res://scripts/player/interaction.gd")
+
 @export var speed := 6.5
 var view_yaw := 0.0
 @onready var visual: Node3D = $Visual
+@onready var interaction: Node3D = $Interaction
 
 func _physics_process(delta: float) -> void:
 	var direction := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
@@ -22,6 +25,6 @@ func _physics_process(delta: float) -> void:
 	var planar_speed := Vector2(actual.x, actual.z).length()
 	visual.update_pose(delta, planar_speed, speed)
 
-	if Input.is_action_just_pressed("call_flock"):
+	if Input.is_action_just_pressed("call_flock") and interaction.request(self) == Interaction.Result.FLOCK:
 		visual.play_call()
 		flock_called.emit(global_position)

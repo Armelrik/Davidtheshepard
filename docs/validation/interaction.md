@@ -1,0 +1,4 @@
+# PLY-04 – interactions
+Le routeur Interaction (enfant de David) reçoit l'action PC/tactile existante. Priorité au plus proche objet/NPC opt-in à 3 m, sinon appel du troupeau à 12 m. Un objet éligible appartient au groupe david_interactables, fournit can_interact(actor: Node3D) -> bool et interact(actor: Node3D) -> bool. true signifie interaction réussie ; émet target_interacted et affiche un libellé temporaire. Pas d'NPC de production ajouté. L'appel visuel existant reste inchangé. Fenêtre anti-double-appui 0,30 s, indépendante des framerates, figée lorsque le jeu est en pause.
+Le chapitre ignore les brebis déjà recrutées. Contrat flock_called(Vector3) inchangé.
+Tests: 11/13 m, appel répété, cible proche/éloignée/inactive/refusant, sélection la plus proche, signal et cue visuel, délai. Le test NPC est simulé ; aucun nouveau dialogue ni asset. Rendu et ergonomie physique non vérifiés.
