@@ -79,3 +79,6 @@ Voir [guide de préversion](docs/SPRINT6_PREVIEW.md). Routines locales de villag
 poses visuelles de soin dans les zones, petite mission facultative de service.
 La progression principale est inchangée et la lumière est adoucie. Le jeu reste
 une fiction pédagogique, pas une reconstitution attestée.
+
+### Sprint 7 — Chapitres et interactions
+Le menu principal permet de poursuivre le chapitre 1, déverrouiller la rencontre avec Samuel, puis effectuer une mission de livraison. [Guide Sprint 7](docs/SPRINT7_PREVIEW.md).

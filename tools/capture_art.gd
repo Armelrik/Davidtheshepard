@@ -92,12 +92,41 @@ func _capture() -> void:
 	for frame in range(120):
 		care_sheep.visual.update_pose(1.0 / 60.0, 0.0, true)
 	await _view("12_repos", care_sheep.global_position + Vector3(2.4, 1.5, -3.1), care_sheep.global_position + Vector3.UP * 0.45, 33.0)
+	_chapter.free()
+	var menu := preload("res://scenes/ui/main_menu.tscn").instantiate()
+	menu.checkpoint_path = "user://capture_no_checkpoint.json"
+	menu.progress_path = "user://capture_no_levels.json"
+	menu.navigate_on_selection = false
+	root.add_child(menu)
+	await _capture_frame("13_menu")
+	menu.free()
+	for scene in [preload("res://scenes/world/chapter_two.tscn"), preload("res://scenes/world/chapter_three.tscn")]:
+		var story: Node3D = scene.instantiate()
+		root.add_child(story)
+		await physics_frame
+		_camera = story.camera
+		story.set_physics_process(false)
+		story.player.global_position = story.targets[0].global_position + Vector3(-1.5, 0.1, 0)
+		if not story.targets[0].interact(story.player):
+			push_error("Cannot open story dialogue")
+			_capture_failed = true
+		elif story.level == 2:
+			await _view("14_samuel_chapter", Vector3(15,5,28),Vector3(17,1,23),48.0)
+			story.presenter.close_dialogue(false)
+		else:
+			while story.presenter.is_active():
+				story.presenter.advance()
+			await _view("15_provisions", Vector3(17,5,24),Vector3(21,1,19),48.0)
+		story.free()
 	quit(1 if _capture_failed else 0)
 
 func _view(label: String, from: Vector3, to: Vector3, fov: float) -> void:
 	_camera.global_position = from
 	_camera.look_at(to)
 	_camera.fov = fov
+	await _capture_frame(label)
+
+func _capture_frame(label: String) -> void:
 	for frame in range(4):
 		await process_frame
 		await RenderingServer.frame_post_draw

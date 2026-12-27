@@ -29,7 +29,7 @@ const HINTS := [
 	"Rejoins le bassin bleu à l’ouest avec ton troupeau.",
 	"Explore les rochers à l’est. Appelle la brebis avec E.",
 	"Retourne à l’enclos ocre au sud avec les dix brebis.",
-	"Fidèle dans les petites choses. R pour recommencer.",
+	"Fidèle dans les petites choses. Pause → Menu principal pour le chapitre 2.",
 ]
 
 func _init(definition: QuestRules = DEFAULT_RULES) -> void:

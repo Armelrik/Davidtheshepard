@@ -247,3 +247,8 @@ func _tree(pos: Vector3) -> void:
 	Geometry.cylinder(self, pos + Vector3(0,1.3,0), 0.18, 0.31, 2.6, Color("#806447"), 7)
 	Geometry.sph(self, pos + Vector3(0,3.0,0), Vector3(3.2,2.5,3.4), Color("#536f43"))
 	Geometry.sph(self, pos + Vector3(0.8,3.6,0.3), Vector3(2.2,2.1,2.5), Color("#71864a"))
+
+func return_to_main_menu() -> bool:
+	if get_tree().current_scene != self: return false
+	get_tree().paused = false
+	return get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn") == OK
