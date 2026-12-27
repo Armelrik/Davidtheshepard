@@ -2,6 +2,7 @@ extends CharacterBody3D
 
 const Geometry = preload("res://scripts/world/geometry.gd")
 const Steering = preload("res://scripts/animals/flock_controller.gd")
+const ObstacleRoute := preload("res://scripts/animals/obstacle_route.gd")
 const SheepVisual := preload("res://scripts/animals/sheep_visual.gd")
 const GRAZE_SPEED := 0.8
 const ACCELERATION := 18.0
@@ -13,6 +14,7 @@ var home := Vector3.ZERO
 var visual: SheepVisual
 var phase := 0.0
 var lost_marker: MeshInstance3D
+var _route := ObstacleRoute.new()
 
 func _ready() -> void:
 	home = global_position
@@ -32,7 +34,7 @@ func recruit(player: Node3D) -> void:
 
 func _physics_process(delta: float) -> void:
 	phase += delta * 0.48
-	var desired := _desired_planar_velocity()
+	var desired := _desired_planar_velocity(delta)
 	var current := Steering.planar(velocity)
 	var acceleration := BRAKING if desired.length_squared() < current.length_squared() else ACCELERATION
 	current = current.move_toward(desired, acceleration * delta)
@@ -46,8 +48,9 @@ func _physics_process(delta: float) -> void:
 		visual.rotation.y = lerp_angle(visual.rotation.y, atan2(-direction.x, -direction.z), minf(delta * 8.0, 1.0))
 	visual.update_pose(delta, actual.length(), following)
 
-func _desired_planar_velocity() -> Vector3:
+func _desired_planar_velocity(delta: float) -> Vector3:
 	var desired: Vector3
+	var leader_push := Vector3.ZERO
 	var speed_limit := GRAZE_SPEED
 	if following and is_instance_valid(leader):
 		var target := leader.global_position + Steering.formation_offset(sheep_id)
@@ -55,13 +58,18 @@ func _desired_planar_velocity() -> Vector3:
 		var leader_velocity := Vector3.ZERO
 		if leader is CharacterBody3D:
 			leader_velocity = (leader as CharacterBody3D).get_real_velocity()
-		desired = Steering.follow_velocity(offset, leader_velocity)
+		var waypoint := _route.waypoint(get_parent(), collision_mask, global_position, target, delta)
+		var route_offset := Steering.planar(waypoint - global_position)
+		desired = Steering.follow_velocity(route_offset, Vector3.ZERO if _route.detouring else leader_velocity)
+		if _route.detouring:
+			desired = desired.limit_length(4.5)
 		speed_limit = Steering.CATCH_UP_SPEED if offset.length() > Steering.CATCH_UP_DISTANCE else Steering.CRUISE_SPEED
-		desired += Steering.leader_separation(Steering.planar(global_position - leader.global_position), sheep_id)
+		leader_push = Steering.leader_separation(Steering.planar(global_position - leader.global_position), sheep_id)
 	else:
 		# Slow grazing stays around the original home, including the lost sheep.
 		var target := home + Vector3(cos(phase) * 1.4, 0.0, sin(phase) * 1.4)
-		desired = (Steering.planar(target - global_position) * 1.6).limit_length(GRAZE_SPEED)
+		var waypoint := _route.waypoint(get_parent(), collision_mask, global_position, target, delta)
+		desired = (Steering.planar(waypoint - global_position) * 1.6).limit_length(GRAZE_SPEED)
 
 	# Avoid physical crowd collisions (which may trap sheep), while repelling local peers.
 	# Same-parent filter keeps distinct chapter instances independent.
@@ -71,5 +79,5 @@ func _desired_planar_velocity() -> Vector3:
 			continue
 		var offset := Steering.planar(global_position - (peer as CharacterBody3D).global_position)
 		separation += Steering.separation(offset, sheep_id, int(peer.sheep_id))
-	desired += separation.limit_length(Steering.SEPARATION_SPEED)
-	return desired.limit_length(speed_limit)
+	var combined := (desired + leader_push + separation.limit_length(Steering.SEPARATION_SPEED)).limit_length(speed_limit)
+	return _route.safe_velocity(global_position, combined, desired, delta).limit_length(speed_limit)
