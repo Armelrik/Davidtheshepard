@@ -38,6 +38,7 @@ func _capture() -> void:
 	_chapter.hud.hide()
 	_chapter.hud.pause_menu.hide()
 	_chapter.beacon.hide()
+	_chapter.journal.hide()
 	var visual: Node3D = player.get_node("Visual")
 	visual.rotation.y = 0.0
 	await _view("02_david", player.global_position + Vector3(2.6, 1.9, -4.5), player.global_position + Vector3.UP * 0.9, 29.0)
@@ -57,6 +58,14 @@ func _capture() -> void:
 	else:
 		await _view("06_dialogue", Vector3(16, 5, 24), Vector3(21, 1.0, 19), 48.0)
 		_chapter.dialogue_presenter.close_dialogue(false)
+	_chapter.journal.show()
+	_chapter.journal.update_stage(3)
+	if not _chapter.journal.open_journal():
+		push_error("Cannot open shepherd journal for capture")
+		_capture_failed = true
+	else:
+		await _view("08_carnet", Vector3(16, 5, 24), Vector3(21, 1.0, 19), 48.0)
+		_chapter.journal.close_journal()
 	quit(1 if _capture_failed else 0)
 
 func _view(label: String, from: Vector3, to: Vector3, fov: float) -> void:

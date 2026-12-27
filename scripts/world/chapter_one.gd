@@ -5,6 +5,8 @@ const Interaction = preload("res://scripts/player/interaction.gd")
 const Controls = preload("res://scripts/core/controls.gd")
 const State = preload("res://scripts/core/chapter_state.gd")
 const SaveService = preload("res://scripts/core/save_service.gd")
+const FlockNeedsMonitor = preload("res://scripts/animals/flock_needs_monitor.gd")
+const ShepherdJournal = preload("res://scripts/narrative/shepherd_journal.gd")
 const Steering = preload("res://scripts/animals/flock_controller.gd")
 const PlayerScene = preload("res://scenes/player/player.tscn")
 const CameraController = preload("res://scripts/player/camera_controller.gd")
@@ -23,6 +25,9 @@ const LOST := Vector3(27, 0, -6)
 var state = State.new()
 var player: CharacterBody3D
 var sheep: Array[CharacterBody3D] = []
+var needs_monitor: Node
+var journal: CanvasLayer
+var _needs_summary := ""
 var hud: CanvasLayer
 var dialogue_presenter: DialoguePresenter
 var villagers: Array[Node3D] = []
@@ -53,6 +58,11 @@ func _ready() -> void:
 		animal.position = (PEN + Vector3(cos(angle) * 5.2, 0.1, sin(angle) * 5.2)) if id < 9 else LOST + Vector3(0, 0.1, 0)
 		add_child(animal)
 		sheep.append(animal)
+	needs_monitor = FlockNeedsMonitor.new()
+	needs_monitor.configure(sheep, PASTURE, WATER, PEN)
+	_needs_summary = needs_monitor.summary_text()
+	needs_monitor.summary_changed.connect(_on_needs_summary_changed)
+	add_child(needs_monitor)
 	camera = CameraController.new()
 	add_child(camera)
 	camera.current = true
@@ -70,6 +80,8 @@ func _ready() -> void:
 		touch_controls.camera = camera
 		touch_layer.add_child(touch_controls)
 	_build_village_dialogues()
+	journal = ShepherdJournal.new()
+	add_child(journal)
 	beacon = Node3D.new()
 	add_child(beacon)
 	Geometry.cylinder(beacon, Vector3(0, 3.5, 0), 0.09, 0.17, 7.0, Color("#f7d56f"), 6)
@@ -180,7 +192,11 @@ func advance_objective() -> bool:
 			near_count += 1
 	return state.evaluate(recruited_count(), near_count, player.global_position.distance_to(goal) <= 6.0)
 
+func _on_needs_summary_changed(message: String) -> void:
+	_needs_summary = message
+
 func refresh_hud() -> void:
+	journal.update_stage(state.stage)
 	var goal := current_goal()
 	var distance := player.global_position.distance_to(goal)
 	var diff := goal - player.global_position
@@ -188,6 +204,8 @@ func refresh_hud() -> void:
 	if distance > 6.0:
 		bearing = ("est" if diff.x > 0 else "ouest") if absf(diff.x) > absf(diff.z) else ("sud" if diff.z > 0 else "nord")
 	var direction := "Repère : %s · %.0f m" % [bearing, distance]
+	if not _needs_summary.is_empty():
+		direction += "\n" + _needs_summary
 	if _checkpoint_message_remaining > 0.0:
 		direction += "\n" + checkpoint_message
 	hud.refresh(State.TITLES[state.stage], State.HINTS[state.stage], recruited_count(), direction, state.stage == State.Stage.COMPLETE)

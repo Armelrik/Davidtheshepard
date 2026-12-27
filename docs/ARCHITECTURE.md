@@ -47,3 +47,21 @@ La scène est une carte plate stylisée, pas de NavigationMesh. La logique d'ani
 
 ## Git et versionnement
 main = validé ; branche feat/<ticket>-<slug> depuis main ; une PR par ticket, CI manuelle/automatique selon quota, review QA et humain avant merge. Pas de force-push, pas d'auto-merge. Nommage snake_case fichiers/actions ; noms Node PascalCase. Conserver .uid, ignorer .godot et exports. Toute mise à jour de contrat : documenter version, migration, tests et coordination.
+
+## Préversion Sprint 5 : évolution de composition
+La description 0.1 ci-dessus est l'historique du Starter Kit. Le chapitre
+compose désormais la carte instanciée, le HUD, la caméra, les dialogues,
+la sauvegarde et les contrôles tactiles. S5 ajoute :
+- `ObstacleNavigation` : graphe de visibilité planaire partagé par scène,
+  construit sur les collisions statiques de type boîte ; `ObstacleRoute`
+  garde un itinéraire par brebis et passe les points de passage à la
+  physique existante. Pas de NavigationAgent3D/navmesh dans cette version.
+- `FlockNeedsMonitor` : observe les dix corps (position et vitesse réelle)
+  à 1 Hz, émet une synthèse en lecture seule vers ChapterOne, qui alimente le
+  HUD. Repos, eau et pâturage modifient seulement les besoins transitoires ;
+  aucun effet sur la progression, la vitesse ni la survie.
+- `ShepherdJournal` : CanvasLayer indépendant, alimenté par le stage
+  courant (y compris restauration), propriétaire de sa propre pause.
+  Ressource FR séparée, sans score ni écriture de sauvegarde.
+Les états de quête conservent leur API. Les deux modules transitoires sont
+réinitialisés au redémarrage ; les pages du carnet découlent du stage chargé.

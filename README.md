@@ -65,3 +65,11 @@ près d'un villageois. Les conversations sont facultatives et fictives.
 Les tests d'animation et le guide de réception des futurs GLB riggés sont dans
 [PLY-03](docs/validation/rig_adapter.md). Le modèle de David actuel reste
 affiché tant qu'aucune scène animée compatible n'est assignée.
+
+## Préversion Sprint 5 — prendre soin du troupeau
+Voir [guide de préversion](docs/SPRINT5_PREVIEW.md). Les besoins des dix brebis
+sont suivis sans sanction ; le carnet (J ou bouton Carnet) s'enrichit avec les
+étapes du chapitre. Les obstacles statiques du village disposent d'un
+contournement local, sans navmesh. Le carnet et les besoins n'altèrent pas la
+sauvegarde. Windows et Web prévus sur la branche preview/sprint-5 ; validation
+humaine avant fusion ou publication.
