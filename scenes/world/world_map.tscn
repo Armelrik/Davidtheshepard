@@ -1,4 +1,4 @@
-[gd_scene load_steps=52 format=3]
+[gd_scene load_steps=53 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/world/landmarks/pen.tscn" id="scene_pen"]
 
@@ -13,6 +13,8 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/stone_cluster.tscn" id="scene_stone_cluster"]
 
 [ext_resource type="PackedScene" path="res://scenes/world/props/grass_tuft.tscn" id="scene_grass_tuft"]
+
+[ext_resource type="Script" path="res://scripts/world/day_cycle.gd" id="day_cycle"]
 
 [sub_resource type="ProceduralSkyMaterial" id="sky_material"]
 sky_top_color = Color(0.44706, 0.62353, 0.72941, 1)
@@ -243,6 +245,7 @@ rings = 4
 [node name="WorldMap" type="Node3D"]
 
 [node name="Lighting" type="Node3D" parent="."]
+script = ExtResource("day_cycle")
 
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Lighting"]
