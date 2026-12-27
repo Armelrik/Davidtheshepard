@@ -53,6 +53,7 @@ func make_model(clips: Array[String], count_players := 1, unsafe := false, has_m
 
 func run() -> void:
 	var visual = VisualScene.instantiate()
+	visual.get_node("RiggedModel").model_scene = null
 	root.add_child(visual)
 	check(not visual.model_driver.is_active(), "Default original model needs no external asset")
 	check(visual.body.visible and visual.left_leg.visible and visual.right_leg.visible, "Original mesh remains visible by default")
@@ -64,6 +65,10 @@ func run() -> void:
 	var external = VisualScene.instantiate()
 	var driver := external.get_node("RiggedModel") as Driver
 	driver.model_scene = make_model(["idle", "walk", "run", "call"])
+	driver.idle_animation = &"idle"
+	driver.walk_animation = &"walk"
+	driver.run_animation = &"run"
+	driver.call_animation = &"call"
 	driver.model_scale = 1.2
 	driver.model_offset = Vector3(0, 0.15, 0)
 	driver.model_yaw_degrees = 180.0

@@ -18,6 +18,7 @@ const WALK_THRESHOLD := 0.08
 @export var walk_animation: StringName = &"walk"
 @export var run_animation: StringName = &"run"
 @export var call_animation: StringName = &"call"
+@export var pickup_animation: StringName = &""
 @export_range(0.0, 0.5, 0.01) var blend_seconds := 0.12
 @export_range(0.4, 1.0, 0.01) var run_speed_ratio := 0.9
 @export_range(0.1, 3.0, 0.1) var maximum_call_seconds := 1.5
@@ -106,17 +107,22 @@ func is_calling() -> bool:
 	return is_active() and _call_left > 0.0
 
 func play_call() -> bool:
-	if not is_active() or not _has_valid_animation(_animation, call_animation) or call_animation == idle_animation or call_animation == walk_animation or call_animation == run_animation:
+	return _play_gesture(call_animation)
+
+func play_pickup() -> bool:
+	return _play_gesture(pickup_animation)
+
+func _play_gesture(clip: StringName) -> bool:
+	if not is_active() or not _has_valid_animation(_animation, clip) or clip == idle_animation or clip == walk_animation or clip == run_animation:
 		return false
-	# Play the optional full-body gesture once; remain cosmetic even if clip loops.
-	# Movement continues in CharacterBody3D, a short limit prevents stuck poses.
-	var duration := _animation.get_animation(call_animation).length
+	# Gesture remains cosmetic and never changes gameplay or root motion.
+	var duration := _animation.get_animation(clip).length
 	_call_left = minf(duration, maxf(0.1, maximum_call_seconds))
 	_animation.speed_scale = 1.0
-	if _animation.current_animation == String(call_animation) and _animation.is_playing():
+	if _animation.current_animation == String(clip) and _animation.is_playing():
 		_animation.seek(0.0, true)
 	else:
-		_play(call_animation, blend_seconds)
+		_play(clip, blend_seconds)
 	return true
 
 func update_pose(delta: float, planar_speed: float, nominal_speed: float) -> void:

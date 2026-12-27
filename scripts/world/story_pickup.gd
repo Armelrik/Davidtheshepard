@@ -28,3 +28,6 @@ func interact(candidate: Node3D) -> bool:
 	hide()
 	collected.emit()
 	return true
+
+func interaction_gesture() -> StringName:
+	return &"pickup"

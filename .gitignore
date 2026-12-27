@@ -6,3 +6,7 @@ build/
 *.log
 .DS_Store
 Thumbs.db
+
+# Godot extracts these textures from the committed self-contained GLB files.
+assets/models/quaternius/*_T_*.png
+assets/models/quaternius/*_T_*.png.import

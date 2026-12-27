@@ -42,6 +42,9 @@ func play_call() -> void:
 	if model_driver.is_active():
 		model_driver.play_call()
 
+func play_pickup() -> bool:
+	return model_driver.play_pickup() if model_driver.is_active() else false
+
 func update_pose(delta: float, planar_speed: float, nominal_speed: float) -> void:
 	_sync_fallback()
 	if _using_external_model:

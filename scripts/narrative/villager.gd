@@ -6,6 +6,8 @@ const Geometry = preload("res://scripts/world/geometry.gd")
 const Interaction = preload("res://scripts/player/interaction.gd")
 const MobileControls = preload("res://scripts/ui/mobile_controls.gd")
 const NavigationMap := preload("res://scripts/animals/obstacle_navigation.gd")
+const NPCVisual := preload("res://scripts/narrative/npc_rigged_visual.gd")
+const CHARACTER_MODELS := "res://assets/models/quaternius/"
 const WALK_SPEED := 1.25
 const STOP_RADIUS := 4.0
 const INITIAL_WAIT := 2.0
@@ -14,6 +16,8 @@ const MAX_OFFSET := 12.0
 
 @export var dialogue_resource: DialogueData
 @export var visual_override: PackedScene
+## Disable automatic CC0 models for an authored placeholder or QA fixture.
+@export var use_character_model := true
 ## Local XZ offsets from initial NPC location; must start at zero. A closed
 ## route is accepted only when every leg is clear of the world colliders.
 @export var routine_offsets: PackedVector3Array = PackedVector3Array()
@@ -22,6 +26,7 @@ var presenter: DialoguePresenter
 var actor: Node3D
 var interaction_enabled := true
 var _visual: Node3D
+var _rigged: NPCVisual
 var _nameplate: Label3D
 var _prompt: Label3D
 var _arms: Array[Node3D] = []
@@ -47,7 +52,7 @@ func _ready() -> void:
 		else:
 			model.free()
 			_build_placeholder()
-	else:
+	elif not _try_character_model():
 		_build_placeholder()
 	_nameplate = _label(dialogue_resource.speaker_name if dialogue_resource != null else "Villageois", 2.45, 28, Color("#f8edc8"))
 	_prompt = _label("Parler" if MobileControls.enabled() else "E : parler", 2.12, 24, Color("#ffe39b"))
@@ -59,6 +64,60 @@ func _ready() -> void:
 			if child is Node3D and child != self and child.has_node("Interaction"):
 				actor = child
 				break
+
+## Role-based model path, independent of translated dialogue line contents.
+## Stable dialogue IDs take precedence over localized speaker names.
+func character_model_path() -> String:
+	if dialogue_resource == null:
+		return CHARACTER_MODELS + "Villager.glb"
+	var id := String(dialogue_resource.dialogue_id).to_lower()
+	var speaker := dialogue_resource.speaker_name.strip_edges().to_lower()
+	if id.begins_with("jesse_") or speaker == "isaï":
+		return CHARACTER_MODELS + "Isaie.glb"
+	if id.begins_with("samuel_") or speaker == "samuel":
+		return CHARACTER_MODELS + "Samuel.glb"
+	if id.begins_with("brother_") or speaker == "un frère":
+		return CHARACTER_MODELS + "Brother.glb"
+	if "villageoise" in speaker or speaker in ["la potière", "la voisine"]:
+		return CHARACTER_MODELS + "Villageoise.glb"
+	return CHARACTER_MODELS + "Villager.glb"
+
+func has_rigged_visual() -> bool:
+	return is_instance_valid(_rigged) and _rigged.is_active()
+
+func rigged_clip() -> StringName:
+	return _rigged.current_clip() if has_rigged_visual() else &""
+
+func _try_character_model() -> bool:
+	if not use_character_model:
+		return false
+	var path := character_model_path()
+	# Missing optional assets or incompatible scene imports must never break
+	# a chapter or interaction; display the original procedural NPC instead.
+	if not ResourceLoader.exists(path, "PackedScene"):
+		return false
+	var scene := ResourceLoader.load(path, "PackedScene") as PackedScene
+	if scene == null:
+		return false
+	var driver := NPCVisual.new()
+	driver.name = "RiggedModel"
+	driver.model_scene = scene
+	driver.model_scale = 1.0
+	# NPCs orient the visual toward +Z; David's controller uses -Z.
+	driver.model_yaw_degrees = 0.0
+	driver.idle_animation = &"Idle"
+	driver.walk_animation = &"Walk"
+	driver.run_animation = &""
+	driver.call_animation = &""
+	driver.presenter = presenter
+	driver.dialogue_resource = dialogue_resource
+	_visual.add_child(driver)
+	if not driver.is_active():
+		_visual.remove_child(driver)
+		driver.queue_free()
+		return false
+	_rigged = driver
+	return true
 
 func can_interact(candidate: Node3D) -> bool:
 	if not interaction_enabled:
@@ -145,7 +204,10 @@ func _process(delta: float) -> void:
 		if distance <= STOP_RADIUS and distance > 0.01:
 			var yaw := atan2(difference.x, difference.z)
 			_visual.rotation.y = lerp_angle(_visual.rotation.y, yaw, clampf(delta * 6.0, 0.0, 1.0))
-	_animate_placeholder(delta)
+	if has_rigged_visual():
+		_rigged.update_pose(delta, WALK_SPEED if _walking else 0.0, WALK_SPEED)
+	else:
+		_animate_placeholder(delta)
 
 func _animate_placeholder(delta: float) -> void:
 	# User-supplied visual_override models keep their authored animation poses.

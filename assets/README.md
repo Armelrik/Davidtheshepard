@@ -27,3 +27,6 @@ Aucun asset tiers n'est livré. Les meshes, couleurs et décor du prototype sont
   autorisations d'usage commercial et de redistribution publique, attribution,
   modifications, animations, décision d'Armel. Un téléchargement gratuit n'est
   pas une autorisation de publier le modèle source sur GitHub.
+
+## Sprint 8 — Modèles Quaternius
+Casting et animations issus de trois packs CC0 fournis par Armel, adaptés par Melrik Studio. Voir [provenance](models/quaternius/README.md).

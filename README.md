@@ -82,3 +82,6 @@ une fiction pédagogique, pas une reconstitution attestée.
 
 ### Sprint 7 — Chapitres et interactions
 Le menu principal permet de poursuivre le chapitre 1, déverrouiller la rencontre avec Samuel, puis effectuer une mission de livraison. [Guide Sprint 7](docs/SPRINT7_PREVIEW.md).
+
+### Sprint 8 — Casting riggé
+David a un bâton et une morphologie adaptée. Les autres personnages du village sont animés et les interactions sont conservées. Voir [guide Sprint 8](docs/SPRINT8_PREVIEW.md).

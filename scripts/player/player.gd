@@ -9,6 +9,13 @@ var view_yaw := 0.0
 @onready var visual: Node3D = $Visual
 @onready var interaction: Node3D = $Interaction
 
+func _ready() -> void:
+	interaction.target_interacted.connect(_on_target_interacted)
+
+func _on_target_interacted(target: Node3D) -> void:
+	if not get_tree().paused and target.has_method("interaction_gesture") and target.interaction_gesture() == &"pickup":
+		visual.play_pickup()
+
 func _physics_process(delta: float) -> void:
 	var direction := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var world_direction := Vector3(direction.x, 0.0, direction.y).rotated(Vector3.UP, view_yaw)
