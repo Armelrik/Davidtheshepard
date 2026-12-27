@@ -12,6 +12,10 @@ const SheepScene = preload("res://scenes/animals/sheep.tscn")
 const MobileControls = preload("res://scripts/ui/mobile_controls.gd")
 const HUDScene = preload("res://scenes/ui/hud.tscn")
 const WorldScene = preload("res://scenes/world/world_map.tscn")
+const DialoguePresenter = preload("res://scripts/narrative/dialogue_presenter.gd")
+const VillagerScene = preload("res://scenes/npc/villager.tscn")
+const JesseDialogue = preload("res://resources/dialogues/jesse_fr.tres")
+const ArtisanDialogue = preload("res://resources/dialogues/artisan_fr.tres")
 const PEN := Vector3(0, 0, 25)
 const PASTURE := Vector3(0, 0, -25)
 const WATER := Vector3(-27, 0, -4)
@@ -20,6 +24,9 @@ var state = State.new()
 var player: CharacterBody3D
 var sheep: Array[CharacterBody3D] = []
 var hud: CanvasLayer
+var dialogue_presenter: DialoguePresenter
+var villagers: Array[Node3D] = []
+var touch_controls: Control
 var camera: Camera3D
 var beacon: Node3D
 var rng := RandomNumberGenerator.new()
@@ -59,9 +66,10 @@ func _ready() -> void:
 		var touch_layer := CanvasLayer.new()
 		touch_layer.layer = 2
 		add_child(touch_layer)
-		var touch := MobileControls.new()
-		touch.camera = camera
-		touch_layer.add_child(touch)
+		touch_controls = MobileControls.new()
+		touch_controls.camera = camera
+		touch_layer.add_child(touch_controls)
+	_build_village_dialogues()
 	beacon = Node3D.new()
 	add_child(beacon)
 	Geometry.cylinder(beacon, Vector3(0, 3.5, 0), 0.09, 0.17, 7.0, Color("#f7d56f"), 6)
@@ -69,6 +77,21 @@ func _ready() -> void:
 	# Current scene identity is reliable after insertion; standalone fixtures never touch saves.
 	call_deferred("_initialize_checkpoint")
 	refresh_hud()
+
+func _build_village_dialogues() -> void:
+	# Added after HUD and mobile controls so its modal handles inputs first.
+	dialogue_presenter = DialoguePresenter.new()
+	dialogue_presenter.name = "DialoguePresenter"
+	add_child(dialogue_presenter)
+	for spec in [["Jesse", JesseDialogue, Vector3(21, 0, 19)], ["Artisan", ArtisanDialogue, Vector3(28, 0, 25)]]:
+		var npc := VillagerScene.instantiate() as Node3D
+		npc.name = spec[0]
+		npc.dialogue_resource = spec[1]
+		npc.position = spec[2]
+		npc.presenter = dialogue_presenter
+		npc.actor = player
+		add_child(npc)
+		villagers.append(npc)
 
 func _initialize_checkpoint() -> void:
 	if _checkpoint_active or get_tree().current_scene != self:
@@ -176,6 +199,8 @@ func _physics_process(delta: float) -> void:
 	_checkpoint_message_remaining = maxf(0.0, _checkpoint_message_remaining - delta)
 	camera.update_follow(delta)
 	player.view_yaw = camera.yaw
+	if is_instance_valid(touch_controls):
+		touch_controls.set_talk_available(is_instance_valid(player.interaction.nearest_target(player)))
 	advance_objective()
 	refresh_hud()
 	if Input.is_action_just_pressed("restart"):
