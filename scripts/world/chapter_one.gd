@@ -1,6 +1,7 @@
 extends Node3D
 
 const Geometry = preload("res://scripts/world/geometry.gd")
+const Interaction = preload("res://scripts/player/interaction.gd")
 const Controls = preload("res://scripts/core/controls.gd")
 const State = preload("res://scripts/core/chapter_state.gd")
 const PlayerScene = preload("res://scenes/player/player.tscn")
@@ -50,7 +51,7 @@ func _ready() -> void:
 
 func call_flock(origin: Vector3) -> void:
 	for animal in sheep:
-		if animal.global_position.distance_to(origin) <= 12.0:
+		if not animal.following and Interaction.within_flock_range(origin, animal):
 			animal.recruit(player)
 	refresh_hud()
 
