@@ -66,6 +66,32 @@ func _capture() -> void:
 	else:
 		await _view("08_carnet", Vector3(16, 5, 24), Vector3(21, 1.0, 19), 48.0)
 		_chapter.journal.close_journal()
+	# Optional fictional service dialogue with the actual new NPC.
+	_chapter.journal.hide()
+	var requester: Node3D = _chapter.village_service.requester
+	player.global_position = requester.global_position + Vector3(-1.6, 0.1, 0.0)
+	if not requester.interact(player):
+		push_error("Cannot open village service for capture")
+		_capture_failed = true
+	else:
+		await _view("09_service", requester.global_position + Vector3(-4, 3.2, 6), requester.global_position + Vector3.UP, 48.0)
+		_chapter.dialogue_presenter.close_dialogue(false)
+	# Show real articulated sheep in a static, deterministic care pose at pasture.
+	var care_sheep: Node3D = _chapter.sheep[0]
+	care_sheep.global_position = Vector3(0, 0.1, -25)
+	care_sheep.visual.rotation.y = 0.0
+	for frame in range(120):
+		care_sheep.visual.update_pose(1.0 / 60.0, 0.0, true)
+	await _view("10_soins", care_sheep.global_position + Vector3(2.4, 1.65, -3.1), care_sheep.global_position + Vector3.UP * 0.55, 33.0)
+	care_sheep.global_position = Vector3(-23.5, 0.1, -4)
+	for frame in range(120):
+		care_sheep.visual.update_pose(1.0 / 60.0, 0.0, true)
+	await _view("11_abreuvoir", care_sheep.global_position + Vector3(3.2, 1.65, 3.2), care_sheep.global_position + Vector3.UP * 0.55, 33.0)
+	care_sheep.global_position = Vector3(0, 0.1, 25)
+	care_sheep.visual.rotation.y = 0.0
+	for frame in range(120):
+		care_sheep.visual.update_pose(1.0 / 60.0, 0.0, true)
+	await _view("12_repos", care_sheep.global_position + Vector3(2.4, 1.5, -3.1), care_sheep.global_position + Vector3.UP * 0.45, 33.0)
 	quit(1 if _capture_failed else 0)
 
 func _view(label: String, from: Vector3, to: Vector3, fov: float) -> void:

@@ -50,3 +50,10 @@ implémentés pour revue. PLY-03 : adaptateur de maillages animés, prêt pour
 les modèles à recevoir ; retargeting/validation des actifs réels non réalisés.
 La préversion combinée est distincte de main ; tous les états restent soumis
 à l'approbation humaine.
+
+## Extension Sprint 6 (nouveaux tickets, distincts des 30 initiaux)
+| ID | Travail | Périmètre | État |
+|---|---|---|---|
+| [WLD-06](tickets/WLD-06.md) | Routines courtes et animation des villageois, interaction proche préservée | World/Narrative | Préversion S6 · revue humaine |
+| [AI-06](tickets/AI-06.md) | Poses de pâturage, boisson et repos, sans modifier la locomotion | IA/Art | Préversion S6 · revue humaine |
+| [QST-06](tickets/QST-06.md) | Service facultatif de village (panier), sans progression forcée | Narrative | Préversion S6 · revue humaine |

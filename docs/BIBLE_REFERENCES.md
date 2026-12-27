@@ -9,3 +9,9 @@
 | Jean 10:11–18 | Jésus se présente comme le bon berger. | Épilogue ou carnet de réflexion chrétien, pas assimilation de David à Jésus. |
 
 Les dix brebis, lieux précis et quêtes du prototype sont des inventions pédagogiques, non des détails attestés. Ne pas attribuer à Dieu des promesses inventées ; aucun système de « niveau de foi », ni de guérison garantie par une mécanique. Préférer références et paraphrases explicitement identifiées ; toute citation exacte doit être vérifiée dans une édition autorisée. Armel procède à la validation théologique finale. Les futurs dialogues, choix narratifs et contenus destinés aux enfants requièrent une relecture.
+
+### Sprint 6 — mission de service au village
+La potière, la voisine et la demande de retrouver un panier sont des éléments
+fictifs. Le service dans les petites choses constitue un rapprochement
+pédagogique avec Luc 16:10 (enseignement de Jésus bien après David), pas
+un épisode biblique ni une parole attribuée à Dieu. Validation humaine requise.

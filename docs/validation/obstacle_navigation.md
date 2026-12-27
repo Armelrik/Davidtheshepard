@@ -47,6 +47,19 @@ La vitesse, le déplacement maximal entre ticks, la distance entre brebis
 et les erreurs de formation sont mesurés. Ce chef de test n'est pas le
 personnage jouable ; les tests historiques utilisent le vrai David.
 
+**Résultat ciblé final : 16 contrôles réussis, 0 échec.**
+- Maison : erreur d'arrivée 0,079 m, détour latéral 3,048 m.
+- Abri : erreur d'arrivée 0,079 m, détour latéral 2,917 m.
+- Récupération de bordure réussie.
+- Dix brebis rassemblées au-delà de l'obstacle en 20 s simulées.
+- 27 arrêts du chef durant le stress ; erreur de formation maximale aux
+  arrêts 0,079 m ; aucune traversée d'obstacle ni sortie du sol.
+- Déplacement horizontal maximum 0,1500 m/tick ; vitesse 9,000 m/s ;
+  distance minimale entre centres des brebis 0,808 m (diamètre 0,66 m).
+- Régression de formation antérieure : 12/12 contrôles réussis pendant le
+  développement. Les résultats d'intégration et de la suite globale
+  finale sont rapportés séparément par l'intégrateur.
+
 ## Limites et revue humaine restante
 
 - Il ne s'agit **pas de NavigationAgent3D** ou de maillage de navigation.

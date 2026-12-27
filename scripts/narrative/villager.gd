@@ -1,18 +1,38 @@
 extends Node3D
-## Passive, reusable local NPC; optional dialogue does not advance the chapter.
+## Reusable local NPC: optional dialogue and opt-in deterministic local routine.
 const DialogueData = preload("res://resources/dialogues/dialogue_data.gd")
 const DialoguePresenter = preload("res://scripts/narrative/dialogue_presenter.gd")
 const Geometry = preload("res://scripts/world/geometry.gd")
 const Interaction = preload("res://scripts/player/interaction.gd")
 const MobileControls = preload("res://scripts/ui/mobile_controls.gd")
+const NavigationMap := preload("res://scripts/animals/obstacle_navigation.gd")
+const WALK_SPEED := 1.25
+const STOP_RADIUS := 4.0
+const INITIAL_WAIT := 2.0
+const STOP_WAIT := 1.2
+const MAX_OFFSET := 12.0
 
 @export var dialogue_resource: DialogueData
 @export var visual_override: PackedScene
+## Local XZ offsets from initial NPC location; must start at zero. A closed
+## route is accepted only when every leg is clear of the world colliders.
+@export var routine_offsets: PackedVector3Array = PackedVector3Array()
+@export var routine_initial_wait := INITIAL_WAIT
 var presenter: DialoguePresenter
 var actor: Node3D
 var _visual: Node3D
 var _nameplate: Label3D
 var _prompt: Label3D
+var _arms: Array[Node3D] = []
+var _feet: Array[MeshInstance3D] = []
+var _route: PackedVector3Array = PackedVector3Array()
+var _route_checked := false
+var _route_index := 1
+var _dwell := INITIAL_WAIT
+var _walking := false
+var _step := 0.0
+var _idle := 0.0
+var _walk_blend := 0.0
 
 func _ready() -> void:
 	add_to_group(Interaction.TARGET_GROUP)
@@ -52,6 +72,66 @@ func interact(candidate: Node3D) -> bool:
 		return false
 	return presenter.open_dialogue(dialogue_resource)
 
+## Read-only routine status for the integration and tests.
+func routine_is_valid() -> bool:
+	return not _route.is_empty()
+
+func is_walking() -> bool:
+	return _walking
+
+func _validate_route() -> void:
+	_route_checked = true
+	if routine_offsets.size() < 2 or routine_offsets.size() > 12:
+		return
+	if routine_offsets[0] != Vector3.ZERO:
+		return
+	var scope := get_parent() as Node3D
+	if scope == null:
+		return
+	var nav: RefCounted = NavigationMap.for_scope(scope, 1)
+	# Failing closed avoids walking out of an unbounded or unprepared world.
+	if not nav.has_bounds:
+		return
+	var candidate := PackedVector3Array()
+	for offset in routine_offsets:
+		if not offset.is_finite() or not is_zero_approx(offset.y) or offset.length() > MAX_OFFSET:
+			return
+		var point := scope.to_global(position + offset)
+		if not is_equal_approx(point.y, global_position.y):
+			return
+		candidate.append(point)
+	for index in range(candidate.size()):
+		var start := NavigationMap.planar(candidate[index])
+		var finish := NavigationMap.planar(candidate[(index + 1) % candidate.size()])
+		if start.distance_to(finish) < 0.2 or not nav.segment_clear(start, finish):
+			return
+	_route = candidate
+	_dwell = clampf(routine_initial_wait, 0.0, 20.0) if is_finite(routine_initial_wait) else INITIAL_WAIT
+
+func _physics_process(delta: float) -> void:
+	if not _route_checked:
+		_validate_route()
+	_walking = false
+	# Stop outside the interaction radius, including during any active modal.
+	# Nodes inherit pausable processing; the explicit guard also covers tests.
+	if get_tree().paused or _route.is_empty() or not is_finite(delta) or delta <= 0.0:
+		return
+	if is_instance_valid(actor) and actor.global_position.distance_squared_to(global_position) <= STOP_RADIUS * STOP_RADIUS:
+		return
+	if _dwell > 0.0:
+		_dwell = maxf(0.0, _dwell - delta)
+		return
+	var target := _route[_route_index]
+	var difference := target - global_position
+	global_position = global_position.move_toward(target, WALK_SPEED * delta)
+	_walking = true
+	if difference.length_squared() > 0.00001:
+		var yaw := atan2(difference.x, difference.z)
+		_visual.rotation.y = lerp_angle(_visual.rotation.y, yaw, clampf(delta * 6.0, 0.0, 1.0))
+	if global_position.is_equal_approx(target):
+		_route_index = (_route_index + 1) % _route.size()
+		_dwell = STOP_WAIT
+
 func _process(delta: float) -> void:
 	var nearby := can_interact(actor)
 	_prompt.visible = nearby
@@ -59,9 +139,25 @@ func _process(delta: float) -> void:
 		var difference := actor.global_position - global_position
 		var distance := difference.length()
 		_nameplate.visible = distance < 15.0
-		if nearby:
+		if distance <= STOP_RADIUS and distance > 0.01:
 			var yaw := atan2(difference.x, difference.z)
 			_visual.rotation.y = lerp_angle(_visual.rotation.y, yaw, clampf(delta * 6.0, 0.0, 1.0))
+	_animate_placeholder(delta)
+
+func _animate_placeholder(delta: float) -> void:
+	# User-supplied visual_override models keep their authored animation poses.
+	if _arms.is_empty():
+		return
+	_idle = fmod(_idle + delta * 1.7, TAU)
+	_step = fmod(_step + delta * 7.5, TAU)
+	_walk_blend = move_toward(_walk_blend, 1.0 if _walking else 0.0, delta * 4.0)
+	var stride := sin(_step) * _walk_blend
+	_visual.position.y = absf(stride) * 0.024 + sin(_idle) * 0.006
+	for i in range(_arms.size()):
+		var sign := -1.0 if i == 0 else 1.0
+		_arms[i].rotation.x = sign * stride * 0.26 + sin(_idle) * 0.025
+		_feet[i].position.y = 0.12 + maxf(0.0, stride * sign) * 0.065
+		_feet[i].position.z = 0.02 + stride * sign * 0.14
 
 func _label(caption: String, height: float, font_size: int, color: Color) -> Label3D:
 	var text := Label3D.new()
@@ -91,10 +187,14 @@ func _build_placeholder() -> void:
 	if elder:
 		Geometry.sph(_visual, Vector3(0, 1.58,0.19), Vector3(0.45,0.32,0.27), hair)
 	for side in [-1, 1]:
-		var shoulder := Geometry.sph(_visual, Vector3(side * 0.31,1.42,0), Vector3(0.25,0.34,0.29), accent)
+		var arm_pivot := Node3D.new()
+		arm_pivot.position = Vector3(side * 0.31, 1.42, 0)
+		_visual.add_child(arm_pivot)
+		_arms.append(arm_pivot)
+		var shoulder := Geometry.sph(arm_pivot, Vector3.ZERO, Vector3(0.25,0.34,0.29), accent)
 		shoulder.rotation.z = side * 0.17
-		var arm := Geometry.cylinder(_visual, Vector3(side * 0.40,1.12,0.04), 0.095, 0.08, 0.53, skin, 7)
+		var arm := Geometry.cylinder(arm_pivot, Vector3(side * 0.09,-0.30,0.04), 0.095, 0.08, 0.53, skin, 7)
 		arm.rotation.z = side * 0.17
-		Geometry.sph(_visual, Vector3(side * 0.44,0.86,0.05), Vector3(0.19,0.24,0.18), skin)
+		Geometry.sph(arm_pivot, Vector3(side * 0.13,-0.56,0.05), Vector3(0.19,0.24,0.18), skin)
 		Geometry.sph(_visual, Vector3(side * 0.105,1.83,0.23), Vector3(0.075,0.075,0.042), Color("#302b22"))
-		Geometry.box(_visual, Vector3(side * 0.16,0.12,0.02), Vector3(0.21,0.22,0.39), Color("#67503b"))
+		_feet.append(Geometry.box(_visual, Vector3(side * 0.16,0.12,0.02), Vector3(0.21,0.22,0.39), Color("#67503b")))

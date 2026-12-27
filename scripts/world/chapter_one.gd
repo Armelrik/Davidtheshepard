@@ -15,6 +15,7 @@ const MobileControls = preload("res://scripts/ui/mobile_controls.gd")
 const HUDScene = preload("res://scenes/ui/hud.tscn")
 const WorldScene = preload("res://scenes/world/world_map.tscn")
 const DialoguePresenter = preload("res://scripts/narrative/dialogue_presenter.gd")
+const VillageService = preload("res://scripts/narrative/village_service.gd")
 const VillagerScene = preload("res://scenes/npc/villager.tscn")
 const JesseDialogue = preload("res://resources/dialogues/jesse_fr.tres")
 const ArtisanDialogue = preload("res://resources/dialogues/artisan_fr.tres")
@@ -31,6 +32,7 @@ var _needs_summary := ""
 var hud: CanvasLayer
 var dialogue_presenter: DialoguePresenter
 var villagers: Array[Node3D] = []
+var village_service: Node3D
 var touch_controls: Control
 var camera: Camera3D
 var beacon: Node3D
@@ -57,6 +59,7 @@ func _ready() -> void:
 		var angle := float(id) * TAU / 9.0
 		animal.position = (PEN + Vector3(cos(angle) * 5.2, 0.1, sin(angle) * 5.2)) if id < 9 else LOST + Vector3(0, 0.1, 0)
 		add_child(animal)
+		animal.visual.configure_care_zones(PASTURE, WATER, PEN)
 		sheep.append(animal)
 	needs_monitor = FlockNeedsMonitor.new()
 	needs_monitor.configure(sheep, PASTURE, WATER, PEN)
@@ -80,6 +83,10 @@ func _ready() -> void:
 		touch_controls.camera = camera
 		touch_layer.add_child(touch_controls)
 	_build_village_dialogues()
+	village_service = VillageService.new()
+	village_service.actor = player
+	village_service.presenter = dialogue_presenter
+	add_child(village_service)
 	journal = ShepherdJournal.new()
 	add_child(journal)
 	beacon = Node3D.new()
@@ -102,6 +109,8 @@ func _build_village_dialogues() -> void:
 		npc.position = spec[2]
 		npc.presenter = dialogue_presenter
 		npc.actor = player
+		# Two short authored loops on the open plaza; not a new navigation mesh.
+		npc.routine_offsets = PackedVector3Array([Vector3.ZERO, Vector3(-2.5, 0, -1.5), Vector3(-1, 0, -3.5)]) if spec[0] == "Jesse" else PackedVector3Array([Vector3.ZERO, Vector3(3, 0, -1), Vector3(3, 0, -4)])
 		add_child(npc)
 		villagers.append(npc)
 
@@ -206,6 +215,10 @@ func refresh_hud() -> void:
 	var direction := "Repère : %s · %.0f m" % [bearing, distance]
 	if not _needs_summary.is_empty():
 		direction += "\n" + _needs_summary
+	if is_instance_valid(village_service):
+		var optional_goal: String = village_service.status_text()
+		if not optional_goal.is_empty():
+			direction += "\n" + optional_goal
 	if _checkpoint_message_remaining > 0.0:
 		direction += "\n" + checkpoint_message
 	hud.refresh(State.TITLES[state.stage], State.HINTS[state.stage], recruited_count(), direction, state.stage == State.Stage.COMPLETE)

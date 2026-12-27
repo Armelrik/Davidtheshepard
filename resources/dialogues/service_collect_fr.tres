@@ -1,0 +1,11 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/dialogues/dialogue_data.gd" id="1_dialogue"]
+
+[resource]
+script = ExtResource("1_dialogue")
+dialogue_id = &"service_collect"
+locale = &"fr"
+speaker_name = "La voisine"
+line_ids = PackedStringArray("handover", "direction")
+lines = PackedStringArray("Voici le panier de la potière. Merci d'être venu !", "Elle t'attend vers l'entrée ouest du hameau.")

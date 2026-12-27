@@ -6,8 +6,8 @@ extends Node3D
 @export_range(0.0, 1.0, 0.001) var start_phase := 0.37
 @export var auto_advance := true
 
-const MIN_AMBIENT_ENERGY := 0.55
-const MIN_KEY_ENERGY := 0.42
+const MIN_AMBIENT_ENERGY := 0.40
+const MIN_KEY_ENERGY := 0.30
 const SKY_UPDATE_STEP := 1.0 / 2400.0
 
 const NIGHT_TOP := Color("#304b70")
@@ -79,10 +79,10 @@ func _apply_lighting(force_sky_update: bool) -> void:
 	# A deliberately stylized key light doubles as soft moonlight. It stays above
 	# the ground even at night so sheep and golden objectives remain readable.
 	sun.rotation = Vector3(deg_to_rad(-24.0 - 44.0 * daylight), deg_to_rad(-40.0) + TAU * (_phase - 0.37), 0.0)
-	sun.light_energy = lerpf(MIN_KEY_ENERGY, 0.62, daylight)
+	sun.light_energy = lerpf(MIN_KEY_ENERGY, 0.48, daylight)
 	sun.light_color = NIGHT_KEY.lerp(DAY_KEY, daylight).lerp(TWILIGHT_KEY, twilight)
 	_environment.ambient_light_sky_contribution = 0.0
-	_environment.ambient_light_energy = lerpf(MIN_AMBIENT_ENERGY, 0.72, daylight)
+	_environment.ambient_light_energy = lerpf(MIN_AMBIENT_ENERGY, 0.52, daylight)
 	_environment.ambient_light_color = NIGHT_AMBIENT.lerp(DAY_AMBIENT, daylight)
 	# Limit sky map recalculations on the compatibility/mobile renderer. During
 	# a normal 6-minute cycle, the color delta per update is visually tiny.

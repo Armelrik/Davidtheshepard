@@ -73,3 +73,9 @@ sont suivis sans sanction ; le carnet (J ou bouton Carnet) s'enrichit avec les
 contournement local, sans navmesh. Le carnet et les besoins n'altèrent pas la
 sauvegarde. Windows et Web prévus sur la branche preview/sprint-5 ; validation
 humaine avant fusion ou publication.
+
+## Préversion Sprint 6 — Bethléem vivant
+Voir [guide de préversion](docs/SPRINT6_PREVIEW.md). Routines locales de villageois,
+poses visuelles de soin dans les zones, petite mission facultative de service.
+La progression principale est inchangée et la lumière est adoucie. Le jeu reste
+une fiction pédagogique, pas une reconstitution attestée.
