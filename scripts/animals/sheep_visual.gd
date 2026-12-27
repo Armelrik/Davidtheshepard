@@ -13,6 +13,10 @@ const HOOF := Color("#473d32")
 const EAR_INNER := Color("#d3a68e")
 const EYE := Color("#292723")
 const NOSE := Color("#604a3b")
+const STATIONARY_SPEED := 0.15
+const PASTURE_RADIUS := 8.0
+const WATER_RADIUS := 6.0
+const PEN_RADIUS := 6.5
 
 var _body: MeshInstance3D
 var _head: MeshInstance3D
@@ -20,6 +24,12 @@ var _legs: Array[MeshInstance3D] = []
 var _step := 0.0
 var _walk := 0.0
 var _idle := 0.0
+var _rest := 0.0
+var _care_configured := false
+var _pasture := Vector3.ZERO
+var _water := Vector3.ZERO
+var _pen := Vector3.ZERO
+var _care_pose: StringName = &"idle"
 
 func build(id: int) -> void:
 	var variant := posmod(id, FLEECE.size())
@@ -34,19 +44,81 @@ func build(id: int) -> void:
 	_idle = float(id) * 1.73
 	_step = float(id) * 0.93
 
+## Landmarks are supplied by the chapter after the rig is built. No quest
+## state, needs, colliders or steering data are written by this visual layer.
+func configure_care_zones(pasture: Vector3, water: Vector3, pen: Vector3) -> void:
+	_pasture = pasture
+	_water = water
+	_pen = pen
+	_care_configured = true
+
+func care_pose() -> StringName:
+	return _care_pose
+
+func _near(position: Vector3, target: Vector3, radius: float) -> bool:
+	return Vector2(position.x - target.x, position.z - target.z).length_squared() <= radius * radius
+
+func _select_pose(speed: float, recruited: bool) -> StringName:
+	if speed > STATIONARY_SPEED:
+		return &"walk"
+	if _care_configured and is_inside_tree():
+		# The radii match the visible terrain patches, not the broader objective
+		# radius. Thus drinking does not animate far from the water itself.
+		var position_in_world := global_position
+		if _near(position_in_world, _water, WATER_RADIUS):
+			return &"drink"
+		if _near(position_in_world, _pasture, PASTURE_RADIUS):
+			return &"graze"
+		if _near(position_in_world, _pen, PEN_RADIUS):
+			return &"rest"
+		return &"idle"
+	# Standalone art previews and previously authored fixtures retain their
+	# original ambient grazing behaviour where no zones were configured.
+	return &"idle" if recruited else &"graze"
+
 func update_pose(delta: float, speed: float, recruited: bool) -> void:
+	if _body == null or not is_finite(delta) or delta <= 0.0 or not is_finite(speed) or speed < 0.0:
+		return
+	_care_pose = _select_pose(speed, recruited)
 	_idle = fmod(_idle + delta * 0.92, TAU)
 	_step = fmod(_step + minf(speed * 7.5, 28.0) * delta, TAU)
 	var blend := 1.0 - exp(-10.0 * delta)
-	_walk = lerpf(_walk, clampf(speed / 1.8, 0.0, 1.0), blend)
+	var walking := _care_pose == &"walk"
+	_walk = lerpf(_walk, clampf(speed / 1.8, 0.0, 1.0) if walking else 0.0, blend)
+	# A moving body is never shown with its legs tucked. While standing, the
+	# transition to and from resting is soft and only affects mesh parts.
+	_rest = 0.0 if walking else lerpf(_rest, 1.0 if _care_pose == &"rest" else 0.0, blend)
 	var stride := sin(_step) * _walk
 	for i in range(_legs.size()):
 		# Diagonal pairs alternate. Hooves rest on the ground at idle.
-		_legs[i].rotation.x = stride * (0.50 if i == 0 or i == 3 else -0.50)
-	_body.position.y = absf(stride) * 0.024 + sin(_idle) * 0.008
-	var graze := (0.0 if recruited else smoothstep(0.25, 0.85, sin(_idle))) * (1.0 - _walk * 0.7)
-	_head.position.y = lerpf(_head.position.y, 0.78 + _body.position.y - graze * 0.16, blend)
-	_head.rotation.x = lerpf(_head.rotation.x, -graze * 1.05 - stride * 0.10, blend)
+		var leg := _legs[i]
+		var swing := stride * (0.50 if i == 0 or i == 3 else -0.50)
+		var bend := (1.15 if i >= 2 else -1.15) * _rest
+		leg.rotation.x = lerpf(swing, bend, _rest)
+		leg.position.y = 0.52 - 0.17 * _rest
+		if _rest > 0.001:
+			# Bound the folded hoof above the ground during the whole transition.
+			# The hoof is an ellipsoid centred at (0, -0.463, -0.019), and
+			# its vertical support radius varies with rotation around X.
+			var angle := leg.rotation.x
+			var cy := -0.463 * cos(angle) + 0.019 * sin(angle)
+			var radius := Vector2(0.057 * cos(angle), 0.115 * sin(angle)).length()
+			leg.position.y = maxf(leg.position.y, -cy + radius)
+	_body.position.y = absf(stride) * 0.024 + sin(_idle) * 0.008 - _rest * 0.22
+	var graze := (smoothstep(0.25, 0.85, sin(_idle)) if _care_pose == &"graze" else 0.0) * (1.0 - _walk * 0.7)
+	var drink := 0.0
+	if _care_pose == &"drink":
+		# Face the source rather than lowering the muzzle away from the pool.
+		var parent_node := get_parent() as Node3D
+		if is_instance_valid(parent_node):
+			var toward := parent_node.to_local(_water) - position
+			if Vector2(toward.x, toward.z).length_squared() > 0.01:
+				rotation.y = lerp_angle(rotation.y, atan2(-toward.x, -toward.z), blend)
+		drink = 0.94 + sin(_idle * 8.0) * 0.06
+	var head_height := 0.78 + _body.position.y - graze * 0.16 - drink * 0.17
+	var head_pitch := -graze * 1.05 - drink * 1.12 - stride * 0.10 + _rest * 0.16
+	_head.position.y = lerpf(_head.position.y, head_height, blend)
+	_head.rotation.x = lerpf(_head.rotation.x, head_pitch, blend)
 	_head.rotation.z = sin(_idle * 2.0) * 0.035
 
 func _part(mesh: Mesh, position_in_rig: Vector3, part_name: String) -> MeshInstance3D:
