@@ -1,4 +1,4 @@
-[gd_scene load_steps=54 format=3]
+[gd_scene load_steps=55 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/world/landmarks/pen.tscn" id="scene_pen"]
 
@@ -17,6 +17,8 @@
 [ext_resource type="Script" path="res://scripts/world/day_cycle.gd" id="day_cycle"]
 
 [ext_resource type="Script" path="res://scripts/world/landscape_detail.gd" id="landscape_detail"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/bethlehem_hamlet.tscn" id="scene_bethlehem_hamlet"]
 
 [sub_resource type="ProceduralSkyMaterial" id="sky_material"]
 sky_top_color = Color(0.44706, 0.62353, 0.72941, 1)
@@ -507,7 +509,7 @@ rotation = Vector3(0, 2.13, 0)
 scale = Vector3(1.14, 1.14, 1.14)
 
 [node name="Olive5" parent="Scenery/Trees" instance=ExtResource("scene_olive_tree")]
-position = Vector3(34, 0, 22)
+position = Vector3(38.5, 0, 20)
 rotation = Vector3(0, 2.84, 0)
 scale = Vector3(0.86, 0.86, 0.86)
 
@@ -565,7 +567,7 @@ rotation = Vector3(0, 0.52829, 0)
 scale = Vector3(0.70484, 0.70484, 0.70484)
 
 [node name="Stone2" parent="Scenery/Rocks" instance=ExtResource("scene_stone_cluster")]
-position = Vector3(21.05477, 0, 18.07713)
+position = Vector3(14.8, 0, 19.0)
 rotation = Vector3(0, 0.11768, 0)
 scale = Vector3(0.66814, 0.66814, 0.66814)
 
@@ -580,7 +582,7 @@ rotation = Vector3(0, -3.12439, 0)
 scale = Vector3(0.62095, 0.62095, 0.62095)
 
 [node name="Stone5" parent="Scenery/Rocks" instance=ExtResource("scene_stone_cluster")]
-position = Vector3(29.68199, 0, 29.08985)
+position = Vector3(37.7, 0, 34.8)
 rotation = Vector3(0, 0.3414, 0)
 scale = Vector3(0.61512, 0.61512, 0.61512)
 
@@ -635,7 +637,7 @@ rotation = Vector3(0, -2.9379, 0)
 scale = Vector3(0.54353, 0.54353, 0.54353)
 
 [node name="Stone16" parent="Scenery/Rocks" instance=ExtResource("scene_stone_cluster")]
-position = Vector3(21.64671, 0, 31.13766)
+position = Vector3(14.9, 0, 30.5)
 rotation = Vector3(0, 1.15676, 0)
 scale = Vector3(0.80926, 0.80926, 0.80926)
 
@@ -987,3 +989,6 @@ mesh = SubResource("mesh_Hill2")
 
 [node name="LandscapeDetail" type="Node3D" parent="."]
 script = ExtResource("landscape_detail")
+
+[node name="BethlehemHamlet" parent="Landmarks" instance=ExtResource("scene_bethlehem_hamlet")]
+position = Vector3(26, 0, 24)

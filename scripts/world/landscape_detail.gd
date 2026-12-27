@@ -34,6 +34,10 @@ func _ready() -> void:
 	_build_paths()
 	_scatter_detail()
 	_build_boundary_stones()
+	for grass in world.get_node("Scenery/Grass").get_children():
+		var p := Vector2(grass.position.x, grass.position.z)
+		if p.x > 14.0 and p.x < 39.5 and p.y > 14.0 and p.y < 39.0:
+			grass.hide()
 
 func _mesh(name_hint: String, st: SurfaceTool, double_sided := false) -> MeshInstance3D:
 	var node := MeshInstance3D.new()
@@ -169,6 +173,9 @@ func _path_color(p: Vector3, u: float) -> Color:
 	return Color("#c7ae7d").lerp(_ground_color(Vector2(p.x, p.z)), smoothstep(0.55, 1.0, absf(u)))
 
 func _clearance(p: Vector2) -> bool:
+	# Keep the village plaza, houses and western approach free of tall random foliage.
+	if (p.x > 14.0 and p.x < 39.5 and p.y > 14.0 and p.y < 39.0) or (p.x > 7.0 and p.x < 16.0 and absf(p.y - 24.5) < 1.8):
+		return false
 	for goal in GOALS:
 		if p.distance_to(goal) < 8.3:
 			return false
