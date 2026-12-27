@@ -3,6 +3,8 @@ extends Node3D
 const Geometry = preload("res://scripts/world/geometry.gd")
 const Controls = preload("res://scripts/core/controls.gd")
 const State = preload("res://scripts/core/chapter_state.gd")
+const SaveService = preload("res://scripts/core/save_service.gd")
+const Steering = preload("res://scripts/animals/flock_controller.gd")
 const PlayerScene = preload("res://scenes/player/player.tscn")
 const SheepScene = preload("res://scenes/animals/sheep.tscn")
 const HUDScene = preload("res://scenes/ui/hud.tscn")
@@ -18,6 +20,13 @@ var hud: CanvasLayer
 var camera: Camera3D
 var beacon: Node3D
 var rng := RandomNumberGenerator.new()
+
+@export var checkpoint_path := SaveService.DEFAULT_PATH
+var checkpoint_settings: Dictionary = SaveService.DEFAULT_SETTINGS.duplicate()
+var checkpoint_message := ""
+var _checkpoint_message_remaining := 0.0
+var _save_service: SaveService
+var _checkpoint_active := false
 
 func _ready() -> void:
 	Controls.install()
@@ -46,7 +55,68 @@ func _ready() -> void:
 	add_child(beacon)
 	Geometry.cylinder(beacon, Vector3(0, 3.5, 0), 0.09, 0.17, 7.0, Color("#f7d56f"), 6)
 	Geometry.sph(beacon, Vector3(0, 7.1, 0), Vector3(0.7, 0.7, 0.7), Color("#e7b54e"))
+	# Current scene identity is reliable after insertion; standalone fixtures never touch saves.
+	call_deferred("_initialize_checkpoint")
 	refresh_hud()
+
+func _initialize_checkpoint() -> void:
+	if _checkpoint_active or get_tree().current_scene != self:
+		return
+	_checkpoint_active = true
+	_save_service = SaveService.new(checkpoint_path)
+	var saved := _save_service.load_checkpoint()
+	_show_checkpoint_message(_save_service.last_message)
+	if not saved.is_empty():
+		if state.restore_stage(saved.stage):
+			checkpoint_settings = saved.settings.duplicate()
+			_restore_formation(saved.recruited_ids)
+		else:
+			_show_checkpoint_message("Sauvegarde invalide : nouvelle partie.")
+	state.objective_changed.connect(_save_progress)
+	refresh_hud()
+
+func _restore_formation(ids: Array) -> void:
+	# Deterministic known landmarks, not coordinates from disk. At the end of each
+	# objective, resume at that objective's safe anchor with the recruited flock.
+	var anchor := PEN
+	match state.stage:
+		State.Stage.WATER: anchor = PASTURE
+		State.Stage.LOST: anchor = WATER
+		State.Stage.RETURN: anchor = LOST
+	player.global_position = anchor + Vector3.UP * 0.1
+	player.velocity = Vector3.ZERO
+	for animal in sheep:
+		if ids.has(animal.sheep_id):
+			animal.global_position = anchor + Steering.formation_offset(animal.sheep_id) + Vector3.UP * 0.1
+			animal.velocity = Vector3.ZERO
+			animal.recruit(player)
+	camera.global_position = player.global_position + Vector3(0, 10.5, 14)
+	camera.look_at(player.global_position + Vector3(0, 0.9, 0))
+
+func _save_progress(_previous: int, next: int) -> void:
+	if not _checkpoint_active:
+		return
+	var ids: Array[int] = []
+	for animal in sheep:
+		if animal.following:
+			ids.append(animal.sheep_id)
+	_save_service.save_checkpoint(next, ids, checkpoint_settings)
+	_show_checkpoint_message(_save_service.last_message)
+
+func _show_checkpoint_message(message: String) -> void:
+	checkpoint_message = message
+	_checkpoint_message_remaining = 4.0
+	print("CHECKPOINT: ", message)
+
+func restart_chapter() -> bool:
+	if get_tree().current_scene != self:
+		return false
+	if _checkpoint_active and not _save_service.clear():
+		_show_checkpoint_message(_save_service.last_message)
+		refresh_hud()
+		return false
+	get_tree().paused = false
+	return get_tree().reload_current_scene() == OK
 
 func call_flock(origin: Vector3) -> void:
 	for animal in sheep:
@@ -83,18 +153,22 @@ func refresh_hud() -> void:
 	var bearing := "ici"
 	if distance > 6.0:
 		bearing = ("est" if diff.x > 0 else "ouest") if absf(diff.x) > absf(diff.z) else ("sud" if diff.z > 0 else "nord")
-	hud.refresh(State.TITLES[state.stage], State.HINTS[state.stage], recruited_count(), "Repère : %s · %.0f m" % [bearing, distance], state.stage == State.Stage.COMPLETE)
+	var direction := "Repère : %s · %.0f m" % [bearing, distance]
+	if _checkpoint_message_remaining > 0.0:
+		direction += "\n" + checkpoint_message
+	hud.refresh(State.TITLES[state.stage], State.HINTS[state.stage], recruited_count(), direction, state.stage == State.Stage.COMPLETE)
 	if is_instance_valid(beacon):
 		beacon.position = goal
 		beacon.visible = state.stage not in [State.Stage.GATHER, State.Stage.COMPLETE]
 
 func _physics_process(delta: float) -> void:
+	_checkpoint_message_remaining = maxf(0.0, _checkpoint_message_remaining - delta)
 	camera.position = camera.position.lerp(player.global_position + Vector3(0, 10.5, 14), minf(delta * 6.0, 1.0))
 	camera.look_at(player.global_position + Vector3(0, 0.9, 0))
 	advance_objective()
 	refresh_hud()
 	if Input.is_action_just_pressed("restart"):
-		get_tree().reload_current_scene()
+		restart_chapter()
 
 func _build_world() -> void:
 	# The packed chapter includes the map so creators can inspect it in the editor.
