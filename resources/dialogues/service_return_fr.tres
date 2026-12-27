@@ -1,0 +1,12 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/dialogues/dialogue_data.gd" id="1_dialogue"]
+
+[resource]
+script = ExtResource("1_dialogue")
+dialogue_id = &"service_return"
+locale = &"fr"
+speaker_name = "La potière"
+line_ids = PackedStringArray("thanks", "reflection")
+lines = PackedStringArray("Merci, David ! Tu m'as rendu un vrai service.", "Les petits gestes attentifs comptent. Tu peux reprendre ton chemin.")
+biblical_reference = "Luc 16:10"
