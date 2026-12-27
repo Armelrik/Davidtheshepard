@@ -1,0 +1,43 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quests/quest_rules.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+steps = Array[Dictionary]([{
+"id": "gather",
+"minimum_recruited": 9,
+"minimum_nearby": 0,
+"requires_goal": false,
+"next_stage": 1
+}, {
+"id": "pasture",
+"minimum_recruited": 9,
+"minimum_nearby": 9,
+"requires_goal": true,
+"next_stage": 2
+}, {
+"id": "water",
+"minimum_recruited": 9,
+"minimum_nearby": 9,
+"requires_goal": true,
+"next_stage": 3
+}, {
+"id": "lost",
+"minimum_recruited": 10,
+"minimum_nearby": 0,
+"requires_goal": false,
+"next_stage": 4
+}, {
+"id": "return",
+"minimum_recruited": 10,
+"minimum_nearby": 10,
+"requires_goal": true,
+"next_stage": 5
+}, {
+"id": "complete",
+"minimum_recruited": 0,
+"minimum_nearby": 0,
+"requires_goal": false,
+"next_stage": -1
+}])
