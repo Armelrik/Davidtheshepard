@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/david_visual.gd" id="1_visual"]
 [ext_resource type="ArrayMesh" path="res://assets/models/david/torso.obj" id="2_torso"]
@@ -8,6 +8,7 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/david/thigh.obj" id="6_thigh"]
 [ext_resource type="ArrayMesh" path="res://assets/models/david/shin.obj" id="7_shin"]
 [ext_resource type="ArrayMesh" path="res://assets/models/david/staff.obj" id="8_staff"]
+[ext_resource type="Script" path="res://scripts/player/rigged_visual_driver.gd" id="9_external"]
 
 [sub_resource type="StandardMaterial3D" id="Material_call"]
 resource_local_to_scene = true
@@ -92,3 +93,6 @@ mesh = SubResource("Mesh_ring")
 material_override = SubResource("Material_call")
 visible = false
 cast_shadow = 0
+
+[node name="RiggedModel" type="Node3D" parent="."]
+script = ExtResource("9_external")
