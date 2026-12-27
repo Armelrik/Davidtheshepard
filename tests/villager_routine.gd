@@ -26,6 +26,8 @@ func frames(count: int) -> void:
 
 func make_npc(scope: Node3D, actor: Node3D, presenter: CanvasLayer, start: Vector3, data: Resource, offsets: PackedVector3Array) -> Node3D:
 	var npc := Villager.instantiate()
+	# This legacy fixture explicitly verifies the procedural limb animation.
+	npc.use_character_model = false
 	npc.dialogue_resource = data
 	npc.actor = actor
 	npc.presenter = presenter

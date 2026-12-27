@@ -3,13 +3,17 @@ extends Node3D
 const Geometry := preload("res://scripts/world/geometry.gd")
 const Interaction := preload("res://scripts/player/interaction.gd")
 const MobileControls := preload("res://scripts/ui/mobile_controls.gd")
+const NPCVisual := preload("res://scripts/narrative/npc_rigged_visual.gd")
+const MODEL_PATH := "res://assets/models/quaternius/Villageoise.glb"
 
 enum Role { REQUESTER, NEIGHBOR }
 var service: Node
 var role: Role = Role.REQUESTER
 var actor: Node3D
 var basket: Node3D
+@export var use_character_model := true
 var _visual: Node3D
+var _rigged: NPCVisual
 var _nameplate: Label3D
 var _hint: Label3D
 var _prompt: Label3D
@@ -19,7 +23,8 @@ func _ready() -> void:
 	_visual = Node3D.new()
 	_visual.name = "Visual"
 	add_child(_visual)
-	_build_placeholder()
+	if not _try_character_model():
+		_build_placeholder()
 	basket = Node3D.new()
 	basket.name = "Basket"
 	basket.position = Vector3(0.82, 0.02, 0)
@@ -32,11 +37,52 @@ func _ready() -> void:
 	_hint.hide()
 	_prompt.hide()
 
+func character_model_path() -> String:
+	return MODEL_PATH
+
+func has_rigged_visual() -> bool:
+	return is_instance_valid(_rigged) and _rigged.is_active()
+
+func rigged_clip() -> StringName:
+	return _rigged.current_clip() if has_rigged_visual() else &""
+
+func _try_character_model() -> bool:
+	if not use_character_model or not ResourceLoader.exists(MODEL_PATH, "PackedScene"):
+		return false
+	var scene := ResourceLoader.load(MODEL_PATH, "PackedScene") as PackedScene
+	if scene == null:
+		return false
+	var driver := NPCVisual.new()
+	driver.name = "RiggedModel"
+	driver.model_scene = scene
+	driver.model_scale = 1.0 if role == Role.REQUESTER else 0.96
+	driver.model_yaw_degrees = 0.0
+	driver.idle_animation = &"Idle"
+	driver.walk_animation = &"Walk"
+	driver.run_animation = &""
+	driver.call_animation = &""
+	if is_instance_valid(service):
+		driver.presenter = service.presenter
+	_visual.add_child(driver)
+	if not driver.is_active():
+		_visual.remove_child(driver)
+		driver.queue_free()
+		return false
+	_rigged = driver
+	return true
+
 func can_interact(candidate: Node3D) -> bool:
 	return is_instance_valid(service) and service.can_interact_target(role, candidate)
 
 func interact(candidate: Node3D) -> bool:
-	return is_instance_valid(service) and service.begin_dialogue(role, candidate)
+	if not is_instance_valid(service) or not service.begin_dialogue(role, candidate):
+		return false
+	if has_rigged_visual() and is_instance_valid(service.presenter):
+		# Service may present an offer, reminder, or delivery conversation.
+		# Bind the successful interaction's resource, never the other target.
+		_rigged.presenter = service.presenter
+		_rigged.dialogue_resource = service.presenter.current
+	return true
 
 func _process(delta: float) -> void:
 	if not is_instance_valid(actor) or not is_instance_valid(service):
@@ -52,6 +98,8 @@ func _process(delta: float) -> void:
 	_prompt.visible = nearby
 	if nearby and Vector2(diff.x, diff.z).length_squared() > 0.001:
 		_visual.rotation.y = lerp_angle(_visual.rotation.y, atan2(diff.x, diff.z), clampf(delta * 6.0, 0.0, 1.0))
+	if has_rigged_visual():
+		_rigged.update_pose(delta, 0.0, 1.0)
 
 func _label(caption: String, height: float, font_size: int, color: Color) -> Label3D:
 	var text := Label3D.new()

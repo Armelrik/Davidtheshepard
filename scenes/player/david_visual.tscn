@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/david_visual.gd" id="1_visual"]
 [ext_resource type="ArrayMesh" path="res://assets/models/david/torso.obj" id="2_torso"]
@@ -9,6 +9,8 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/david/shin.obj" id="7_shin"]
 [ext_resource type="ArrayMesh" path="res://assets/models/david/staff.obj" id="8_staff"]
 [ext_resource type="Script" path="res://scripts/player/rigged_visual_driver.gd" id="9_external"]
+
+[ext_resource type="PackedScene" path="res://assets/models/quaternius/David_Prototype.glb" id="10_model"]
 
 [sub_resource type="StandardMaterial3D" id="Material_call"]
 resource_local_to_scene = true
@@ -96,3 +98,11 @@ cast_shadow = 0
 
 [node name="RiggedModel" type="Node3D" parent="."]
 script = ExtResource("9_external")
+model_scene = ExtResource("10_model")
+model_scale = 1.0
+model_yaw_degrees = 180.0
+idle_animation = &"Idle"
+walk_animation = &"Walk"
+run_animation = &"Jog_Fwd"
+call_animation = &"Interact"
+pickup_animation = &"PickUp_Table"
