@@ -1,0 +1,61 @@
+extends SceneTree
+## Capture the actual chapter in a graphical Godot session, not a mockup.
+## Usage: godot --path . --script res://tools/capture_art.gd -- /absolute/output
+
+const Chapter = preload("res://scenes/world/chapter_one.tscn")
+
+var _output_directory: String
+var _chapter: Node3D
+var _camera: Camera3D
+var _capture_failed := false
+
+func _initialize() -> void:
+	call_deferred("_capture")
+
+func _capture() -> void:
+	if DisplayServer.get_name() == "headless":
+		push_error("Art capture requires a graphical renderer.")
+		quit(1)
+		return
+	var args := OS.get_cmdline_user_args()
+	_output_directory = args[0] if not args.is_empty() else ProjectSettings.globalize_path("user://art-captures")
+	if DirAccess.make_dir_recursive_absolute(_output_directory) != OK:
+		push_error("Cannot create capture directory.")
+		quit(1)
+		return
+	root.size = Vector2i(1280, 720)
+	_chapter = Chapter.instantiate()
+	root.add_child(_chapter)
+	# Intentionally not current_scene: capture cannot read or overwrite gameplay saves.
+	for frame in range(12):
+		await physics_frame
+	_camera = _chapter.camera
+	_camera.set_physics_process(false)
+	var player: Node3D = _chapter.player
+	var sheep: Node3D = _chapter.sheep[0]
+	await _view("01_gameplay", player.global_position + Vector3(0, 10.5, 14), player.global_position + Vector3.UP, 52.0)
+	_chapter.process_mode = Node.PROCESS_MODE_DISABLED
+	_chapter.hud.hide()
+	_chapter.beacon.hide()
+	var visual: Node3D = player.get_node("Visual")
+	visual.rotation.y = 0.0
+	await _view("02_david", player.global_position + Vector3(2.6, 1.9, -4.5), player.global_position + Vector3.UP * 0.9, 29.0)
+	var flock_visual: Node3D = sheep.visual
+	flock_visual.rotation.y = 0.0
+	await _view("03_brebis", sheep.global_position + Vector3(1.7, 1.3, -2.7), sheep.global_position + Vector3.UP * 0.6, 30.0)
+	await _view("04_paysage", Vector3(9, 14, 33), Vector3(-7, 1, -24), 66.0)
+	quit(1 if _capture_failed else 0)
+
+func _view(label: String, from: Vector3, to: Vector3, fov: float) -> void:
+	_camera.global_position = from
+	_camera.look_at(to)
+	_camera.fov = fov
+	for frame in range(4):
+		await process_frame
+		await RenderingServer.frame_post_draw
+	var image := root.get_texture().get_image()
+	if image == null or image.is_empty() or image.save_png(_output_directory.path_join(label + ".png")) != OK:
+		push_error("Cannot capture " + label)
+		_capture_failed = true
+		return
+	print("CAPTURE OK: ", label, " ", image.get_size())

@@ -1,4 +1,6 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/olive_tree_art.gd" id="1_art"]
 
 [sub_resource type="StandardMaterial3D" id="mat_Trunk"]
 resource_name = "Trunk"
@@ -80,6 +82,7 @@ radial_segments = 8
 rings = 4
 
 [node name="OliveTree" type="Node3D"]
+script = ExtResource("1_art")
 
 [node name="Trunk" type="MeshInstance3D" parent="."]
 position = Vector3(0, 1.3, 0)

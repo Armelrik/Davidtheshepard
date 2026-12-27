@@ -2,6 +2,7 @@ extends CharacterBody3D
 
 const Geometry = preload("res://scripts/world/geometry.gd")
 const Steering = preload("res://scripts/animals/flock_controller.gd")
+const SheepVisual := preload("res://scripts/animals/sheep_visual.gd")
 const GRAZE_SPEED := 0.8
 const ACCELERATION := 18.0
 const BRAKING := 20.0
@@ -9,7 +10,7 @@ const BRAKING := 20.0
 var following := false
 var leader: Node3D
 var home := Vector3.ZERO
-var visual: Node3D
+var visual: SheepVisual
 var phase := 0.0
 var lost_marker: MeshInstance3D
 
@@ -17,14 +18,10 @@ func _ready() -> void:
 	home = global_position
 	add_to_group(Steering.GROUP)
 	phase = float(sheep_id) * 1.73
-	visual = Node3D.new()
+	visual = SheepVisual.new()
+	visual.name = "SheepVisual"
 	add_child(visual)
-	Geometry.sph(visual, Vector3(0, 0.66, 0.03), Vector3(1.02, 0.88, 1.30), Color("#f3ebd7"))
-	Geometry.sph(visual, Vector3(0, 0.68, -0.60), Vector3(0.55, 0.65, 0.55), Color("#b38e70"))
-	for x in [-0.30, 0.30]:
-		Geometry.sph(visual, Vector3(x, 0.78, -0.53), Vector3(0.35, 0.20, 0.35), Color("#9b7659"))
-		for z in [-0.31, 0.38]:
-			Geometry.box(visual, Vector3(x, 0.24, z), Vector3(0.15, 0.47, 0.16), Color("#806c57"))
+	visual.build(sheep_id)
 	lost_marker = Geometry.sph(visual, Vector3(0, 1.45, 0), Vector3(0.21, 0.21, 0.21), Color("#e6bc51"))
 	lost_marker.visible = sheep_id == 9
 
@@ -47,6 +44,7 @@ func _physics_process(delta: float) -> void:
 	if actual.length_squared() > 0.01:
 		var direction := actual.normalized()
 		visual.rotation.y = lerp_angle(visual.rotation.y, atan2(-direction.x, -direction.z), minf(delta * 8.0, 1.0))
+	visual.update_pose(delta, actual.length(), following)
 
 func _desired_planar_velocity() -> Vector3:
 	var desired: Vector3

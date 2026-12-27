@@ -1,4 +1,4 @@
-[gd_scene load_steps=53 format=3]
+[gd_scene load_steps=54 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/world/landmarks/pen.tscn" id="scene_pen"]
 
@@ -15,6 +15,8 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/grass_tuft.tscn" id="scene_grass_tuft"]
 
 [ext_resource type="Script" path="res://scripts/world/day_cycle.gd" id="day_cycle"]
+
+[ext_resource type="Script" path="res://scripts/world/landscape_detail.gd" id="landscape_detail"]
 
 [sub_resource type="ProceduralSkyMaterial" id="sky_material"]
 sky_top_color = Color(0.44706, 0.62353, 0.72941, 1)
@@ -981,3 +983,6 @@ position = Vector3(57.06339, 0.3, -18.54102)
 rotation = Vector3(0, 5.96903, 0)
 scale = Vector3(18.29106, 10.7293, 12.28974)
 mesh = SubResource("mesh_Hill2")
+
+[node name="LandscapeDetail" type="Node3D" parent="."]
+script = ExtResource("landscape_detail")

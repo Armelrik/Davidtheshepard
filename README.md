@@ -47,3 +47,13 @@ Pour chaque ticket : branche `feat/<id>-<slug>`, tests locaux, PR, revue agent Q
 
 ## Propriété et assets
 Pas de licence open source supposée ; le propriétaire décidera de la licence et des conditions de diffusion. Aucun actif tiers intégré. Tenir un registre des sources/licences avant toute intégration (`assets/README.md`).
+
+## Préversion artistique ART-01
+La branche dédiée poursuit la préversion Sprint 3 : nouveaux maillages de David,
+brebis animées et paysage enrichi. Toujours Godot 4.8 Compatibility, sans asset
+externe ni plugin. Les fichiers OBJ de David peuvent être ouverts dans Blender ;
+le générateur Python est fourni. Le script `tools/capture_art.gd` produit des
+captures PNG du chapitre (pas de maquette) dans une session Godot graphique :
+`godot --path . --script res://tools/capture_art.gd -- /chemin/absolu/captures`.
+La CI Art preview exporte le jeu Web et tente les captures. Ne publie pas
+automatiquement sur GitHub Pages ; attendre la validation humaine finale.
