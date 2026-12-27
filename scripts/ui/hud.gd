@@ -15,6 +15,7 @@ var controls: PanelContainer
 var ending_title: Label
 var control_labels: Array[Label] = []
 var pause_menu: CanvasLayer
+var _layout_frames := 0
 
 func label(text: String, font_size: int, color: Color = Color("#f8f2dd")) -> Label:
 	var item := Label.new()
@@ -107,14 +108,29 @@ func _layout() -> void:
 	stats.size = Vector2(stats_width, 0)
 	counter_label.add_theme_font_size_override("font_size", 15 if compact else 22)
 	var control_width := minf(840.0, size.x - 2.0 * margin)
-	controls.size = Vector2(control_width, 0.0)
+	controls.size.x = control_width
 	for line in control_labels:
 		line.add_theme_font_size_override("font_size", 13 if compact else 15)
-	controls.position = Vector2(margin, size.y - maxf(controls.get_combined_minimum_size().y, 66.0) - margin)
+	# Wrapped Label minimum sizes are recomputed by containers after their width changes.
+	# Settle over the next few frames rather than retaining the initial giant panel.
+	_layout_frames = 4
+	_settle_controls()
 	var ending_width := minf(540.0, size.x - 2.0 * margin)
 	ending_title.add_theme_font_size_override("font_size", 24 if compact else 32)
 	ending.size = Vector2(ending_width, 0.0)
 	ending.position = Vector2((size.x - ending_width) * 0.5, (size.y - ending.get_combined_minimum_size().y) * 0.5)
+
+func _process(_delta: float) -> void:
+	if _layout_frames > 0:
+		_layout_frames -= 1
+		_settle_controls()
+
+func _settle_controls() -> void:
+	if not is_instance_valid(controls):
+		return
+	var margin := 16.0 * clampf(root.size.x / 1280.0, 0.62, 1.0)
+	controls.size.y = controls.get_combined_minimum_size().y
+	controls.position = Vector2(margin, root.size.y - controls.size.y - margin)
 
 func refresh(title: String, hint: String, recruited: int, direction: String, complete: bool) -> void:
 	title_label.text = title

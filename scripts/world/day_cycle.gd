@@ -19,10 +19,10 @@ const TWILIGHT_HORIZON := Color("#f1bd86")
 const NIGHT_GROUND := Color("#4c6176")
 const DAY_GROUND := Color("#8a9678")
 const NIGHT_AMBIENT := Color("#b5c9f1")
-const DAY_AMBIENT := Color("#e8e4d1")
+const DAY_AMBIENT := Color("#e1e6e2")
 const NIGHT_KEY := Color("#a7c3ff")
-const DAY_KEY := Color("#fff1cc")
-const TWILIGHT_KEY := Color("#ffd097")
+const DAY_KEY := Color("#fff7e8")
+const TWILIGHT_KEY := Color("#f6c59b")
 
 @onready var sun: DirectionalLight3D = $Sun
 @onready var world_environment: WorldEnvironment = $WorldEnvironment
@@ -79,9 +79,10 @@ func _apply_lighting(force_sky_update: bool) -> void:
 	# A deliberately stylized key light doubles as soft moonlight. It stays above
 	# the ground even at night so sheep and golden objectives remain readable.
 	sun.rotation = Vector3(deg_to_rad(-24.0 - 44.0 * daylight), deg_to_rad(-40.0) + TAU * (_phase - 0.37), 0.0)
-	sun.light_energy = lerpf(MIN_KEY_ENERGY, 1.3, daylight)
+	sun.light_energy = lerpf(MIN_KEY_ENERGY, 0.62, daylight)
 	sun.light_color = NIGHT_KEY.lerp(DAY_KEY, daylight).lerp(TWILIGHT_KEY, twilight)
-	_environment.ambient_light_energy = lerpf(MIN_AMBIENT_ENERGY, 0.65, daylight)
+	_environment.ambient_light_sky_contribution = 0.0
+	_environment.ambient_light_energy = lerpf(MIN_AMBIENT_ENERGY, 0.72, daylight)
 	_environment.ambient_light_color = NIGHT_AMBIENT.lerp(DAY_AMBIENT, daylight)
 	# Limit sky map recalculations on the compatibility/mobile renderer. During
 	# a normal 6-minute cycle, the color delta per update is visually tiny.

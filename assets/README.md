@@ -1,2 +1,16 @@
 # Assets
 Aucun asset tiers n'est livré. Les meshes, couleurs et décor du prototype sont générés en GDScript. Réserver models/, textures/, animations/, audio/ au fur et à mesure. Chaque actif futur : fichier, auteur, source exacte, licence (incluant usage commercial), attribution exigée, modifications, date et validation. Ne jamais importer un actif dont les droits sont incertains. Ne pas présenter ces placeholders comme modèles finaux.
+
+## ART-01 — nouvelles créations originales (27/12/2026)
+
+- `models/david/*.obj`, `models/david/david.mtl` : maillages et matériaux
+  conçus pour Melrik Studio dans cette itération, générés localement par
+  `tools/generate_david_model.py` ; pas de modèle, texture ou personnage importé
+  de tiers. Les fichiers sources sont modifiables dans Blender.
+- `scripts/animals/sheep_visual.gd` : maillage et animation procéduraux originaux
+  (laine, museau, oreilles, pattes), ressources partagées par variante.
+- `scripts/world/landscape_detail.gd` et scènes de décor : géométrie, palette et
+  instanciation d'éléments naturels créées dans ce projet.
+- Pas de licence externe ni d'attribution de tiers ; les droits et conditions de
+  diffusion du projet sont à définir par son propriétaire. Validation artistique
+  humaine non encore effectuée.
