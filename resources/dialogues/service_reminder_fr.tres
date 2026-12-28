@@ -8,4 +8,4 @@ dialogue_id = &"service_reminder"
 locale = &"fr"
 speaker_name = "La potière"
 line_ids = PackedStringArray("direction")
-lines = PackedStringArray("La voisine est au sud du puits, près de son panier. Tu as tout le temps.")
+lines = PackedStringArray("La voisine est au sud du puits, près de son panier. Merci de prendre le temps d'aider.")

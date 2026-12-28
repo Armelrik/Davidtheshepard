@@ -46,3 +46,17 @@ Prototype livré : déplacement, caméra, primitives, appels, cinq états de mis
 
 ## Mesures de réussite (objectifs, pas résultats)
 5 joueurs novices dont des familles volontaires ; 4/5 terminent sans aide excessive ; comprennent comment retrouver une brebis ; aucun blocage ; commandes compréhensibles dès 30 secondes ; 30 FPS minimum sur appareil cible convenu. Recueillir retours avec consentement, sans collecte d'enfants en ligne. Armel valide narration, gameplay et direction avant publication.
+
+## Sprint 18 — Le caractère de Dieu dans les actions
+Pilier transversal : montrer la fidélité, la bonté et la compassion de Dieu
+à travers les gestes humains et imparfaits de David, sans assimiler David à
+Jésus ni réduire la foi à une mécanique. Chaque chapitre ouvre avec une
+réflexion pédagogique caractérisée (fidélité, humilité, service, compassion,
+courage). Le carnet du premier chapitre relie les six étapes aux références
+bibliques et à une question facultative pour la vie quotidienne.
+
+Service facultatif : accueillir un voyageur qui a faim, prendre une portion
+de pain sur le chemin, revenir la partager. Le besoin est exprimé par la
+personne ; le joueur peut poursuivre sa route ou revenir plus tard. Ni
+récompense chiffrée, ni coût, ni impact sur le troupeau ou les chapitres.
+Les références néotestamentaires ne sont pas mises dans la bouche de David.

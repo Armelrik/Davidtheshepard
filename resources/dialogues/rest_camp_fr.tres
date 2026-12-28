@@ -8,5 +8,5 @@ dialogue_id = &"rest_camp"
 locale = &"fr"
 speaker_name = "Une halte près de l'abri"
 line_ids = PackedStringArray("rest", "reflection")
-lines = PackedStringArray("Prendre un instant de calme permet à David de reprendre son souffle. Le troupeau attend, sans que le temps du jeu avance.", "En gardant les brebis, David peut apprendre la patience et l'attention. Prends ton temps, puis poursuis librement ton chemin.")
-biblical_reference = "Psaume 23 ; Jean 10:11–18 — liens thématiques, hors récit de David."
+lines = PackedStringArray("David peut s'arrêter pour reprendre son souffle. Le troupeau attend, sans que le temps du jeu avance.", "Se souvenir que Dieu prend soin de nous aide à pratiquer la patience avec les autres. Reprends librement ton chemin.")
+biblical_reference = "Psaume 23:1–4 ; Jean 10:11–18 — Dieu prend soin ; Jésus est le bon berger (paraphrases, hors récit)."

@@ -51,19 +51,19 @@ func _ready() -> void:
 	presenter.dialogue_closed.connect(_dialogue_closed)
 	if level == 2:
 		objectives = ["Parle à Isaï", "Va retrouver tes frères", "Rencontre Samuel"]
-		_npc("jesse_call", "Isaï", Vector3(17,0,23), ["David, viens retrouver tes frères.", "Quelqu’un est venu à notre maison."], "1 Samuel 16:11 — David est appelé depuis le troupeau.")
-		_npc("brother_call", "Un frère", Vector3(21,0,19), ["Nous sommes réunis ici. Samuel t’attend."], "Dialogue imaginé ; 1 Samuel 16:11–13.")
-		_npc("samuel_call", "Samuel", Vector3(28,0,25), ["Le récit biblique rapporte que Samuel a oint David en présence de ses frères.", "La Bible ne détaille pas leur conversation."], "1 Samuel 16:12–13 — l’onction de David.")
+		_npc("jesse_call", "Isaï", Vector3(17,0,23), ["David, viens retrouver tes frères.", "Quelqu’un est venu à notre maison. Va avec simplicité, comme tu es."], "1 Samuel 16:11 — David est appelé depuis le troupeau (paraphrase).")
+		_npc("brother_call", "Un frère", Vector3(21,0,19), ["Samuel t’attend. Tu viens des champs, où tu as servi sans être remarqué."], "1 Samuel 16:11–13 — rencontre de David avec Samuel (dialogue imaginé).")
+		_npc("samuel_call", "Samuel", Vector3(28,0,25), ["Le récit rapporte que Samuel oint David devant ses frères.", "[Réflexion] Accueillir une responsabilité avec humilité, sans chercher les honneurs."], "1 Samuel 16:7,12–13 — Dieu regarde au cœur, au-delà des apparences (paraphrase).")
 	else:
 		objectives = ["Reçois la mission d’Isaï", "Ramasse les provisions", "Apporte-les à ton frère"]
-		_npc("jesse_food", "Isaï", Vector3(17,0,23), ["David, porte ces provisions à tes frères.", "Prends le panier et retrouve ton frère."], "1 Samuel 17:17–18 — mission confiée à David.")
+		_npc("jesse_food", "Isaï", Vector3(17,0,23), ["David, porte ces provisions à tes frères. Ils ont besoin de nourriture.", "Prends le panier et retrouve ton frère. Sers avec un cœur généreux."], "1 Samuel 17:17–18 — Isaï confie des provisions à David (paraphrase).")
 		pickup = Pickup.new()
 		pickup.actor = player
 		pickup.position = Vector3(21,0,19)
 		add_child(pickup)
 		targets.append(pickup)
 		pickup.collected.connect(_pickup_collected)
-		_npc("brother_food", "Un frère", Vector3(28,0,25), ["Merci pour ces provisions.", "Ta mission est accomplie."], "Dialogue imaginé ; 1 Samuel 17:17–18.")
+		_npc("brother_food", "Un frère", Vector3(28,0,25), ["Merci pour ces provisions, David. Tu as pris soin de nous.", "Tu peux reprendre ton chemin. Un service discret compte aussi."], "1 Samuel 17:17–18 ; Marc 10:45 — Jésus enseigne le service (paraphrases, hors récit).")
 		bag = Node3D.new()
 		player.add_child(bag)
 		Geometry.box(bag, Vector3(0.43,0.9,0.26), Vector3(0.38,0.45,0.28), Color("#a57542"))
@@ -169,9 +169,9 @@ func _refresh() -> void:
 	else:
 		var message := "Mission accomplie ! · Pause → Menu principal"
 		if level == 2 and get_tree().current_scene == self:
-			message = "Chapitre 3 débloqué ! · Pause → Menu principal" if Progress.new(checkpoint_path,progress_path).mark_two_complete() else "Sauvegarde impossible · réessaie ce chapitre."
+			message = "Chapitre 3 débloqué ! · Humilité devant Dieu · Pause → Menu principal" if Progress.new(checkpoint_path,progress_path).mark_two_complete() else "Sauvegarde impossible · réessaie ce chapitre."
 		if level == 3 and get_tree().current_scene == self:
-			message = "Chapitre 4 débloqué ! · Pause → Menu principal" if Progress.new(checkpoint_path,progress_path).mark_three_complete() else "Sauvegarde impossible · réessaie ce chapitre."
+			message = "Chapitre 4 débloqué ! · Servir avec bonté · Pause → Menu principal" if Progress.new(checkpoint_path,progress_path).mark_three_complete() else "Sauvegarde impossible · réessaie ce chapitre."
 		objective.text = message
 
 func _physics_process(delta: float) -> void:

@@ -2,7 +2,7 @@ extends CanvasLayer
 ## Local cinematic title card, purely presentational and never modal.
 signal finished
 
-const DURATION := 4.8
+const DURATION := 6.8
 const FADE_IN := 0.65
 const FADE_OUT := 0.85
 const CHAPTERS := {
@@ -13,11 +13,23 @@ const CHAPTERS := {
 	5: ["David et Goliath", "1 Samuel 17 · Adaptation pédagogique"],
 }
 
+# Pedagogical reflections for the player, never presented as dialogue or verses.
+const REFLECTIONS := {
+	1: ["Fidélité", "Dieu prend soin de chacun. Veille sur toutes les brebis."],
+	2: ["Humilité", "Dieu regarde au cœur. Accueille son appel avec humilité."],
+	3: ["Service", "L’amour de Dieu se reflète dans les gestes simples. Porte les provisions."],
+	4: ["Compassion", "Dieu est compatissant. Sers Saül avec douceur, sans chercher les honneurs."],
+	5: ["Courage", "Dieu est digne de confiance. Avance avec courage, sans te fier à ta seule force."],
+}
+
 var root: Control
 var panel: PanelContainer
 var chapter_label: Label
 var title_label: Label
 var reference_label: Label
+var virtue_label: Label
+var reflection_label: Label
+var _divider: ColorRect
 var _chapter := 0
 var _elapsed := 0.0
 var _finished := false
@@ -50,8 +62,8 @@ func _ready() -> void:
 	root.add_child(center)
 	# Lower-middle region: leaves objective on top and controls below.
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	center.anchor_top = 0.50
-	center.anchor_bottom = 0.84
+	center.anchor_top = 0.42
+	center.anchor_bottom = 0.82
 
 	panel = PanelContainer.new()
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -71,6 +83,16 @@ func _ready() -> void:
 	reference_label = _label(CHAPTERS[_chapter][1], Color("#d0e8df"))
 	for item in [chapter_label, title_label, reference_label]:
 		_rows.add_child(item)
+	_divider = ColorRect.new()
+	_divider.color = Color("#a6c3b966")
+	_divider.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_divider.custom_minimum_size = Vector2(70.0, 1.0)
+	_divider.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_rows.add_child(_divider)
+	virtue_label = _label("RÉFLEXION · %s" % REFLECTIONS[_chapter][0], Color("#dbebc7"))
+	reflection_label = _label(REFLECTIONS[_chapter][1], Color("#f1f5f2"))
+	_rows.add_child(virtue_label)
+	_rows.add_child(reflection_label)
 	root.resized.connect(_layout)
 	_layout()
 
@@ -96,7 +118,9 @@ func _layout() -> void:
 	_rows.add_theme_constant_override("separation", 3 if short else (5 if compact else 6))
 	chapter_label.add_theme_font_size_override("font_size", 11 if compact else 13)
 	title_label.add_theme_font_size_override("font_size", 21 if short else (25 if compact else 34))
-	reference_label.add_theme_font_size_override("font_size", 12 if compact else 16)
+	reference_label.add_theme_font_size_override("font_size", 11 if short else (12 if compact else 16))
+	virtue_label.add_theme_font_size_override("font_size", 11 if short else (12 if compact else 15))
+	reflection_label.add_theme_font_size_override("font_size", 12 if short else (14 if compact else 18))
 
 func _process(delta: float) -> void:
 	_elapsed += maxf(0.0, delta)

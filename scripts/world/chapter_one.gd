@@ -20,6 +20,7 @@ const DialoguePresenter = preload("res://scripts/narrative/dialogue_presenter.gd
 const VillageService = preload("res://scripts/narrative/village_service.gd")
 const GardenService := preload("res://scripts/narrative/village_garden_service.gd")
 const ScenicDiscovery := preload("res://scripts/world/scenic_discovery.gd")
+const Hospitality := preload("res://scripts/narrative/hospitality_service.gd")
 const RestCamp := preload("res://scripts/narrative/shepherd_rest_camp.gd")
 const ServiceInventoryHud := preload("res://scripts/ui/service_inventory_hud.gd")
 const VillagerScene = preload("res://scenes/npc/villager.tscn")
@@ -42,6 +43,7 @@ var village_service: Node3D
 var garden_service: Node3D
 var scenic_discovery: Node3D
 var rest_camp: Node3D
+var hospitality: Node3D
 var service_inventory: Control
 var touch_controls: Control
 var camera: Camera3D
@@ -109,6 +111,10 @@ func _ready() -> void:
 	rest_camp.actor = player
 	rest_camp.presenter = dialogue_presenter
 	add_child(rest_camp)
+	hospitality = Hospitality.new()
+	hospitality.actor = player
+	hospitality.presenter = dialogue_presenter
+	add_child(hospitality)
 	service_inventory = ServiceInventoryHud.new()
 	service_inventory.configure(village_service, garden_service, hud)
 	hud.root.add_child(service_inventory)
@@ -256,13 +262,18 @@ func optional_goal_text() -> String:
 		return garden_service.status_text()
 	if is_instance_valid(village_service) and village_service.phase in [VillageService.Phase.COLLECT, VillageService.Phase.RETURN]:
 		return village_service.status_text()
+	if is_instance_valid(hospitality) and hospitality.phase in [Hospitality.Phase.FETCH, Hospitality.Phase.SHARE]:
+		return hospitality.status_text()
 	if is_instance_valid(garden_service) and garden_service.phase == GardenService.Phase.COMPLETE:
 		return garden_service.status_text()
+	if is_instance_valid(hospitality) and hospitality.phase == Hospitality.Phase.COMPLETE:
+		return hospitality.status_text()
 	return village_service.status_text() if is_instance_valid(village_service) else ""
 
 func interaction_caption(target: Node3D) -> String:
 	if is_instance_valid(scenic_discovery) and target == scenic_discovery: return "Découvrir"
 	if is_instance_valid(rest_camp) and target == rest_camp: return "Repos"
+	if is_instance_valid(hospitality) and target in [hospitality.traveller, hospitality.provisions]: return target.interaction_caption()
 	if is_instance_valid(garden_service):
 		if target == garden_service.well: return "Puiser"
 		if target == garden_service.garden: return "Arroser"

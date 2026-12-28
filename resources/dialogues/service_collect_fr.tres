@@ -8,4 +8,4 @@ dialogue_id = &"service_collect"
 locale = &"fr"
 speaker_name = "La voisine"
 line_ids = PackedStringArray("handover", "direction")
-lines = PackedStringArray("Voici le panier de la potière. Merci d'être venu !", "Elle t'attend vers l'entrée ouest du hameau.")
+lines = PackedStringArray("Voici le panier de la potière. Merci de donner de ton temps pour elle !", "Elle t'attend vers l'entrée ouest du hameau.")

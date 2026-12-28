@@ -1,0 +1,85 @@
+name: Sprint 18 preview — Character and hospitality
+on:
+  push:
+    branches: ["preview/sprint-18-heart"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual-capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GODOT_VERSION: "4.8"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Archive source snapshot
+        run: git archive --format=zip --output="$RUNNER_TEMP/David_le_Berger_Source_Sprint18.zip" HEAD
+      - uses: actions/upload-artifact@v4
+        with:
+          name: David_le_Berger_Source_Sprint18
+          path: ${{ runner.temp }}/David_le_Berger_Source_Sprint18.zip
+          if-no-files-found: error
+      - name: Install Godot
+        run: |
+          set -euo pipefail
+          archive="Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          curl --fail --location --retry 3 "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable/$archive" -o "$RUNNER_TEMP/$archive"
+          unzip -q "$RUNNER_TEMP/$archive" -d "$RUNNER_TEMP/godot"
+          godot="$RUNNER_TEMP/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64"
+          chmod +x "$godot"
+          echo "GODOT=$godot" >> "$GITHUB_ENV"
+      - name: Capture actual game viewport with software OpenGL
+        run: |
+          set -euo pipefail
+          "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee import.log
+          mkdir -p "$RUNNER_TEMP/art-captures"
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 90s xvfb-run -a "$GODOT" --path . --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 --script res://tools/capture_art.gd -- "$RUNNER_TEMP/art-captures" 2>&1 | tee capture.log
+          if grep -Eq 'SCRIPT ERROR:|Parse Error:|ERROR:' import.log capture.log; then exit 1; fi
+          for name in 01_gameplay 02_david 03_brebis 04_paysage 05_village 06_dialogue 07_source 08_carnet 09_service 10_soins 11_abreuvoir 12_repos 13_menu 14_samuel_chapter 15_provisions 16_palace 17_lyre 18_elah 19_goliath 20_challenge 21_objective_pasture 22_objective_palace 23_troupeau 24_cour_palais 25_ruisseau_elah 26_intro_chapitre 27_pause_son 28_village_quotidien 29_marche 30_puiser 31_jardin 32_sentier_oliviers 33_halte_berger 34_sac_service 35_campement 36_prairie_fleurie 37_facade_bethleem 38_brebis_attention 39_accueillir 40_partager; do test -s "$RUNNER_TEMP/art-captures/$name.png"; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: David_le_Berger_Sprint18_Captures
+          path: |
+            ${{ runner.temp }}/art-captures/*.png
+            capture.log
+          if-no-files-found: warn
+  export-mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GODOT_VERSION: "4.8"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot and matching Web templates
+        run: |
+          set -euo pipefail
+          url="https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable"
+          engine="Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          templates="Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          curl --fail --location --retry 3 "$url/$engine" -o "$RUNNER_TEMP/$engine"
+          unzip -q "$RUNNER_TEMP/$engine" -d "$RUNNER_TEMP/godot"
+          godot="$RUNNER_TEMP/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64"
+          chmod +x "$godot"
+          echo "GODOT=$godot" >> "$GITHUB_ENV"
+          curl --fail --location --retry 3 "$url/$templates" -o "$RUNNER_TEMP/$templates"
+          template_dir="$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
+          mkdir -p "$template_dir"
+          unzip -jo "$RUNNER_TEMP/$templates" 'templates/web_nothreads_release.zip' 'templates/web_nothreads_debug.zip' -d "$template_dir"
+      - name: Validate then export
+        run: |
+          set -euo pipefail
+          bash tests/run.sh 2>&1 | tee validation.log
+          if grep -Eq 'SCRIPT ERROR:|Parse Error:|FAIL:' validation.log; then exit 1; fi
+          mkdir -p export/web
+          "$GODOT" --headless --path . --export-release "Web" export/web/index.html 2>&1 | tee export-web.log
+          if grep -Eq 'ERROR:|Parse Error:|FAIL:' export-web.log; then exit 1; fi
+          for ext in html wasm pck js; do test -s "export/web/index.$ext"; done
+          touch export/web/.nojekyll
+      - uses: actions/upload-artifact@v4
+        with:
+          name: David_le_Berger_Web_Sprint18
+          path: export/web/
+          if-no-files-found: error
+          retention-days: 30

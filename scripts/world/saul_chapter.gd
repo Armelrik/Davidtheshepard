@@ -55,14 +55,14 @@ func _ready() -> void:
 	presenter = Presenter.new()
 	add_child(presenter)
 	presenter.dialogue_closed.connect(_dialogue_closed)
-	_npc("palace_steward", "Intendant", Vector3(-5,0,9), ["Bienvenue, David. Le roi a demandé qu’on fasse venir un musicien.", "Prends la lyre dans la cour, puis viens auprès du roi."], "1 Samuel 16:17–19 — un musicien est recherché.")
+	_npc("palace_steward", "Intendant", Vector3(-5,0,9), ["Bienvenue, David. Le roi a besoin d’un musicien : ton talent peut servir.", "Prends la lyre dans la cour, puis viens auprès du roi."], "1 Samuel 16:17–19 — un musicien est recherché (paraphrase).")
 	pickup = LyreTarget.new()
 	pickup.actor = player
 	pickup.position = Vector3(6,0,2)
 	add_child(pickup)
 	targets.append(pickup)
 	pickup.activated.connect(_pickup_collected)
-	_npc("saul_call", "Saül", Vector3(0,0,-10), ["David, tu peux jouer ici.", "Approche-toi de l’espace réservé au musicien."], "1 Samuel 16:21–23 — David entre au service de Saül.")
+	_npc("saul_call", "Saül", Vector3(0,0,-10), ["Merci d’être venu, David. J’ai besoin d’un moment de calme.", "Approche de l’espace du musicien et joue avec douceur."], "1 Samuel 16:21–23 — David entre au service de Saül (paraphrase).")
 	performance = LyreTarget.new()
 	performance.actor = player
 	performance.pickup_mode = false
@@ -84,8 +84,8 @@ func _ready() -> void:
 	add_child(performance_audio)
 	if ResourceLoader.exists(AUDIO_PATH, "AudioStream"):
 		performance_audio.stream = load(AUDIO_PATH) as AudioStream
-	var performance_text := "David rend service à Saül par la musique. Écoute cette courte création originale ou termine immédiatement." if performance_audio.stream != null else "David rend service à Saül par la musique. La lyre est représentée visuellement ; aucun extrait sonore n’est disponible."
-	performance_data = _dialogue(PERFORMANCE_ID, "Un service musical", [performance_text], "1 Samuel 16:23 — le récit rapporte que Saül se sentait soulagé lorsque David jouait. Cet épisode ne simule ni soin ni guérison.")
+	var performance_text := "David offre son talent avec douceur. Écoute cette création originale ou termine immédiatement." if performance_audio.stream != null else "David offre son talent avec douceur. La lyre est représentée sans extrait sonore."
+	performance_data = _dialogue(PERFORMANCE_ID, "Un service musical", [performance_text], "1 Samuel 16:23 — Saül se sentait soulagé quand David jouait (paraphrase). Le jeu ne simule ni soin ni guérison.")
 	marker = ObjectiveMarker.new()
 	add_child(marker)
 	_build_hud()
@@ -215,7 +215,7 @@ func _refresh() -> void:
 		marker.global_position = targets[step].global_position
 		objective.text = "Chapitre 4 · Retour en arrière (1 Samuel 16:14–23) · %d/%d — %s" % [step + 1,targets.size(),OBJECTIVES[step]]
 	else:
-		objective.text = "Chapitre 5 débloqué ! · Pause → Menu principal"
+		objective.text = "Chapitre 5 débloqué ! · Servir avec douceur · Pause → Menu principal"
 		if get_tree().current_scene == self and not Progress.new(checkpoint_path,progress_path).mark_four_complete():
 			objective.text = "Service accompli · Sauvegarde impossible, réessaie ce chapitre."
 

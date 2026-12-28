@@ -8,5 +8,5 @@ dialogue_id = &"service_return"
 locale = &"fr"
 speaker_name = "La potière"
 line_ids = PackedStringArray("thanks", "reflection")
-lines = PackedStringArray("Merci, David ! Tu m'as rendu un vrai service.", "Les petits gestes attentifs comptent. Tu peux reprendre ton chemin.")
-biblical_reference = "Luc 16:10"
+lines = PackedStringArray("Merci, David ! Tu as donné de ton temps sans rien demander en retour.", "La bonté se voit dans les petits gestes. Tu peux reprendre ton chemin.")
+biblical_reference = "Luc 16:10 ; Marc 10:45 — Jésus enseigne la fidélité et le service (paraphrases, hors récit)."

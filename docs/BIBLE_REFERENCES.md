@@ -39,3 +39,27 @@ imaginaires. Les références bibliques sont des rapprochements thématiques,
 présentés hors dialogue historique ; Jean 10 appartient à l'enseignement de
 Jésus bien après David. Aucune mécanique de foi, faveur divine, guérison ou
 récompense spirituelle. Validation théologique humaine requise.
+
+## Sprint 18 — Un cœur selon Dieu
+La direction créative est de faire apparaître certains traits du caractère
+de Dieu dans les actes jouables de David (fidélité, compassion, humilité,
+bonté, douceur, courage et confiance). David reste un personnage biblique
+humain, faillible ; il ne possède ni la perfection ni la nature divine.
+
+| Repère | Application pédagogique (paraphrase) |
+|---|---|
+| 1 Samuel 16:7,11–13 | Dieu regarde le cœur, non l'apparence. L'appel et le service ne justifient pas de chercher les honneurs. |
+| Psaume 23:1–4 ; Ésaïe 40:11 | Le Seigneur guide et prend soin ; apprendre la patience dans le soin du troupeau. |
+| Psaume 145:8–9,15–17 | La bonté et la compassion de Dieu invitent à remarquer les besoins des autres. |
+| 1 Samuel 17:17–18,28–30,32–40,45–50 | Porter des provisions, répondre sans escalade, placer sa confiance en Dieu plutôt que dans sa seule force. |
+| 1 Samuel 16:21–23 | Servir Saül avec son talent ; pas de promesse médicale ou de guérison garantie. |
+| Luc 10:25–37 ; 15:3–7 ; 16:10 ; Marc 10:45 ; Jean 10:11–18 | Enseignements de Jésus, explicitement hors du récit de David : aimer son prochain, prendre soin, servir. Le Bon Berger donne sa vie ; David illustre le soin mais n'égale pas Jésus. |
+
+L'accueil du voyageur et le partage du pain sont des inventions
+pédagogiques : aucun épisode biblique précis n'est revendiqué. La
+participation est libre, sans sanction, monnaie, score de foi, faveur
+divine mesurée ni récompense de progression. Les textes des introductions
+sont des réflexions pédagogiques, les dialogues restent imaginés, les
+références hors dialogues et paraphrases sont distinctes. Les invitations
+« Et aujourd'hui ? » du carnet sont facultatives, sans réponse enregistrée.
+Relecture biblique et théologique par Armel avant fusion/publication.
