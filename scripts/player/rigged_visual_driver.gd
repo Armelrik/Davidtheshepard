@@ -4,6 +4,7 @@ extends Node3D
 ## Without a valid assigned scene the caller keeps its original visual.
 
 const WALK_THRESHOLD := 0.08
+const STUDIO_CAST_PATH := "res://assets/models/quaternius/"
 
 @export_group("Modèle 3D optionnel")
 @export var model_scene: PackedScene
@@ -78,6 +79,11 @@ func rebuild() -> bool:
 		validation_message = "AnimationPlayer introuvable/ambigu, ou clips idle et marche invalides."
 		return false
 
+	# Runtime-only matte finish for the approved CC0 cast. Imported resources
+	# and textures remain untouched; generic replacement models keep their finish.
+	if _is_studio_cast():
+		_apply_cast_finish(node, {})
+
 	# Keep unrelated animation players inactive and avoid automatic autoplay before
 	# configuring the selected one. Only the cosmetic model is ever transformed.
 	for player in players:
@@ -96,6 +102,49 @@ func rebuild() -> bool:
 	_locomotion = idle_animation
 	validation_message = "Modèle animé actif."
 	return true
+
+## The approved cast is the only one with these authored material roles.
+func _is_studio_cast() -> bool:
+	return model_scene != null and model_scene.resource_path.begins_with(STUDIO_CAST_PATH)
+
+## Share duplicates inside one actor (arms/tunic/boots may use the same material),
+## never between actors. Preserve albedo, normal and AO textures and eye highlights.
+func _apply_cast_finish(node: Node, cache: Dictionary) -> void:
+	if node is MeshInstance3D and node.mesh != null:
+		var mesh := node as MeshInstance3D
+		for surface in range(mesh.mesh.get_surface_count()):
+			var source := mesh.get_active_material(surface) as StandardMaterial3D
+			if source == null:
+				continue
+			var role := source.resource_name.to_lower()
+			var roughness: float
+			var specular: float
+			if role.begins_with("mi_peasant"):
+				roughness = 0.94
+				specular = 0.16
+			elif role.begins_with("mi_superhero"):
+				roughness = 0.86
+				specular = 0.22
+			elif role.begins_with("mi_hair"):
+				roughness = 0.94
+				specular = 0.18
+			elif role == "olivewood":
+				roughness = 0.90
+				specular = 0.19
+			else:
+				continue
+			var key := source.get_instance_id()
+			if not cache.has(key):
+				var matte := source.duplicate(false) as StandardMaterial3D
+				matte.metallic = 0.0
+				matte.metallic_texture = null
+				matte.metallic_specular = specular
+				matte.roughness = roughness
+				matte.roughness_texture = null
+				cache[key] = matte
+			mesh.set_surface_override_material(surface, cache[key])
+	for child in node.get_children():
+		_apply_cast_finish(child, cache)
 
 func is_active() -> bool:
 	return is_instance_valid(_mount) and is_instance_valid(_animation) and _animation.active

@@ -3,6 +3,7 @@ extends Control
 const Save := preload("res://scripts/core/save_service.gd")
 const Progress := preload("res://scripts/core/level_progress.gd")
 const State := preload("res://scripts/core/chapter_state.gd")
+const MenuLandscape := preload("res://scripts/ui/menu_landscape.gd")
 const PATHS := ["res://scenes/world/chapter_one.tscn", "res://scenes/world/chapter_two.tscn", "res://scenes/world/chapter_three.tscn", "res://scenes/world/chapter_four.tscn", "res://scenes/world/chapter_five.tscn"]
 @export var checkpoint_path := Save.DEFAULT_PATH
 @export var progress_path := Progress.DEFAULT_PATH
@@ -24,12 +25,17 @@ var _rows: VBoxContainer
 var _studio: Label
 var _subtitle: Label
 var _panel_style: StyleBoxFlat
+var landscape: TextureRect
+var _center: CenterContainer
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var center := CenterContainer.new()
-	add_child(center)
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	landscape = MenuLandscape.new()
+	add_child(landscape)
+	landscape.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_center = CenterContainer.new()
+	add_child(_center)
+	_center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_panel = PanelContainer.new()
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color("#203c3af4")
@@ -40,7 +46,7 @@ func _ready() -> void:
 		style.set_content_margin(side, 20)
 	_panel_style = style
 	_panel.add_theme_stylebox_override("panel", style)
-	center.add_child(_panel)
+	_center.add_child(_panel)
 	var rows := VBoxContainer.new()
 	_rows = rows
 	rows.add_theme_constant_override("separation", 7)
@@ -100,6 +106,7 @@ func _button(caption: String, rows: VBoxContainer, callback: Callable) -> Button
 
 func _layout() -> void:
 	# Six chapter controls must fit landscape phones as well as desktop.
+	_center.anchor_left = 0.48 if size.x >= 1080 and size.y >= 540 else 0.0
 	var short := size.y < 450
 	var very_short := size.y < 340
 	var compact := size.y < 540 or size.x < 800

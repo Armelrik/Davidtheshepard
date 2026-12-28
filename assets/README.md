@@ -50,3 +50,8 @@ produite par scripts GDScript ; aucun nouveau modèle ni média tiers.
 ### Sprint 15
 Les nouveaux repères et détails du camp sont des créations low-poly originales
 générées par GDScript. Aucun nouvel actif tiers ou payant.
+
+### Sprint 16
+Vignette 3D du menu et détails naturels : géométrie créée en GDScript ;
+les personnages réutilisent les modèles Quaternius CC0 existants.
+Aucun nouveau média tiers ni modèle payant.
