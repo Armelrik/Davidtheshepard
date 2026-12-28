@@ -107,3 +107,10 @@ Ouvertures de chapitres non bloquantes, premiers bruitages d'environnement
 originaux, bouton son dans la pause et palette des pâturages adoucie.
 Voir [préversion Sprint 13](docs/SPRINT13_PREVIEW.md). Les exports sur
 `preview/sprint-13-atmosphere` ne publient pas Pages et restent à valider.
+
+### Sprint 14 — Vie du village et du troupeau
+Une nouvelle mission de service facultative, un hameau enrichi et des
+comportements individuels du troupeau. Le parcours biblique principal reste
+inchangé. Voir [préversion Sprint 14](docs/SPRINT14_PREVIEW.md). La branche
+`preview/sprint-14-village` prépare les exports Windows/Web et les captures,
+sans fusion ni publication automatique.

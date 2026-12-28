@@ -62,7 +62,7 @@ func _ready() -> void:
 	root.add_child(controls)
 	var control_rows := VBoxContainer.new()
 	controls.add_child(control_rows)
-	control_labels.append(label("ZQSD / WASD / flèches : marcher   •   E / ESPACE : appeler   •   R : recommencer", 15))
+	control_labels.append(label("ZQSD / WASD / flèches : marcher   •   E / ESPACE : appeler / interagir   •   R : recommencer", 15))
 	control_labels.append(label("Clic droit + souris : tourner   •   Molette : zoom   •   C : nord   •   P / Échap : pause", 15))
 	for line in control_labels:
 		line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

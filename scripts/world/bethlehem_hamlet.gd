@@ -19,6 +19,8 @@ const PLAZA_Y := 0.024
 
 var _rng := RandomNumberGenerator.new()
 var _material: StandardMaterial3D
+var _cloth_panels: Array[Node3D] = []
+var _wind_time: float = 0.0
 
 func _ready() -> void:
 	_rng.seed = 42716
@@ -35,6 +37,14 @@ func _ready() -> void:
 	_build_market()
 	_build_well()
 	_build_courtyard_props()
+	_build_rooftop_activity()
+	_build_market_produce()
+
+func _process(delta: float) -> void:
+	# Wind movement is bounded, cosmetic and inherits normal game pause.
+	_wind_time = fmod(_wind_time + delta, TAU / 1.7)
+	for i in range(_cloth_panels.size()):
+		_cloth_panels[i].rotation.x = 0.075 * sin(_wind_time * 1.7 + float(i) * 1.4)
 
 func _surface() -> SurfaceTool:
 	var st := SurfaceTool.new()
@@ -305,3 +315,69 @@ func _build_courtyard_props() -> void:
 	for x in [-4.9, -3.7]:
 		_block(st, Vector3(x, 0.19, 4.9), Vector3(0.29, 0.39, 0.37), STONE_BASE)
 	_finish(self, "CourtyardCeramicsAndBench", st)
+
+func _build_rooftop_activity() -> void:
+	# Quiet everyday life: linen dries above the terrace, not in the open
+	# walking lanes. All details sit within the existing solid house.
+	var roof := Node3D.new()
+	roof.name = "TerraceDailyLife"
+	get_node("TerraceHouse").add_child(roof)
+	roof.position.y = 2.98
+	var st := _surface()
+	# Reed mat with subtle bands, a low basket and rolled woven cloth.
+	_block(st, Vector3(-1.36, 0.018, 0.4), Vector3(1.63, 0.036, 0.95), LINEN)
+	for i in range(7):
+		var x := -2.05 + float(i) * 0.23
+		_block(st, Vector3(x, 0.041, 0.4), Vector3(0.048, 0.018, 0.91), TEAL.lerp(LINEN, 0.35))
+	_ring(st, Vector3(1.45, 0.012, 0.66), [Vector2(0.27, 0), Vector2(0.39, 0.3), Vector2(0.36, 0.32), Vector2(0.32, 0.29), Vector2(0.24, 0.06)], WOOD_LIGHT.lerp(LINEN, 0.4), 12)
+	for i in range(3):
+		_block(st, Vector3(1.39 + 0.10 * float(i), 0.17, 0.62), Vector3(0.18, 0.16, 0.39), LINEN.lerp(TEAL, float(i) * 0.3))
+	# Cloth line posts rest on the rooftop and never extend over its footprint.
+	for x in [-1.89, 1.89]:
+		_block(st, Vector3(x, 0.77, -0.75), Vector3(0.11, 1.54, 0.11), WOOD)
+	_block(st, Vector3(0, 1.46, -0.75), Vector3(3.79, 0.026, 0.026), LINEN.darkened(0.15))
+	_finish(roof, "ReedMatBasketAndDryingLine", st)
+	_add_cloth_panel(roof, Vector3(-0.88, 1.46, -0.75), 0.93, 0.67, LINEN, TEAL)
+	_add_cloth_panel(roof, Vector3(0.54, 1.46, -0.75), 1.13, 0.81, TEAL.lerp(LINEN, 0.4), LINEN)
+
+func _add_cloth_panel(parent: Node3D, at: Vector3, width: float, height: float, col: Color, stripe: Color) -> void:
+	# Double-sided folded fabric triangles, pivoting from the top rope edge;
+	# paired folds prevent a flat billboard appearance from either side.
+	var panel := Node3D.new()
+	panel.name = "LinenPanel%d" % (_cloth_panels.size() + 1)
+	panel.position = at
+	parent.add_child(panel)
+	_cloth_panels.append(panel)
+	var st := _surface()
+	for i in range(6):
+		var x0 := -width * 0.5 + width * float(i) / 6.0
+		var x1 := -width * 0.5 + width * float(i + 1) / 6.0
+		var z0 := 0.035 if i % 2 == 0 else -0.035
+		var z1 := -z0
+		var a := Vector3(x0, 0, 0)
+		var b := Vector3(x1, 0, 0)
+		var c := Vector3(x1, -height * 0.84, z1)
+		var d := Vector3(x0, -height * 0.84, z0)
+		var e := Vector3(x0, -height, z0)
+		var f := Vector3(x1, -height, z1)
+		_quad(st, a, b, c, d, col, Vector3.BACK)
+		_quad(st, a, b, c, d, col.darkened(0.04), Vector3.FORWARD)
+		_quad(st, d, c, f, e, stripe, Vector3.BACK)
+		_quad(st, d, c, f, e, stripe.darkened(0.04), Vector3.FORWARD)
+	_finish(panel, "WovenLinen", st, false)
+
+func _build_market_produce() -> void:
+	# Goods tucked under the back of the pre-existing canopy. No walkable
+	# routes or mission targets are moved, and no interactable is registered.
+	var stall := get_node("LinenMarketAwning") as Node3D
+	var st := _surface()
+	for x in [-1.16, 0.0, 1.16]:
+		var basket := Vector3(x, 0.025, -0.65)
+		_ring(st, basket, [Vector2(0.26, 0), Vector2(0.40, 0.28), Vector2(0.38, 0.31), Vector2(0.33, 0.28), Vector2(0.22, 0.04)], WOOD_LIGHT.lerp(LINEN, 0.28), 12)
+		_ring(st, basket, [Vector2(0.38, 0.19), Vector2(0.39, 0.215)], WOOD, 12)
+		var fruit_color := Color("#829378") if x == 0.0 else OCHRE.lerp(LINEN, 0.25)
+		for j in range(7):
+			var angle := TAU * float(j) / 6.0
+			var fruit_pos := basket + Vector3(cos(angle) * 0.215, 0.23, sin(angle) * 0.215) if j < 6 else basket + Vector3.UP * 0.29
+			_ring(st, fruit_pos, [Vector2(0.0, 0), Vector2(0.105, 0.055), Vector2(0.085, 0.14), Vector2(0.0, 0.16)], fruit_color.lightened(float(j % 3) * 0.04), 6)
+	_finish(stall, "WovenBasketsAndProduce", st)

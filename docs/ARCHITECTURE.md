@@ -74,3 +74,9 @@ L'habillage n'a aucune autorité sur les quêtes, la physique ni la sauvegarde.
 Les scènes de test non courantes restent silencieuses. Le bouton Son de la
 pause contrôle le mute global Master pour la session en cours ; pas de
 changement de format de sauvegarde. Aucun nouvel actif externe ni musique.
+
+### Sprint 14 — Services facultatifs et vie locale
+Les activités facultatives du hameau restent des modules de session séparés
+et utilisent le routeur de proximité existant. L'état du chapitre principal,
+les checkpoints et la progression des niveaux n'en dépendent pas. Les détails
+visuels du hameau ne changent pas le réseau de collisions de navigation.

@@ -42,3 +42,7 @@ Les sons non musicaux du monde sont synthétisés localement à l'exécution
 par le code GDScript de Melrik Studio (scripts/audio/). Aucun enregistrement,
 échantillon, mélodie, musique ou pack tiers n'est importé. Le rendu sonore
 reste une approximation stylisée, à écouter et approuver humainement.
+
+### Sprint 14
+Détails low-poly du hameau et props interactifs de jardin : géométrie originale
+produite par scripts GDScript ; aucun nouveau modèle ni média tiers.
