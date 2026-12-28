@@ -8,4 +8,4 @@ dialogue_id = &"garden_water"
 locale = &"fr"
 speaker_name = "Un peu d'eau pour le jardin"
 line_ids = PackedStringArray("notice", "choice")
-lines = PackedStringArray("Le petit jardin, au sud-est du puits, manque d'eau. Une cruche est disponible ici.", "[Terminer : puiser de l'eau pour le jardin · Fermer : continuer librement.]")
+lines = PackedStringArray("Le jardin au sud-est du puits manque d'eau. David peut l'aider : une cruche est disponible ici.", "[Terminer : puiser de l'eau pour le jardin · Fermer : continuer librement.]")

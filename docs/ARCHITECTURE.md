@@ -87,3 +87,13 @@ modal existants. Leur état est limité à la session, sans dépendance de la
 progression principale. Le sac de service est une projection en lecture seule
 des phases des deux services existants (panier et cruche). Il ne modifie ni
 l'inventaire des autres chapitres ni le format des sauvegardes.
+
+### Sprint 18 — Réflexion et accueil
+Les introductions et le carnet enrichissent uniquement la présentation.
+`HospitalityService` instancié par ChapterOne contrôle les quatre phases
+locales OFFER/FETCH/SHARE/COMPLETE ; deux cibles utilisent le routeur de
+proximité. Le passage OFFER et SHARE nécessite une clôture de dialogue
+confirmée ; la prise de pain masque l'objet à son emplacement. La session
+ne modifie ni sauvegarde, ni état des objectifs ou des deux autres services.
+Aucune nouvelle collision ; la géométrie du voyageur réutilise le modèle
+CC0 du village et dispose d'une représentation originale de secours.

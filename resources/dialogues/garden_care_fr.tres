@@ -8,5 +8,5 @@ dialogue_id = &"garden_care"
 locale = &"fr"
 speaker_name = "Prendre soin du jardin"
 line_ids = PackedStringArray("care", "reflection")
-lines = PackedStringArray("Avec l'eau de la cruche, David peut humidifier la terre pour aider les plantes à grandir.", "[Terminer : arroser le jardin · Fermer : revenir plus tard.]")
-biblical_reference = "Luc 16:10 — fidélité dans les petites choses (rapprochement thématique)."
+lines = PackedStringArray("David peut arroser la terre avec douceur et prendre soin de la vie qui lui est confiée.", "[Terminer : arroser le jardin · Fermer : revenir plus tard.]")
+biblical_reference = "Luc 16:10 — Jésus enseigne la fidélité dans les petites choses (paraphrase, hors récit)."

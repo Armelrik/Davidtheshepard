@@ -8,4 +8,4 @@ dialogue_id = &"service_offer"
 locale = &"fr"
 speaker_name = "La potière"
 line_ids = PackedStringArray("ask", "direction", "choice")
-lines = PackedStringArray("J'ai laissé mon panier chez une voisine près du puits, au sud du hameau.", "Si tu as un moment, pourrais-tu me le rapporter ?", "[Terminer : accepter le service · Fermer : continuer librement.]")
+lines = PackedStringArray("J'ai laissé mon panier chez une voisine près du puits, au sud du hameau.", "Si tu as un moment, pourrais-tu me le rapporter ? Ta gentillesse me serait précieuse.", "[Terminer : accepter le service · Fermer : continuer librement.]")

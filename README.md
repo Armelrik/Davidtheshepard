@@ -131,3 +131,10 @@ Voir [préversion Sprint 16](docs/SPRINT16_PREVIEW.md). Exports de validation su
 Voir [préversion Sprint 17](docs/SPRINT17_PREVIEW.md). La branche empilée
 `preview/sprint-17-immersion` prépare Windows, Web et captures sans publication
 automatique ; la fusion dépend de la validation humaine des Sprints 16 et 17.
+
+### Sprint 18 — Un cœur selon Dieu
+Les cinq introductions et dialogues soulignent les qualités de Dieu
+illustrées par David. Le carnet propose six réflexions et applications
+facultatives, et le premier chapitre accueille un voyageur à qui partager
+du pain sans récompense chiffrée. Voir [préversion Sprint 18](docs/SPRINT18_PREVIEW.md).
+Branche empilée `preview/sprint-18-heart`, exports de validation uniquement.

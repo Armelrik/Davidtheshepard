@@ -8,5 +8,5 @@ dialogue_id = &"jesse_greeting"
 locale = &"fr"
 speaker_name = "Isaï"
 line_ids = PackedStringArray("greeting", "care", "encouragement")
-lines = PackedStringArray("Bonjour, David. Chaque brebis confiée à tes soins a sa place dans le troupeau.", "Quand l'une s'éloigne, prends le temps de l'appeler et de l'attendre. Le soin demande de la patience.", "Accomplis ta tâche avec fidélité, même quand personne ne te regarde.")
-biblical_reference = "1 Samuel 16:11 — David gardait les brebis."
+lines = PackedStringArray("Bonjour, David. Dieu prend soin des siens. Toi aussi, veille sur chaque brebis confiée à tes soins.", "Si l'une s'éloigne, appelle-la et attends-la avec patience. N'oublie jamais la plus petite.", "Sois fidèle même loin des regards : tu peux servir Dieu en prenant soin du troupeau.")
+biblical_reference = "1 Samuel 16:11 — David gardait les brebis. Psaume 23:1–4 — Dieu prend soin des siens (paraphrases)."

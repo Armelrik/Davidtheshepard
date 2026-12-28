@@ -8,4 +8,4 @@ dialogue_id = &"artisan_greeting"
 locale = &"fr"
 speaker_name = "L'artisan"
 line_ids = PackedStringArray("greeting", "craft", "kindness")
-lines = PackedStringArray("Bienvenue au hameau, jeune berger !", "Je façonne mes jarres avec soin : une étape à la fois, sans me presser.", "Toi aussi, tu rends un service précieux en prenant soin du troupeau.")
+lines = PackedStringArray("Bienvenue au hameau, jeune berger !", "Je façonne mes jarres avec soin. Ce qui compte, c'est de bien faire, pas d'être admiré.", "Toi aussi, tu rends un service précieux : chaque brebis mérite ton attention.")

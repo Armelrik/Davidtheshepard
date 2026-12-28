@@ -15,11 +15,14 @@ var panel: PanelContainer
 var title_label: Label
 var reflection_label: Label
 var reference_label: Label
+var application_label: Label
 var caption_label: Label
 var previous_button: Button
 var next_button: Button
 var close_button: Button
 
+var _panel_style: StyleBoxFlat
+var _rows: VBoxContainer
 var _stage := State.Stage.GATHER
 var page_index := 0
 var _owns_pause := false
@@ -48,6 +51,7 @@ func _ready() -> void:
 	panel = PanelContainer.new()
 	center.add_child(panel)
 	var style := StyleBoxFlat.new()
+	_panel_style = style
 	style.bg_color = Color("#263b30")
 	style.border_color = Color("#bca46e")
 	style.set_border_width_all(2)
@@ -56,10 +60,11 @@ func _ready() -> void:
 		style.set_content_margin(side, 20.0)
 	panel.add_theme_stylebox_override("panel", style)
 	var rows := VBoxContainer.new()
+	_rows = rows
 	rows.add_theme_constant_override("separation", 9)
 	panel.add_child(rows)
 	rows.add_child(_label("CARNET DU BERGER", 14, Color("#f0d7a0")))
-	caption_label = _label("Réflexion originale, hors du récit biblique", 14, Color("#cdd0bc"))
+	caption_label = _label("Réflexion chrétienne · paraphrases, hors récit biblique", 14, Color("#cdd0bc"))
 	rows.add_child(caption_label)
 	title_label = _label("", 27)
 	rows.add_child(title_label)
@@ -69,6 +74,8 @@ func _ready() -> void:
 	rows.add_child(separator)
 	reference_label = _label("", 16, Color("#f0d7a0"))
 	rows.add_child(reference_label)
+	application_label = _label("", 17, Color("#c8e5c7"))
+	rows.add_child(application_label)
 	var buttons := HBoxContainer.new()
 	buttons.add_theme_constant_override("separation", 8)
 	rows.add_child(buttons)
@@ -127,10 +134,14 @@ func _layout() -> void:
 	open_button.size = rect.size
 	open_button.add_theme_font_size_override("font_size", 15 if compact else 18)
 	panel.custom_minimum_size.x = minf(670.0, maxf(260.0, extent.x - 26.0))
+	_panel_style.set_content_margin(SIDE_TOP, 12.0 if compact else 20.0)
+	_panel_style.set_content_margin(SIDE_BOTTOM, 12.0 if compact else 20.0)
+	_rows.add_theme_constant_override("separation", 6 if compact else 9)
 	caption_label.add_theme_font_size_override("font_size", 12 if compact else 14)
 	title_label.add_theme_font_size_override("font_size", 22 if compact else 27)
 	reflection_label.add_theme_font_size_override("font_size", 17 if compact else 21)
 	reference_label.add_theme_font_size_override("font_size", 14 if compact else 16)
+	application_label.add_theme_font_size_override("font_size", 14 if compact else 17)
 	for button in [previous_button, next_button, close_button]:
 		button.custom_minimum_size.y = 44 if compact else 48
 		button.add_theme_font_size_override("font_size", 16 if compact else 18)
@@ -177,6 +188,7 @@ func _render_page() -> void:
 	title_label.text = data.titles[page_index]
 	reflection_label.text = data.reflections[page_index]
 	reference_label.text = "À lire dans la Bible : " + data.references[page_index]
+	application_label.text = "Et aujourd’hui ? " + data.applications[page_index]
 	previous_button.disabled = page_index <= 0
 	next_button.disabled = page_index >= _stage
 

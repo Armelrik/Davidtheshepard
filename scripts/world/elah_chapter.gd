@@ -47,9 +47,9 @@ func _ready() -> void:
 	presenter = Presenter.new()
 	add_child(presenter)
 	presenter.dialogue_closed.connect(_dialogue_closed)
-	brother = _npc(&"brother_elah", "Un frère", Vector3(-7,0,12), ["David, pourquoi es-tu venu ici ?", "L'armée est inquiète à cause de Goliath."], "1 Samuel 17:26–30 — David s'entretient avec ses frères.")
-	king = _npc(&"saul_elah", "Saül", Vector3(7,0,8), ["Tu veux affronter Goliath ?", "David se confie en Dieu. Il part avec ce qu'il connaît."], "1 Samuel 17:32–40 — David se présente devant Saül et refuse son armure.")
-	guide = _npc(&"elah_duel", "Soldat", Vector3(0,0,-10), ["Le moment approche. Garde courage.", "Le défi de jeu est symbolique : appuie quand le repère atteint la zone indiquée."], "1 Samuel 17:45–50 — David affirme sa confiance en Dieu.")
+	brother = _npc(&"brother_elah", "Un frère", Vector3(-7,0,12), ["David, pourquoi es-tu venu ici ? Que fais-tu loin de tes brebis ?", "[Réflexion] Face à des paroles dures, David poursuit son chemin sans querelle."], "1 Samuel 17:28–30 — un frère reprend David, qui s’adresse ensuite à d’autres (paraphrase).")
+	king = _npc(&"saul_elah", "Saül", Vector3(7,0,8), ["Tu veux affronter Goliath ? Souviens-toi de Celui en qui tu te confies.", "[Réflexion] David compte sur Dieu plutôt que sur l’armure. Il part avec ce qu’il connaît."], "1 Samuel 17:32–40 — David se confie en Dieu et refuse l’armure (paraphrase).")
+	guide = _npc(&"elah_duel", "Soldat", Vector3(0,0,-10), ["Garde courage. Que ton courage serve les autres, pas ta propre gloire.", "Le défi de jeu est symbolique : appuie quand le repère atteint la zone indiquée."], "1 Samuel 17:45–50 — David affirme sa confiance en Dieu (paraphrase).")
 	for x in [-8,-4,0,4,8]:
 		var stone := Stone.new()
 		stone.actor = player
@@ -180,7 +180,7 @@ func _refresh() -> void:
 			marker.global_position = guide.global_position
 			objective.text = "Chapitre 5 · %s — cinq pierres prêtes" % ("Réessaie le défi" if retry else "Rejoins le soldat")
 		4:
-			objective.text = "David a vaincu Goliath ! · 1 Samuel 17:45–50 · Pause → Menu"
+			objective.text = "David a vaincu Goliath ! · Confiance en Dieu · 1 Samuel 17:45–50 · Pause → Menu"
 			if get_tree().current_scene == self and not Progress.new(checkpoint_path,progress_path).mark_five_complete():
 				objective.text = "Chapitre terminé · Sauvegarde impossible, réessaie."
 

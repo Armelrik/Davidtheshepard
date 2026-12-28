@@ -162,6 +162,32 @@ func _capture() -> void:
 	else:
 		await _view("33_halte_berger", camp.global_position + Vector3(4, 3.2, 5), camp.global_position + Vector3(0, 0.65, -1), 46.0)
 		_chapter.dialogue_presenter.close_dialogue(false)
+	# Real optional welcome: conversation, physical pickup, completed sharing.
+	var welcome: Node3D = _chapter.hospitality
+	var traveller: Node3D = welcome.traveller
+	var bread: Node3D = welcome.provisions
+	player.global_position = traveller.global_position + Vector3(-1.3,0.1,0)
+	visual.rotation.y = -PI / 2.0
+	if not traveller.interact(player):
+		push_error("Cannot open welcome conversation")
+		_capture_failed = true
+	else:
+		await _view("39_accueillir", traveller.global_position + Vector3(-3.2,2.4,5), traveller.global_position + Vector3(-0.6,0.9,0), 42.0)
+		while _chapter.dialogue_presenter.is_active():
+			_chapter.dialogue_presenter.advance()
+		player.global_position = bread.global_position + Vector3(-1.3,0.1,0)
+		if not bread.interact(player):
+			push_error("Cannot collect welcome bread")
+			_capture_failed = true
+		else:
+			player.global_position = traveller.global_position + Vector3(-1.3,0.1,0)
+			if not traveller.interact(player):
+				push_error("Cannot share welcome bread")
+				_capture_failed = true
+			else:
+				while _chapter.dialogue_presenter.is_active():
+					_chapter.dialogue_presenter.advance()
+				await _view("40_partager", traveller.global_position + Vector3(-3.2,2.4,5), traveller.global_position + Vector3(-0.6,0.9,0), 42.0)
 	# Show real articulated sheep in a static, deterministic care pose at pasture.
 	var care_sheep: Node3D = _chapter.sheep[0]
 	care_sheep.global_position = Vector3(0, 0.1, -25)
