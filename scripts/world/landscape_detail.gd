@@ -3,9 +3,9 @@ extends Node3D
 ## Purely cosmetic: no collision bodies, navigation changes, or gameplay state.
 
 const PLOT_SEED := 270319
-const GRASS_LIGHT := Color("#9fa65b")
-const GRASS_DARK := Color("#657a43")
-const EARTH := Color("#beaa72")
+const GRASS_LIGHT := Color("#8da081")
+const GRASS_DARK := Color("#5e775e")
+const EARTH := Color("#a99f8d")
 const GOALS := [Vector2(0, 25), Vector2(0, -25), Vector2(-27, -4), Vector2(27, -6)]
 const PATHS := [
 	[Vector2(0, 0), Vector2(-0.5, 5), Vector2(-0.8, 8), Vector2(0.4, 12), Vector2(0, 18), Vector2(0, 25)],
@@ -107,7 +107,7 @@ func _hill_vertex(p: Vector2) -> Vector3:
 
 func _hill_color(p: Vector3, shift: float) -> Color:
 	var distance := maxf(absf(p.x), absf(p.z))
-	var soil := _ground_color(Vector2(p.x, p.z)).lerp(Color("#b7a481"), 0.27 + shift)
+	var soil := _ground_color(Vector2(p.x, p.z)).lerp(Color("#a79c8c"), 0.27 + shift)
 	# Layered haze is baked into the palette; works on Compatibility/WebGL.
 	return soil.lerp(Color("#a6b0a7"), smoothstep(48.0, 132.0, distance) * 0.88)
 
@@ -170,7 +170,7 @@ func _build_paths() -> void:
 	cap.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 func _path_color(p: Vector3, u: float) -> Color:
-	return Color("#c7ae7d").lerp(_ground_color(Vector2(p.x, p.z)), smoothstep(0.55, 1.0, absf(u)))
+	return Color("#b0a393").lerp(_ground_color(Vector2(p.x, p.z)), smoothstep(0.55, 1.0, absf(u)))
 
 func _clearance(p: Vector2) -> bool:
 	# Keep the village plaza, houses and western approach free of tall random foliage.
@@ -223,9 +223,9 @@ func _grass_mesh() -> ArrayMesh:
 		var mid_l := origin - side * 0.024 + Vector3.UP * 0.22 + out * 0.05
 		var mid_r := origin + side * 0.024 + Vector3.UP * 0.22 + out * 0.05
 		var tip := origin + Vector3.UP * (0.32 + float(i % 3) * 0.05) + out * 0.15
-		_tri(st, bottom_l, mid_l, bottom_r, Color("#b2b783"), white, Color("#b2b783"))
-		_tri(st, bottom_r, mid_l, mid_r, Color("#b2b783"), white, white)
-		_tri(st, mid_l, tip, mid_r, white, Color("#ebdfb0"), white)
+		_tri(st, bottom_l, mid_l, bottom_r, Color("#a4b39b"), white, Color("#a4b39b"))
+		_tri(st, bottom_r, mid_l, mid_r, Color("#a4b39b"), white, white)
+		_tri(st, mid_l, tip, mid_r, white, Color("#d4d9c5"), white)
 	return st.commit()
 
 func _scatter_detail() -> void:
@@ -244,14 +244,14 @@ func _scatter_detail() -> void:
 		var s := _rng.randf_range(0.58, 1.32)
 		var basis := Basis(Vector3.UP, _rng.randf_range(0, TAU)).scaled(Vector3(s, s, s))
 		grass_t.append(Transform3D(basis, Vector3(p.x, 0.004, p.y)))
-		grass_c.append(Color("#718846").lerp(Color("#c2b474"), _rng.randf()))
+		grass_c.append(Color("#6c866b").lerp(Color("#aaa68e"), _rng.randf()))
 		if i % 8 == 0:
 			var r := _rng.randf_range(0.07, 0.17)
 			stone_t.append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3(r * 1.6, r * 0.55, r)), Vector3(p.x + 0.28, 0.026, p.y)))
-			stone_c.append(Color("#a99a78").lerp(Color("#d0bd9b"), _rng.randf()))
+			stone_c.append(Color("#999087").lerp(Color("#c3b9ab"), _rng.randf()))
 		if i % 18 == 0:
 			flower_t.append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3(s, s, s)), Vector3(p.x, 0.012, p.y)))
-			flower_c.append(Color("#f0c04d") if i % 36 == 0 else Color("#fff1c8"))
+			flower_c.append(Color("#d5b66e") if i % 36 == 0 else Color("#f1e9d8"))
 	var stone := SphereMesh.new()
 	stone.radial_segments = 5
 	stone.rings = 2
@@ -266,7 +266,7 @@ func _scatter_detail() -> void:
 		var tip := Vector3(cos(angle) * 0.065, 0.25, sin(angle) * 0.065)
 		var center := Vector3(0, 0.23, 0)
 		var side := Vector3(-sin(angle), 0, cos(angle)) * 0.034
-		_tri(flower, center, tip + side, tip - side, Color("#fff3ba"), Color.WHITE, Color.WHITE)
+		_tri(flower, center, tip + side, tip - side, Color("#eee5cc"), Color.WHITE, Color.WHITE)
 	_batch("Wildflowers", flower.commit(), flower_t, flower_c)
 
 func _build_boundary_stones() -> void:
@@ -284,7 +284,7 @@ func _build_boundary_stones() -> void:
 			var width := _rng.randf_range(1.2, 2.3)
 			var basis := Basis(Vector3.UP, _rng.randf_range(-0.2, 0.2) + (PI / 2.0 if side < 2 else 0.0)).scaled(Vector3(width, _rng.randf_range(0.55, 1.05), _rng.randf_range(0.7, 1.05)))
 			transforms.append(Transform3D(basis, p))
-			colors.append(Color("#797d66").lerp(Color("#c1aa8b"), _rng.randf()))
+			colors.append(Color("#7d897a").lerp(Color("#b4a798"), _rng.randf()))
 	for node in get_parent().get_node("Boundaries").get_children():
 		if node is MeshInstance3D:
 			node.hide()

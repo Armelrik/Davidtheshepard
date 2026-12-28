@@ -39,7 +39,7 @@ func _ready() -> void:
 	root_control.add_child(open_button)
 	open_button.pressed.connect(request_pause)
 	overlay = ColorRect.new()
-	overlay.color = Color("#081a13bd")
+	overlay.color = Color("#122825bf")
 	root_control.add_child(overlay)
 	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -48,8 +48,8 @@ func _ready() -> void:
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	panel = PanelContainer.new()
 	var theme_box := StyleBoxFlat.new()
-	theme_box.bg_color = Color("#213d30")
-	theme_box.border_color = Color("#d2b778")
+	theme_box.bg_color = Color("#203c3a")
+	theme_box.border_color = Color("#a6c3b9")
 	theme_box.set_border_width_all(2)
 	theme_box.set_corner_radius_all(16)
 	for side in [SIDE_LEFT, SIDE_RIGHT, SIDE_TOP, SIDE_BOTTOM]:
@@ -90,10 +90,14 @@ func _make_button(caption: String) -> Button:
 	button.text = caption
 	button.custom_minimum_size = Vector2(0, 48)
 	button.add_theme_font_size_override("font_size", 19)
+	for key in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		button.add_theme_color_override(key, Color("#f1f5f2"))
 	for mode in ["normal", "hover", "pressed", "focus"]:
 		var style := StyleBoxFlat.new()
-		style.bg_color = Color("#415f43") if mode == "normal" else Color("#5b794e")
-		style.border_color = Color("#e6d6a5")
+		style.bg_color = Color("#315652") if mode == "normal" else Color("#416b64")
+		style.border_color = Color("#d2e5df")
+		if mode == "focus":
+			style.draw_center = false
 		style.set_border_width_all(2 if mode == "focus" else 1)
 		style.set_corner_radius_all(9)
 		button.add_theme_stylebox_override(mode, style)

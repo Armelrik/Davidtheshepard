@@ -8,7 +8,7 @@ Un jeu d'aventure biblique familial : apprendre la fidélité à travers le soin
 2. Ouvrir Godot 4.8 (édition standard, pas besoin de .NET). Dans le gestionnaire de projets : **Importer** → choisir `project.godot` → Importer et modifier.
 3. Appuyer sur **F5** (ou le bouton ▶). La scène principale est `scenes/world/chapter_one.tscn`.
 4. Se déplacer par ZQSD, WASD ou flèches ; E ou Espace appelle les brebis à proximité ; R recommence.
-5. Suivre le repère doré et les indications du HUD : rassembler neuf brebis, pâturage, eau, retrouver la dixième, retour à l'enclos. Le marqueur et la distance indiquent chaque destination. Attendre les brebis si elles sont en retard.
+5. Suivre le chevron flottant ivoire et vert et les indications du HUD : rassembler neuf brebis, pâturage, eau, retrouver la dixième, retour à l'enclos. Le marqueur et la distance indiquent chaque destination. Attendre les brebis si elles sont en retard.
 
 Aucun modèle externe ni téléchargement d'asset n'est requis. Les graphismes sont des primitives low-poly générées par code ; le rendu est un **prototype**, pas la direction artistique finale. PC d'abord, mobile plus tard. Aucun compte, réseau, plugin ou dépendance d'exécution.
 
@@ -91,3 +91,6 @@ Nouveau chapitre 3D inspiré de 1 Samuel 16:14–23 (retour en arrière), invent
 
 ### Sprint 10 — David et Goliath
 Cinquième chapitre inspiré de 1 Samuel 17, exploration, dialogue, collecte de cinq pierres et défi d'adresse symbolique. Voir [préversion](docs/SPRINT10_PREVIEW.md). Workflows Windows/Web et captures sur `preview/sprint-10-elah` ; validation humaine requise.
+
+### Sprint 11 — Direction artistique
+Repère d'objectif compact et palette naturelle plus douce dans les cinq chapitres. Voir [préversion](docs/SPRINT11_PREVIEW.md). Workflows Windows/Web et captures sur `preview/sprint-11-art-direction` ; validation humaine requise.
