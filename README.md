@@ -1,16 +1,16 @@
 # David le Berger — Melrik Studio
-**Starter Kit 0.1.0 · prototype 3D original · Godot 4.8 · GDScript**
+**Préversion 0.2.0 · cinq chapitres · 3D originale · Godot 4.8 · GDScript**
 
 Un jeu d'aventure biblique familial : apprendre la fidélité à travers le soin d'un troupeau. Le premier chapitre est une fiction pédagogique inspirée de 1 Samuel 16–17 ; il ne prétend pas reconstituer des événements bibliques précis.
 
 ## Démarrage en 3 minutes
 1. Décompresser l'archive dans un dossier de travail. Ne pas importer le ZIP directement si le projet est déjà extrait.
 2. Ouvrir Godot 4.8 (édition standard, pas besoin de .NET). Dans le gestionnaire de projets : **Importer** → choisir `project.godot` → Importer et modifier.
-3. Appuyer sur **F5** (ou le bouton ▶). La scène principale est `scenes/world/chapter_one.tscn`.
-4. Se déplacer par ZQSD, WASD ou flèches ; E ou Espace appelle les brebis à proximité ; R recommence.
+3. Appuyer sur **F5** (ou le bouton ▶). Le menu principal `scenes/ui/main_menu.tscn` permet de reprendre ou de commencer le chapitre 1, puis de débloquer les chapitres suivants.
+4. Se déplacer par ZQSD, WASD ou flèches ; E ou Espace appelle les brebis ou interagit selon le contexte ; R ouvre la confirmation de redémarrage.
 5. Suivre le chevron flottant ivoire et vert et les indications du HUD : rassembler neuf brebis, pâturage, eau, retrouver la dixième, retour à l'enclos. Le marqueur et la distance indiquent chaque destination. Attendre les brebis si elles sont en retard.
 
-Aucun modèle externe ni téléchargement d'asset n'est requis. Les graphismes sont des primitives low-poly générées par code ; le rendu est un **prototype**, pas la direction artistique finale. PC d'abord, mobile plus tard. Aucun compte, réseau, plugin ou dépendance d'exécution.
+Aucun téléchargement d'asset supplémentaire n'est requis : les modèles Quaternius adaptés (CC0) sont inclus, avec leur provenance, et les paysages low-poly sont générés par code. Le rendu reste une **préversion**. Les versions Windows et Web (commandes tactiles incluses) sont produites par GitHub Actions. Aucun compte ni service réseau n'est nécessaire pour le jeu local.
 
 ## Tests locaux
 Linux/macOS (adapter le chemin au binaire) : `GODOT=/chemin/vers/godot bash tests/run.sh`.
@@ -114,3 +114,9 @@ comportements individuels du troupeau. Le parcours biblique principal reste
 inchangé. Voir [préversion Sprint 14](docs/SPRINT14_PREVIEW.md). La branche
 `preview/sprint-14-village` prépare les exports Windows/Web et les captures,
 sans fusion ni publication automatique.
+
+### Sprint 15 — Exploration, repos et sac de service
+Un endroit à découvrir, un camp de repos facultatif et la visualisation des
+objets de service portés au chapitre 1. Voir [préversion Sprint 15](docs/SPRINT15_PREVIEW.md).
+Les exports Windows/Web et captures sont construits sur
+`preview/sprint-15-exploration` ; aucune publication Pages automatique.

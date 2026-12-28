@@ -1,5 +1,5 @@
 # Assets
-Aucun asset tiers n'est livré. Les meshes, couleurs et décor du prototype sont générés en GDScript. Réserver models/, textures/, animations/, audio/ au fur et à mesure. Chaque actif futur : fichier, auteur, source exacte, licence (incluant usage commercial), attribution exigée, modifications, date et validation. Ne jamais importer un actif dont les droits sont incertains. Ne pas présenter ces placeholders comme modèles finaux.
+Le projet contient des créations originales et six modèles Quaternius adaptés, sous CC0, dont la provenance est consignée ci-dessous. Les décors sont générés en GDScript. Aucun pack Fab payant n'est inclus. Réserver models/, textures/, animations/, audio/ au fur et à mesure. Chaque actif futur : fichier, auteur, source exacte, licence (incluant usage commercial), attribution exigée, modifications, date et validation. Ne jamais importer un actif dont les droits sont incertains. Ne pas présenter ces placeholders comme modèles finaux.
 
 ## ART-01 — nouvelles créations originales (27/12/2026)
 
@@ -46,3 +46,7 @@ reste une approximation stylisée, à écouter et approuver humainement.
 ### Sprint 14
 Détails low-poly du hameau et props interactifs de jardin : géométrie originale
 produite par scripts GDScript ; aucun nouveau modèle ni média tiers.
+
+### Sprint 15
+Les nouveaux repères et détails du camp sont des créations low-poly originales
+générées par GDScript. Aucun nouvel actif tiers ou payant.

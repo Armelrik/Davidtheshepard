@@ -101,7 +101,16 @@ func _capture() -> void:
 		_capture_failed = true
 	else:
 		await _view("09_service", requester.global_position + Vector3(-4, 3.2, 6), requester.global_position + Vector3.UP, 48.0)
-		_chapter.dialogue_presenter.close_dialogue(false)
+		while _chapter.dialogue_presenter.is_active():
+			_chapter.dialogue_presenter.advance()
+		var neighbor: Node3D = _chapter.village_service.neighbor
+		player.global_position = neighbor.global_position + Vector3(-1.5, 0.1, 0)
+		if not neighbor.interact(player):
+			push_error("Cannot collect basket for service inventory capture")
+			_capture_failed = true
+		else:
+			while _chapter.dialogue_presenter.is_active():
+				_chapter.dialogue_presenter.advance()
 	# Garden service: capture the real well interaction and completed planter.
 	var garden_service: Node3D = _chapter.garden_service
 	var well: Node3D = garden_service.well
@@ -114,6 +123,14 @@ func _capture() -> void:
 		await _view("30_puiser", well.global_position + Vector3(-4, 3.5, 5), well.global_position + Vector3.UP, 46.0)
 		while _chapter.dialogue_presenter.is_active():
 			_chapter.dialogue_presenter.advance()
+		# The HUD is temporarily shown for the carried-water inventory shot.
+		_chapter.hud.show()
+		_chapter.refresh_hud()
+		if _chapter.service_inventory.held_items().size() != 2:
+			push_error("Service inventory should contain basket and jug for capture")
+			_capture_failed = true
+		await _view("34_sac_service", well.global_position + Vector3(-4, 4.5, 6), well.global_position + Vector3.UP, 52.0)
+		_chapter.hud.hide()
 		player.global_position = garden.global_position + Vector3(-1.5, 0.1, 0)
 		if not garden.interact(player):
 			push_error("Cannot open garden care interaction for capture")
@@ -122,6 +139,18 @@ func _capture() -> void:
 			while _chapter.dialogue_presenter.is_active():
 				_chapter.dialogue_presenter.advance()
 			await _view("31_jardin", garden.global_position + Vector3(-3.4, 3.0, 4.2), garden.global_position + Vector3.UP * 0.4, 38.0)
+	var overlook: Node3D = _chapter.scenic_discovery
+	player.global_position = overlook.global_position + Vector3(1.0, 0.1, 0)
+	await _view("32_sentier_oliviers", overlook.global_position + Vector3(7, 5, 6), overlook.global_position + Vector3(1, 0.8, 0), 52.0)
+	var camp: Node3D = _chapter.rest_camp
+	player.global_position = camp.global_position + Vector3(1.0, 0.1, 0.0)
+	await _view("35_campement", camp.global_position + Vector3(3.0, 2.4, 4.0), camp.global_position + Vector3(0, 0.5, -1), 46.0)
+	if not camp.interact(player):
+		push_error("Cannot open rest camp for capture")
+		_capture_failed = true
+	else:
+		await _view("33_halte_berger", camp.global_position + Vector3(4, 3.2, 5), camp.global_position + Vector3(0, 0.65, -1), 46.0)
+		_chapter.dialogue_presenter.close_dialogue(false)
 	# Show real articulated sheep in a static, deterministic care pose at pasture.
 	var care_sheep: Node3D = _chapter.sheep[0]
 	care_sheep.global_position = Vector3(0, 0.1, -25)

@@ -80,3 +80,10 @@ Les activités facultatives du hameau restent des modules de session séparés
 et utilisent le routeur de proximité existant. L'état du chapitre principal,
 les checkpoints et la progression des niveaux n'en dépendent pas. Les détails
 visuels du hameau ne changent pas le réseau de collisions de navigation.
+
+### Sprint 15 — Exploration, repos et objets de service
+Les points facultatifs utilisent le routeur d'interaction et le présentateur
+modal existants. Leur état est limité à la session, sans dépendance de la
+progression principale. Le sac de service est une projection en lecture seule
+des phases des deux services existants (panier et cruche). Il ne modifie ni
+l'inventaire des autres chapitres ni le format des sauvegardes.

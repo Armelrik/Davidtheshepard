@@ -21,3 +21,11 @@ Les modèles sont des placeholders primitifs ; navigation directe sans évitemen
 - [ ] Retrouver la dixième, retourner enclos, relancer R.
 - [ ] Noter bugs avec capture et étapes de reproduction ; valider ou ajuster style et contenu spirituel.
 - [ ] Confirmer résultats CI GitHub séparément.
+
+## Préversion 0.2.0 — Sprint 15 (28 décembre 2026)
+Le rapport ci-dessus concerne le Starter Kit historique. Les contrôles actuels
+sont effectués par `tests/run.sh` (import, démarrage, parcours physique et
+suites de régression), ainsi que les workflows d'export Windows/Web. La
+branche de préversion fournit les journaux et 35 captures de la scène réelle.
+Les captures ne constituent pas une validation artistique ; les tests sur
+appareil physique, l'écoute sonore, le FPS et le playtest humain restent à faire.

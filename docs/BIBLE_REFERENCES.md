@@ -32,3 +32,10 @@ pédagogique, non un événement attesté de la vie de David. Elle illustre
 le service et la fidélité dans les petites choses (Luc 16:10, enseignement
 de Jésus bien postérieur à David). Elle est facultative et ne mesure ni la foi
 ni la faveur de Dieu. Validation narrative et théologique par Armel requise.
+
+## Sprint 15 — Exploration et repos
+Les lieux et actions facultatifs (sentier des oliviers, abri de repos) sont
+imaginaires. Les références bibliques sont des rapprochements thématiques,
+présentés hors dialogue historique ; Jean 10 appartient à l'enseignement de
+Jésus bien après David. Aucune mécanique de foi, faveur divine, guérison ou
+récompense spirituelle. Validation théologique humaine requise.
