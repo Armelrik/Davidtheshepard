@@ -70,6 +70,10 @@ func _capture() -> void:
 	await _view("03_brebis", sheep.global_position + Vector3(1.7, 1.3, -2.7), sheep.global_position + Vector3.UP * 0.6, 30.0)
 	await _view("23_troupeau", sheep.global_position + Vector3(5, 5, -7), sheep.global_position + Vector3.UP * 0.6, 56.0)
 	await _view("04_paysage", Vector3(9, 14, 33), Vector3(-7, 1, -24), 66.0)
+	var meadow: Node3D = _chapter.get_node("WorldMap/LandscapeDetail/CalcareousMeadow")
+	var patch: Vector2 = meadow.centers[0]
+	var meadow_at := Vector3(patch.x, 0, patch.y)
+	await _view("36_prairie_fleurie", meadow_at + Vector3(3.4,2.1,4.0), meadow_at + Vector3.UP*0.2, 42.0)
 	# Preview of the new explorable village and an actual optional conversation.
 	await _view("05_village", Vector3(7, 15, 12), Vector3(25, 1.8, 25), 55.0)
 	await _view("28_village_quotidien", Vector3(15, 8, 39), Vector3(18.2, 3.65, 32.4), 35.0)

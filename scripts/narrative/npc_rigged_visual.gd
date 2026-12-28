@@ -20,6 +20,13 @@ func _ready() -> void:
 func rebuild() -> bool:
 	var active := super.rebuild()
 	_talk_available = active and _has_valid_animation(_animation, TALK)
+	# Village actors sharing an Idle clip begin at different stable offsets.
+	# This affects only the visual pose, not their routine, position or dialogue.
+	if active and _is_studio_cast() and is_inside_tree():
+		var anchor := global_position
+		var phase := fposmod(anchor.x * 0.173 + anchor.z * 0.309, 1.0)
+		var idle_length := _animation.get_animation(idle_animation).length
+		_animation.seek(idle_length * phase, true)
 	return active
 
 func _process(delta: float) -> void:

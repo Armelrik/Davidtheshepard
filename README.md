@@ -120,3 +120,9 @@ Un endroit à découvrir, un camp de repos facultatif et la visualisation des
 objets de service portés au chapitre 1. Voir [préversion Sprint 15](docs/SPRINT15_PREVIEW.md).
 Les exports Windows/Web et captures sont construits sur
 `preview/sprint-15-exploration` ; aucune publication Pages automatique.
+
+### Sprint 16 — Direction artistique
+Menu avec vignette 3D originale et rendu isolé statique, détails naturels
+supplémentaires du paysage et finition des personnages riggés existants.
+Voir [préversion Sprint 16](docs/SPRINT16_PREVIEW.md). Exports de validation sur
+`preview/sprint-16-art`, sans fusion ni publication automatique.

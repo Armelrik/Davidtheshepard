@@ -2,6 +2,7 @@ extends Node3D
 ## Original art pass: deterministic, vertex-colored geometry and instanced foliage.
 ## Purely cosmetic: no collision bodies, navigation changes, or gameplay state.
 
+const MeadowClusters := preload("res://scripts/world/meadow_clusters.gd")
 const PLOT_SEED := 270319
 const GRASS_LIGHT := Color("#8da081")
 const GRASS_DARK := Color("#5e775e")
@@ -42,6 +43,10 @@ func _ready() -> void:
 	_build_pen_ground()
 	_scatter_detail()
 	_build_boundary_stones()
+	var meadow_clusters := MeadowClusters.new()
+	meadow_clusters.name = "CalcareousMeadow"
+	add_child(meadow_clusters)
+	meadow_clusters.build(world, PATHS)
 	for grass in world.get_node("Scenery/Grass").get_children():
 		var p := Vector2(grass.position.x, grass.position.z)
 		if p.x > 14.0 and p.x < 39.5 and p.y > 14.0 and p.y < 39.0:
