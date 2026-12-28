@@ -86,7 +86,14 @@ func run() -> void:
 	var alone := make_sheep(lone_scope, 0, lone_leader.position + Steering.formation_offset(0), lone_leader)
 	# Actual visual body starts looking away from David; following is already true.
 	sheep.visual.rotation.y = -PI / 2.0
-	await frames(300)
+	await frames(60)
+	var calm: float = sheep.social_comfort()
+	paused = true
+	for i in range(90):
+		await process_frame
+	check(calm > 0.0 and calm < 1.0 and sheep.social_comfort() == calm, "Comfort simulation pauses mid-settle with the game")
+	paused = false
+	await frames(240)
 	check(sheep.social_comfort() > 0.99 and companion.social_comfort() > 0.99, "Real companions settle when shepherd is stationary")
 	check(alone.social_comfort() == 0.0 and alone.following, "Lone follower does not gain calm from a different scope and stays recruited")
 	check(lost.social_comfort() == 0.0 and not lost.following and lost.lost_marker.visible, "Lonely lost sheep never self-recruits or loses its marker")
@@ -94,12 +101,6 @@ func run() -> void:
 	check((-sheep.visual.global_transform.basis.z).dot(direction) > 0.95 and sheep.visual.care_pose() == &"idle", "Attentive relaxed sheep visibly turns its body toward David")
 	var slot_error := Steering.planar(sheep.global_position - shepherd.global_position - Steering.formation_offset(0)).length()
 	check(slot_error < 0.20 and sheep.global_position.distance_to(companion.global_position) > Steering.SAFE_DISTANCE, "Real relaxed followers maintain bounded slots and spacing")
-	var calm: float = sheep.social_comfort()
-	paused = true
-	for i in range(90):
-		await process_frame
-	check(sheep.social_comfort() == calm, "Comfort simulation pauses with the game")
-	paused = false
 	for i in range(90):
 		shepherd.position.z -= 3.0 / 60.0
 		await physics_frame
@@ -107,6 +108,14 @@ func run() -> void:
 	check(Steering.planar(sheep.velocity).length() <= Steering.CATCH_UP_SPEED + 0.01, "Rest bias never changes the movement speed cap")
 	await frames(300)
 	check(sheep.social_comfort() > 0.99, "Companions naturally settle again without additional player action")
+	var water: Vector3 = sheep.global_position + Vector3(3, 0, 0)
+	sheep.visual.configure_care_zones(Vector3(40, 0, 40), water, Vector3(40, 0, -40))
+	await frames(120)
+	var to_water := Steering.planar(water - sheep.global_position).normalized()
+	check(sheep.visual.care_pose() == &"drink" and (-sheep.visual.global_transform.basis.z).dot(to_water) > 0.99, "Actual drinking orientation overrides attentive social posture")
+	sheep.visual.configure_care_zones(water, Vector3(40, 0, 40), Vector3(40, 0, -40))
+	await frames(30)
+	check(sheep.visual.care_pose() == &"graze", "Actual grazing pose overrides attentive posture")
 	sheep.recruit(shepherd)
 	check(sheep.social_comfort() > 0.99, "Repeated local calls do not discard established relaxed posture")
 	var new_leader := Node3D.new()
