@@ -87,8 +87,8 @@ func _ready() -> void:
 	performance_data = _dialogue(PERFORMANCE_ID, "Un service musical", [performance_text], "1 Samuel 16:23 — le récit rapporte que Saül se sentait soulagé lorsque David jouait. Cet épisode ne simule ni soin ni guérison.")
 	marker = Node3D.new()
 	add_child(marker)
-	Geometry.cylinder(marker, Vector3(0,3.8,0), 0.08,0.13,7.6,Color("#f7d56f"),6)
-	Geometry.sph(marker, Vector3(0,7.7,0), Vector3(0.58,0.58,0.58), Color("#e7b54e"))
+	Geometry.cylinder(marker, Vector3(0,3.4,0), 0.07,0.11,0.5,Color("#f7d56f"),6)
+	Geometry.sph(marker, Vector3(0,3.8,0), Vector3(0.38,0.38,0.38), Color("#e7b54e"))
 	_build_hud()
 	move_child(presenter, -1)
 	_refresh()
@@ -214,7 +214,7 @@ func _refresh() -> void:
 		marker.global_position = targets[step].global_position
 		objective.text = "Chapitre 4 · Retour en arrière (1 Samuel 16:14–23) · %d/%d — %s" % [step + 1,targets.size(),OBJECTIVES[step]]
 	else:
-		objective.text = "Service accompli ! · Pause → Menu principal"
+		objective.text = "Chapitre 5 débloqué ! · Pause → Menu principal"
 		if get_tree().current_scene == self and not Progress.new(checkpoint_path,progress_path).mark_four_complete():
 			objective.text = "Service accompli · Sauvegarde impossible, réessaie ce chapitre."
 

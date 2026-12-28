@@ -1,9 +1,9 @@
 extends RefCounted
-## Versioned, chapter completion flags only. Read legacy v1 without touching disk.
+## Versioned, chapter completion flags only. Read legacy v1 and v2 without touching disk.
 const Save := preload("res://scripts/core/save_service.gd")
 const State := preload("res://scripts/core/chapter_state.gd")
 const DEFAULT_PATH := "user://levels_v1.json"
-const VERSION := 2
+const VERSION := 3
 var checkpoint_path: String
 var path: String
 
@@ -16,13 +16,13 @@ func _valid_path() -> bool:
 
 func unlocked(level: int) -> bool:
 	if level == 1: return true
-	if level < 2 or level > 4: return false
+	if level < 2 or level > 5: return false
 	var saved := Save.new(checkpoint_path).load_checkpoint()
 	if saved.is_empty() or saved.stage != State.Stage.COMPLETE: return false
 	if level == 2: return true
 	var data := _read()
 	if data.is_empty() or not data.chapter_two_complete: return false
-	return level == 3 or (level == 4 and data.chapter_three_complete)
+	return level == 3 or (level == 4 and data.chapter_three_complete) or (level == 5 and data.chapter_four_complete)
 
 func _read() -> Dictionary:
 	if not _valid_path() or not FileAccess.file_exists(path): return {}
@@ -34,12 +34,19 @@ func _read() -> Dictionary:
 	if typeof(version) != TYPE_INT and typeof(version) != TYPE_FLOAT: return {}
 	if not is_finite(float(version)): return {}
 	if version == 1 and data.size() == 2 and typeof(data.get("chapter_two_complete")) == TYPE_BOOL and data.chapter_two_complete:
-		return {"version": VERSION, "chapter_two_complete": true, "chapter_three_complete": false, "chapter_four_complete": false}
-	if version != VERSION or data.size() != 4: return {}
-	for flag in ["chapter_two_complete", "chapter_three_complete", "chapter_four_complete"]:
+		return {"version": VERSION, "chapter_two_complete": true, "chapter_three_complete": false, "chapter_four_complete": false, "chapter_five_complete": false}
+	if version == 2 and data.size() == 4:
+		for flag in ["chapter_two_complete", "chapter_three_complete", "chapter_four_complete"]:
+			if typeof(data.get(flag)) != TYPE_BOOL: return {}
+		data["chapter_five_complete"] = false
+		data["version"] = VERSION
+		version = VERSION
+	if version != VERSION or data.size() != 5: return {}
+	for flag in ["chapter_two_complete", "chapter_three_complete", "chapter_four_complete", "chapter_five_complete"]:
 		if typeof(data.get(flag)) != TYPE_BOOL: return {}
 	if data.chapter_three_complete and not data.chapter_two_complete: return {}
 	if data.chapter_four_complete and not data.chapter_three_complete: return {}
+	if data.chapter_five_complete and not data.chapter_four_complete: return {}
 	return data
 
 func chapter_two_complete() -> bool:
@@ -50,6 +57,12 @@ func chapter_three_complete() -> bool:
 
 func chapter_four_complete() -> bool:
 	return bool(_read().get("chapter_four_complete", false))
+
+func chapter_five_complete() -> bool:
+	return bool(_read().get("chapter_five_complete", false))
+
+func mark_five_complete() -> bool:
+	return _mark(5)
 
 func mark_two_complete() -> bool:
 	return _mark(2)
@@ -64,8 +77,8 @@ func _mark(level: int) -> bool:
 	if not _valid_path() or not unlocked(level): return false
 	var data := _read()
 	if data.is_empty():
-		data = {"version": VERSION, "chapter_two_complete": false, "chapter_three_complete": false, "chapter_four_complete": false}
-	data[["chapter_two_complete", "chapter_three_complete", "chapter_four_complete"][level - 2]] = true
+		data = {"version": VERSION, "chapter_two_complete": false, "chapter_three_complete": false, "chapter_four_complete": false, "chapter_five_complete": false}
+	data[["chapter_two_complete", "chapter_three_complete", "chapter_four_complete", "chapter_five_complete"][level - 2]] = true
 	var temp := path + ".tmp"
 	var f := FileAccess.open(temp, FileAccess.WRITE)
 	if f == null: return false

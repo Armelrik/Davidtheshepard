@@ -33,3 +33,6 @@ Casting et animations issus de trois packs CC0 fournis par Armel, adaptés par M
 
 ## Sprint 9 — Le palais
 Décors du palais et modèle de lyre : géométrie low-poly originale créée dans GDScript pour le projet. Personnages : réutilisation des modèles du Sprint 8. Aucun nouveau pack de tiers ni actif Fab payant inclus.
+
+## Sprint 10 — Vallée d'Éla
+Géométrie originale créée pour le projet : vallée, camps, pierres et Goliath. Réutilisation des modèles de personnages du Sprint 8. Aucun nouveau pack de tiers ni actif Fab payant inclus.

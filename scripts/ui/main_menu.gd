@@ -3,7 +3,7 @@ extends Control
 const Save := preload("res://scripts/core/save_service.gd")
 const Progress := preload("res://scripts/core/level_progress.gd")
 const State := preload("res://scripts/core/chapter_state.gd")
-const PATHS := ["res://scenes/world/chapter_one.tscn", "res://scenes/world/chapter_two.tscn", "res://scenes/world/chapter_three.tscn", "res://scenes/world/chapter_four.tscn"]
+const PATHS := ["res://scenes/world/chapter_one.tscn", "res://scenes/world/chapter_two.tscn", "res://scenes/world/chapter_three.tscn", "res://scenes/world/chapter_four.tscn", "res://scenes/world/chapter_five.tscn"]
 @export var checkpoint_path := Save.DEFAULT_PATH
 @export var progress_path := Progress.DEFAULT_PATH
 @export var navigate_on_selection := true
@@ -13,6 +13,7 @@ var new_button: Button
 var level_two_button: Button
 var level_three_button: Button
 var level_four_button: Button
+var level_five_button: Button
 var confirm_button: Button
 var cancel_button: Button
 var status: Label
@@ -47,6 +48,7 @@ func _ready() -> void:
 	level_two_button = _button("Chapitre 2 · L’appel de David", rows, func(): select_level(2))
 	level_three_button = _button("Chapitre 3 · Les provisions", rows, func(): select_level(3))
 	level_four_button = _button("Chapitre 4 · Auprès de Saül", rows, func(): select_level(4))
+	level_five_button = _button("Chapitre 5 · David et Goliath", rows, func(): select_level(5))
 	status = _label("", 15, Color("#dfc98c"))
 	rows.add_child(status)
 	confirm_button = _button("Oui, commencer une nouvelle partie", rows, confirm_new)
@@ -82,11 +84,11 @@ func _button(caption: String, rows: VBoxContainer, callback: Callable) -> Button
 	return b
 
 func _layout() -> void:
-	var compact := size.y < 500 or size.x < 800
+	var compact := size.y < 540 or size.x < 800
 	_panel.custom_minimum_size.x = minf(530, maxf(280, size.x - 24))
 	heading.add_theme_font_size_override("font_size", 28 if compact else 40)
-	for b in [continue_button,new_button,level_two_button,level_three_button,level_four_button,confirm_button,cancel_button]:
-		b.custom_minimum_size.y = 38 if compact else 48
+	for b in [continue_button,new_button,level_two_button,level_three_button,level_four_button,level_five_button,confirm_button,cancel_button]:
+		b.custom_minimum_size.y = 34 if compact else 48
 		b.add_theme_font_size_override("font_size", 15 if compact else 19)
 	queue_redraw()
 
@@ -106,10 +108,11 @@ func refresh_checkpoint() -> void:
 	level_two_button.disabled = not levels.unlocked(2)
 	level_three_button.disabled = not levels.unlocked(3)
 	level_four_button.disabled = not levels.unlocked(4)
-	for b in [continue_button,new_button,level_two_button,level_three_button,level_four_button]: b.show()
+	level_five_button.disabled = not levels.unlocked(5)
+	for b in [continue_button,new_button,level_two_button,level_three_button,level_four_button,level_five_button]: b.show()
 	confirm_button.hide()
 	cancel_button.hide()
-	status.text = "Termine les chapitres pour débloquer la suite." if not levels.unlocked(4) else ("Les quatre chapitres sont accessibles." if not levels.chapter_four_complete() else "Les quatre chapitres sont terminés !")
+	status.text = "Termine les chapitres pour débloquer la suite." if not levels.unlocked(5) else ("Les cinq chapitres sont accessibles." if not levels.chapter_five_complete() else "Les cinq chapitres sont terminés !")
 	(new_button if continue_button.disabled else continue_button).grab_focus()
 
 func select_level(level: int) -> bool:
@@ -122,7 +125,7 @@ func request_new_game() -> void:
 	if _confirming: return
 	if FileAccess.file_exists(checkpoint_path) or FileAccess.file_exists(progress_path):
 		_confirming = true
-		for b in [continue_button,new_button,level_two_button,level_three_button,level_four_button]: b.hide()
+		for b in [continue_button,new_button,level_two_button,level_three_button,level_four_button,level_five_button]: b.hide()
 		status.text = "Recommencer efface la progression locale des chapitres. Confirmer ?"
 		confirm_button.show()
 		cancel_button.show()
