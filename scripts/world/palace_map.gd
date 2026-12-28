@@ -87,7 +87,7 @@ func _lighting() -> void:
 	environment.sky = sky
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	environment.ambient_light_color = Color("#fcf2d9")
-	environment.ambient_light_energy = 0.6
+	environment.ambient_light_energy = 0.40
 	var world := WorldEnvironment.new()
 	world.name = "CourtEnvironment"
 	world.environment = environment
@@ -96,7 +96,7 @@ func _lighting() -> void:
 	sun.name = "LateAfternoon"
 	sun.rotation_degrees = Vector3(-47, -38, 0)
 	sun.light_color = Color("#ffe4bb")
-	sun.light_energy = 1.1
+	sun.light_energy = 0.75
 	sun.shadow_enabled = true
 	sun.directional_shadow_max_distance = 42.0
 	add_child(sun)

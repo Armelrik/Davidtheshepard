@@ -22,3 +22,6 @@ un épisode biblique ni une parole attribuée à Dieu. Validation humaine requis
 
 ## Chapitre 4 — David au service de Saül
 Retour narratif à 1 Samuel 16:14–23 (antérieur à la livraison des provisions de 1 Samuel 17). Le récit biblique rapporte que David joue pour Saül et qu'il trouve du soulagement. Les dialogues, l'intendant, le cheminement et le palais sont des mises en scène pédagogiques ; pas de citation littérale ni d'affirmation sur l'architecture historique ou les techniques musicales anciennes. Le jeu ne simule ni soin médical, ni guérison, ni mesure de foi.
+
+## Chapitre 5 — David et Goliath
+1 Samuel 17:26–30 (échange avec les frères), 32–40 (Saül, refus de l'armure et cinq pierres), 45–50 (confiance en Dieu et victoire de David). Le parcours, le soldat-guide, les phrases de dialogue et le défi de timing sont inventés pour le jeu ; ils ne sont ni citations, ni reconstruction historique. L'issue représentée est non graphique ; les reprises ne constituent pas une mesure spirituelle.

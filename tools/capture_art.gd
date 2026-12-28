@@ -134,6 +134,20 @@ func _capture() -> void:
 		push_error("Cannot open palace dialogue")
 		_capture_failed = true
 	palace.free()
+	var elah := preload("res://scenes/world/chapter_five.tscn").instantiate()
+	root.add_child(elah)
+	await physics_frame
+	_camera = elah.camera
+	elah.set_physics_process(false)
+	await _view("18_elah", Vector3(20,19,29),Vector3(0,0,-8),61.0)
+	await _view("19_goliath",Vector3(5,4,-8),Vector3(0,2.1,-17),48.0)
+	if elah.challenge.open_challenge():
+		await _capture_frame("20_challenge")
+		elah.challenge.cancel()
+	else:
+		push_error("Cannot open challenge")
+		_capture_failed = true
+	elah.free()
 	quit(1 if _capture_failed else 0)
 
 func _view(label: String, from: Vector3, to: Vector3, fov: float) -> void:

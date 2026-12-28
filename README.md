@@ -88,3 +88,6 @@ David a un bâton et une morphologie adaptée. Les autres personnages du village
 
 ### Sprint 9 — Le palais
 Nouveau chapitre 3D inspiré de 1 Samuel 16:14–23 (retour en arrière), inventaire de mission et migration des sauvegardes. Voir [la préversion et les limites](docs/SPRINT9_PREVIEW.md). Les exports Windows et Web sont préparés par les workflows de la branche `preview/sprint-9-palace` et restent soumis à la validation humaine.
+
+### Sprint 10 — David et Goliath
+Cinquième chapitre inspiré de 1 Samuel 17, exploration, dialogue, collecte de cinq pierres et défi d'adresse symbolique. Voir [préversion](docs/SPRINT10_PREVIEW.md). Workflows Windows/Web et captures sur `preview/sprint-10-elah` ; validation humaine requise.
