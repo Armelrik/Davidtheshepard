@@ -4,7 +4,7 @@
 
 [sub_resource type="StandardMaterial3D" id="mat_RockyEarth"]
 resource_name = "RockyEarth"
-albedo_color = Color(0.71765, 0.64314, 0.50588, 1)
+albedo_color = Color(0.66667, 0.63922, 0.60392, 1)
 roughness = 1.0
 
 [sub_resource type="CylinderMesh" id="mesh_RockyEarth"]
@@ -16,7 +16,7 @@ radial_segments = 14
 
 [sub_resource type="StandardMaterial3D" id="mat_Dust"]
 resource_name = "Dust"
-albedo_color = Color(0.78039, 0.7098, 0.55294, 1)
+albedo_color = Color(0.74118, 0.71373, 0.67451, 1)
 roughness = 1.0
 
 [sub_resource type="CylinderMesh" id="mesh_Dust"]
@@ -28,7 +28,7 @@ radial_segments = 14
 
 [sub_resource type="StandardMaterial3D" id="mat_OutcropWest"]
 resource_name = "OutcropWest"
-albedo_color = Color(0.65098, 0.58431, 0.47059, 1)
+albedo_color = Color(0.61176, 0.58431, 0.54902, 1)
 roughness = 1.0
 
 [sub_resource type="SphereMesh" id="mesh_OutcropWest"]
@@ -40,7 +40,7 @@ rings = 4
 
 [sub_resource type="StandardMaterial3D" id="mat_OutcropEast"]
 resource_name = "OutcropEast"
-albedo_color = Color(0.52941, 0.49412, 0.42353, 1)
+albedo_color = Color(0.50980, 0.49020, 0.46667, 1)
 roughness = 1.0
 
 [sub_resource type="SphereMesh" id="mesh_OutcropEast"]
@@ -52,7 +52,7 @@ rings = 4
 
 [sub_resource type="StandardMaterial3D" id="mat_Capstone"]
 resource_name = "Capstone"
-albedo_color = Color(0.75294, 0.67843, 0.53725, 1)
+albedo_color = Color(0.70196, 0.67059, 0.63137, 1)
 roughness = 1.0
 
 [sub_resource type="SphereMesh" id="mesh_Capstone"]

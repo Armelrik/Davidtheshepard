@@ -10,7 +10,7 @@
 
 [sub_resource type="StandardMaterial3D" id="mat_SandyBank"]
 resource_name = "SandyBank"
-albedo_color = Color(0.77647, 0.69804, 0.54118, 1)
+albedo_color = Color(0.67843, 0.65098, 0.60784, 1)
 roughness = 1.0
 
 [sub_resource type="CylinderMesh" id="mesh_SandyBank"]
@@ -34,7 +34,7 @@ radial_segments = 22
 
 [sub_resource type="StandardMaterial3D" id="mat_DeepWater"]
 resource_name = "DeepWater"
-albedo_color = Color(0.32941, 0.5451, 0.61569, 1)
+albedo_color = Color(0.32941, 0.54510, 0.61569, 1)
 roughness = 1.0
 
 [sub_resource type="CylinderMesh" id="mesh_DeepWater"]

@@ -1,0 +1,123 @@
+extends CanvasLayer
+## Local cinematic title card, purely presentational and never modal.
+signal finished
+
+const DURATION := 4.8
+const FADE_IN := 0.65
+const FADE_OUT := 0.85
+const CHAPTERS := {
+	1: ["Fidèle dans les petites choses", "1 Samuel 16–17 · Fiction pédagogique"],
+	2: ["L’appel de David", "1 Samuel 16:11–13 · Adaptation pédagogique"],
+	3: ["Les provisions", "1 Samuel 17:17–18 · Adaptation pédagogique"],
+	4: ["Auprès de Saül", "1 Samuel 16:14–23 · Retour en arrière (adaptation)"],
+	5: ["David et Goliath", "1 Samuel 17 · Adaptation pédagogique"],
+}
+
+var root: Control
+var panel: PanelContainer
+var chapter_label: Label
+var title_label: Label
+var reference_label: Label
+var _chapter := 0
+var _elapsed := 0.0
+var _finished := false
+var _rows: VBoxContainer
+var _style: StyleBoxFlat
+
+## Configure before insertion. Invalid chapter IDs do not display a title card.
+func configure(chapter_number: int) -> bool:
+	if is_inside_tree() or _finished:
+		return false
+	_chapter = chapter_number if CHAPTERS.has(chapter_number) else 0
+	return _chapter != 0
+
+func _ready() -> void:
+	# Above standard HUD, below touch controls/pause/dialogue/journal.
+	layer = 1
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	if not CHAPTERS.has(_chapter) or _finished:
+		skip()
+		queue_free()
+		return
+	root = Control.new()
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(root)
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	root.modulate.a = 0.0
+
+	var center := CenterContainer.new()
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(center)
+	# Lower-middle region: leaves objective on top and controls below.
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	center.anchor_top = 0.50
+	center.anchor_bottom = 0.84
+
+	panel = PanelContainer.new()
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_style = StyleBoxFlat.new()
+	_style.bg_color = Color("#203c3af0")
+	_style.border_color = Color("#a6c3b9")
+	_style.set_border_width_all(1)
+	_style.set_corner_radius_all(12)
+	panel.add_theme_stylebox_override("panel", _style)
+	center.add_child(panel)
+	_rows = VBoxContainer.new()
+	_rows.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.add_child(_rows)
+
+	chapter_label = _label("CHAPITRE %d" % _chapter, Color("#b9d1c9"))
+	title_label = _label(CHAPTERS[_chapter][0], Color("#f1f5f2"))
+	reference_label = _label(CHAPTERS[_chapter][1], Color("#d0e8df"))
+	for item in [chapter_label, title_label, reference_label]:
+		_rows.add_child(item)
+	root.resized.connect(_layout)
+	_layout()
+
+func _label(caption: String, tint: Color) -> Label:
+	var item := Label.new()
+	item.text = caption
+	item.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	item.focus_mode = Control.FOCUS_NONE
+	item.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	item.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	item.add_theme_color_override("font_color", tint)
+	return item
+
+func _layout() -> void:
+	var extent := root.size
+	var compact := extent.x < 800.0 or extent.y < 500.0
+	var short := extent.y < 360.0
+	panel.custom_minimum_size.x = minf(560.0, maxf(1.0, extent.x - (20.0 if compact else 48.0)))
+	for side in [SIDE_LEFT, SIDE_RIGHT]:
+		_style.set_content_margin(side, 10.0 if compact else 22.0)
+	for side in [SIDE_TOP, SIDE_BOTTOM]:
+		_style.set_content_margin(side, 7.0 if short else (10.0 if compact else 16.0))
+	_rows.add_theme_constant_override("separation", 3 if short else (5 if compact else 6))
+	chapter_label.add_theme_font_size_override("font_size", 11 if compact else 13)
+	title_label.add_theme_font_size_override("font_size", 21 if short else (25 if compact else 34))
+	reference_label.add_theme_font_size_override("font_size", 12 if compact else 16)
+
+func _process(delta: float) -> void:
+	_elapsed += maxf(0.0, delta)
+	if _elapsed >= DURATION:
+		skip()
+		return
+	var alpha_in := smoothstep(0.0, FADE_IN, _elapsed)
+	var alpha_out := 1.0 - smoothstep(DURATION - FADE_OUT, DURATION, _elapsed)
+	root.modulate.a = minf(alpha_in, alpha_out)
+
+func is_showing() -> bool:
+	return is_instance_valid(root) and root.visible and not _finished
+
+## Skip instantly without consuming input or changing the tree's pause state.
+func skip() -> void:
+	if _finished:
+		return
+	_finished = true
+	set_process(false)
+	if is_instance_valid(root):
+		root.hide()
+	finished.emit()
+	if is_inside_tree():
+		queue_free()

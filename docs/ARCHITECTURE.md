@@ -65,3 +65,12 @@ la sauvegarde et les contrôles tactiles. S5 ajoute :
   Ressource FR séparée, sans score ni écriture de sauvegarde.
 Les états de quête conservent leur API. Les deux modules transitoires sont
 réinitialisés au redémarrage ; les pages du carnet découlent du stage chargé.
+
+## Préversion Sprint 13 — présentation indépendante
+`ChapterPresentation.install(chapter, actor, chapter_number)` ajoute une
+seule fois un habillage d'ouverture non modal et l'environnement sonore
+à la scène courante, après contrôle d'accès et restauration éventuelle.
+L'habillage n'a aucune autorité sur les quêtes, la physique ni la sauvegarde.
+Les scènes de test non courantes restent silencieuses. Le bouton Son de la
+pause contrôle le mute global Master pour la session en cours ; pas de
+changement de format de sauvegarde. Aucun nouvel actif externe ni musique.

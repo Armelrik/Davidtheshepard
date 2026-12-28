@@ -34,6 +34,18 @@ func _capture() -> void:
 	var player: Node3D = _chapter.player
 	var sheep: Node3D = _chapter.sheep[0]
 	await _view("01_gameplay", player.global_position + Vector3(0, 10.5, 14), player.global_position + Vector3.UP, 52.0)
+	var intro := preload("res://scripts/ui/chapter_intro.gd").new()
+	if intro.configure(1):
+		_chapter.add_child(intro)
+		await create_timer(0.8).timeout
+		await _capture_frame("26_intro_chapitre")
+		intro.skip()
+	else:
+		intro.free()
+		_capture_failed = true
+	_chapter.hud.pause_menu.request_pause()
+	await _capture_frame("27_pause_son")
+	_chapter.hud.pause_menu.resume()
 	# Show the compact objective in the first chapter. Snapshot has no persistence.
 	var initial_position := player.global_position
 	_chapter.state.restore_stage(1)

@@ -2,7 +2,7 @@
 
 [sub_resource type="StandardMaterial3D" id="mat_Blade1"]
 resource_name = "Blade1"
-albedo_color = Color(0.63529, 0.66667, 0.40392, 1)
+albedo_color = Color(0.57255, 0.61569, 0.49020, 1)
 roughness = 1.0
 
 [sub_resource type="CylinderMesh" id="mesh_Blade1"]
@@ -14,7 +14,7 @@ radial_segments = 4
 
 [sub_resource type="StandardMaterial3D" id="mat_Blade2"]
 resource_name = "Blade2"
-albedo_color = Color(0.50588, 0.59608, 0.35294, 1)
+albedo_color = Color(0.48627, 0.56471, 0.46275, 1)
 roughness = 1.0
 
 [sub_resource type="CylinderMesh" id="mesh_Blade2"]

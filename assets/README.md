@@ -36,3 +36,9 @@ Décors du palais et modèle de lyre : géométrie low-poly originale créée da
 
 ## Sprint 10 — Vallée d'Éla
 Géométrie originale créée pour le projet : vallée, camps, pierres et Goliath. Réutilisation des modèles de personnages du Sprint 8. Aucun nouveau pack de tiers ni actif Fab payant inclus.
+
+## Sprint 13 — Ambiance originale
+Les sons non musicaux du monde sont synthétisés localement à l'exécution
+par le code GDScript de Melrik Studio (scripts/audio/). Aucun enregistrement,
+échantillon, mélodie, musique ou pack tiers n'est importé. Le rendu sonore
+reste une approximation stylisée, à écouter et approuver humainement.

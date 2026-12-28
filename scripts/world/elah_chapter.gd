@@ -1,5 +1,6 @@
 extends Node3D
 ## Family-friendly fictional staging inspired by 1 Samuel 17.
+const ChapterPresentation := preload("res://scripts/core/chapter_presentation.gd")
 const Controls := preload("res://scripts/core/controls.gd")
 const Player := preload("res://scenes/player/player.tscn")
 const CameraController := preload("res://scripts/player/camera_controller.gd")
@@ -74,6 +75,8 @@ func _ready() -> void:
 func _check_access() -> void:
 	if get_tree().current_scene == self and not Progress.new(checkpoint_path,progress_path).unlocked(5):
 		return_to_main_menu()
+		return
+	ChapterPresentation.install(self, player, 5)
 
 func _npc(id: StringName, speaker: String, pos: Vector3, lines: Array[String], reference: String) -> Node3D:
 	var data := Dialogue.new()

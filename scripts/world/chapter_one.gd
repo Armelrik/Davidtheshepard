@@ -3,6 +3,7 @@ extends Node3D
 const Geometry = preload("res://scripts/world/geometry.gd")
 const ObjectiveMarker := preload("res://scripts/world/objective_marker.gd")
 const Interaction = preload("res://scripts/player/interaction.gd")
+const ChapterPresentation := preload("res://scripts/core/chapter_presentation.gd")
 const Controls = preload("res://scripts/core/controls.gd")
 const State = preload("res://scripts/core/chapter_state.gd")
 const SaveService = preload("res://scripts/core/save_service.gd")
@@ -128,6 +129,7 @@ func _initialize_checkpoint() -> void:
 			_show_checkpoint_message("Sauvegarde invalide : nouvelle partie.")
 	state.objective_changed.connect(_save_progress)
 	refresh_hud()
+	ChapterPresentation.install(self, player, 1)
 
 func _restore_formation(ids: Array) -> void:
 	# Deterministic known landmarks, not coordinates from disk. At the end of each

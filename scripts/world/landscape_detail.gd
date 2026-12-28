@@ -6,6 +6,10 @@ const PLOT_SEED := 270319
 const GRASS_LIGHT := Color("#8da081")
 const GRASS_DARK := Color("#5e775e")
 const EARTH := Color("#a99f8d")
+const PEN_EARTH := Color("#a59c90")
+const PEN_SIDES := 40
+const WIND_LIMIT := 36
+const WIND_TILT := 0.075
 const GOALS := [Vector2(0, 25), Vector2(0, -25), Vector2(-27, -4), Vector2(27, -6)]
 const PATHS := [
 	[Vector2(0, 0), Vector2(-0.5, 5), Vector2(-0.8, 8), Vector2(0.4, 12), Vector2(0, 18), Vector2(0, 25)],
@@ -15,6 +19,9 @@ const PATHS := [
 ]
 var _rng := RandomNumberGenerator.new()
 var _noise := FastNoiseLite.new()
+var _wind_nodes: Array[Node3D] = []
+var _wind_rest: Array[Basis] = []
+var _wind_phase := 0.0
 
 func _ready() -> void:
 	_rng.seed = PLOT_SEED
@@ -32,12 +39,85 @@ func _ready() -> void:
 	_build_ground()
 	_build_hills()
 	_build_paths()
+	_build_pen_ground()
 	_scatter_detail()
 	_build_boundary_stones()
 	for grass in world.get_node("Scenery/Grass").get_children():
 		var p := Vector2(grass.position.x, grass.position.z)
 		if p.x > 14.0 and p.x < 39.5 and p.y > 14.0 and p.y < 39.0:
 			grass.hide()
+	_setup_wind(world)
+
+# Reuse the authored mesh as a flat, irregular clearing, blending its border
+# into the surrounding meadow. Neither collision nor objective position changes.
+func _pen_point(radius: float, index: int) -> Vector3:
+	var angle := TAU * float(index) / float(PEN_SIDES)
+	var ripple := 1.0 + 0.045 * sin(angle * 3.0 + 0.6) + 0.022 * cos(angle * 5.0)
+	return Vector3(radius * ripple * cos(angle), 0.026, radius * ripple * sin(angle))
+
+func _pen_color(p: Vector3, radius: float, center: Vector3) -> Color:
+	var world_p := center + p
+	var tone := 0.5 + 0.5 * _noise.get_noise_2d(world_p.x * 2.8 + 22.0, world_p.z * 2.8)
+	var earth := PEN_EARTH.darkened(0.055).lerp(PEN_EARTH.lightened(0.035), clampf(tone, 0.0, 1.0))
+	return earth.lerp(_ground_color(Vector2(world_p.x, world_p.z)), smoothstep(5.3, 7.3, radius))
+
+func _build_pen_ground() -> void:
+	var pen := get_parent().get_node("Landmarks/Pen") as Node3D
+	var disk := pen.get_node("WarmEarth") as MeshInstance3D
+	var center := Vector3(0, 0.026, 0)
+	var world_center := pen.position
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rings := [2.4, 4.7, 5.9, 7.3]
+	for i in range(PEN_SIDES):
+		var a := _pen_point(rings[0], i)
+		var b := _pen_point(rings[0], i + 1)
+		_tri(st, center, a, b, PEN_EARTH, _pen_color(a, rings[0], world_center), _pen_color(b, rings[0], world_center))
+		for ring in range(rings.size() - 1):
+			var inner: float = rings[ring]
+			var outer: float = rings[ring + 1]
+			var p0 := _pen_point(inner, i)
+			var p1 := _pen_point(inner, i + 1)
+			var p2 := _pen_point(outer, i)
+			var p3 := _pen_point(outer, i + 1)
+			var c0 := _pen_color(p0, inner, world_center)
+			var c1 := _pen_color(p1, inner, world_center)
+			var c2 := _pen_color(p2, outer, world_center)
+			var c3 := _pen_color(p3, outer, world_center)
+			_tri(st, p0, p2, p3, c0, c2, c3)
+			_tri(st, p0, p3, p1, c0, c3, c1)
+	var material := StandardMaterial3D.new()
+	material.vertex_color_use_as_albedo = true
+	material.vertex_color_is_srgb = true
+	material.roughness = 1.0
+	disk.position = Vector3.ZERO
+	disk.mesh = st.commit()
+	disk.material_override = material
+	disk.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	pen.get_node("InnerEarth").hide()
+
+# One bounded CPU loop, existing non-solid tufts only, no extra draw call.
+func _setup_wind(world: Node3D) -> void:
+	for path in ["Landmarks/Pasture", "Landmarks/Water", "Scenery/Grass"]:
+		for child in world.get_node(path).get_children():
+			if _wind_nodes.size() >= WIND_LIMIT:
+				return
+			if child is Node3D and child.visible and child.scene_file_path == "res://scenes/world/props/grass_tuft.tscn":
+				_wind_nodes.append(child)
+				_wind_rest.append(child.basis)
+
+func _process(delta: float) -> void:
+	if not is_finite(delta) or delta <= 0.0 or get_tree().paused:
+		return
+	_wind_phase = fposmod(_wind_phase + delta * 1.25, TAU)
+	for i in range(_wind_nodes.size()):
+		var tuft := _wind_nodes[i]
+		if not is_instance_valid(tuft) or not tuft.visible:
+			continue
+		var p := tuft.global_position
+		var spatial_phase := p.x * 0.29 + p.z * 0.17
+		var tilt := WIND_TILT * (sin(_wind_phase + spatial_phase) * 0.76 + sin(2.0 * _wind_phase - spatial_phase) * 0.24)
+		tuft.basis = Basis(Vector3(0.3, 0.0, 1.0).normalized(), tilt) * _wind_rest[i]
 
 func _mesh(name_hint: String, st: SurfaceTool, double_sided := false) -> MeshInstance3D:
 	var node := MeshInstance3D.new()
