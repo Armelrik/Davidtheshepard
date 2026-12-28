@@ -1,16 +1,16 @@
 # David le Berger — Melrik Studio
-**Starter Kit 0.1.0 · prototype 3D original · Godot 4.8 · GDScript**
+**Préversion 0.2.0 · cinq chapitres · 3D originale · Godot 4.8 · GDScript**
 
 Un jeu d'aventure biblique familial : apprendre la fidélité à travers le soin d'un troupeau. Le premier chapitre est une fiction pédagogique inspirée de 1 Samuel 16–17 ; il ne prétend pas reconstituer des événements bibliques précis.
 
 ## Démarrage en 3 minutes
 1. Décompresser l'archive dans un dossier de travail. Ne pas importer le ZIP directement si le projet est déjà extrait.
 2. Ouvrir Godot 4.8 (édition standard, pas besoin de .NET). Dans le gestionnaire de projets : **Importer** → choisir `project.godot` → Importer et modifier.
-3. Appuyer sur **F5** (ou le bouton ▶). La scène principale est `scenes/world/chapter_one.tscn`.
-4. Se déplacer par ZQSD, WASD ou flèches ; E ou Espace appelle les brebis à proximité ; R recommence.
-5. Suivre le repère doré et les indications du HUD : rassembler neuf brebis, pâturage, eau, retrouver la dixième, retour à l'enclos. Le marqueur et la distance indiquent chaque destination. Attendre les brebis si elles sont en retard.
+3. Appuyer sur **F5** (ou le bouton ▶). Le menu principal `scenes/ui/main_menu.tscn` permet de reprendre ou de commencer le chapitre 1, puis de débloquer les chapitres suivants.
+4. Se déplacer par ZQSD, WASD ou flèches ; E ou Espace appelle les brebis ou interagit selon le contexte ; R ouvre la confirmation de redémarrage.
+5. Suivre le chevron flottant ivoire et vert et les indications du HUD : rassembler neuf brebis, pâturage, eau, retrouver la dixième, retour à l'enclos. Le marqueur et la distance indiquent chaque destination. Attendre les brebis si elles sont en retard.
 
-Aucun modèle externe ni téléchargement d'asset n'est requis. Les graphismes sont des primitives low-poly générées par code ; le rendu est un **prototype**, pas la direction artistique finale. PC d'abord, mobile plus tard. Aucun compte, réseau, plugin ou dépendance d'exécution.
+Aucun téléchargement d'asset supplémentaire n'est requis : les modèles Quaternius adaptés (CC0) sont inclus, avec leur provenance, et les paysages low-poly sont générés par code. Le rendu reste une **préversion**. Les versions Windows et Web (commandes tactiles incluses) sont produites par GitHub Actions. Aucun compte ni service réseau n'est nécessaire pour le jeu local.
 
 ## Tests locaux
 Linux/macOS (adapter le chemin au binaire) : `GODOT=/chemin/vers/godot bash tests/run.sh`.
@@ -47,3 +47,76 @@ Pour chaque ticket : branche `feat/<id>-<slug>`, tests locaux, PR, revue agent Q
 
 ## Propriété et assets
 Pas de licence open source supposée ; le propriétaire décidera de la licence et des conditions de diffusion. Aucun actif tiers intégré. Tenir un registre des sources/licences avant toute intégration (`assets/README.md`).
+
+## Préversion artistique ART-01
+La branche dédiée poursuit la préversion Sprint 3 : nouveaux maillages de David,
+brebis animées et paysage enrichi. Toujours Godot 4.8 Compatibility, sans asset
+externe ni plugin. Les fichiers OBJ de David peuvent être ouverts dans Blender ;
+le générateur Python est fourni. Le script `tools/capture_art.gd` produit des
+captures PNG du chapitre (pas de maquette) dans une session Godot graphique :
+`godot --path . --script res://tools/capture_art.gd -- /chemin/absolu/captures`.
+La CI Art preview exporte le jeu Web et tente les captures. Ne publie pas
+automatiquement sur GitHub Pages ; attendre la validation humaine finale.
+
+## Préversion Sprint 4 — le hameau
+Voir [guide de préversion](docs/SPRINT4_PREVIEW.md). La zone de Bethléem
+est optionnelle, à l'est de l'enclos. Le bouton d'action bascule sur Parler
+près d'un villageois. Les conversations sont facultatives et fictives.
+Les tests d'animation et le guide de réception des futurs GLB riggés sont dans
+[PLY-03](docs/validation/rig_adapter.md). Le modèle de David actuel reste
+affiché tant qu'aucune scène animée compatible n'est assignée.
+
+## Préversion Sprint 5 — prendre soin du troupeau
+Voir [guide de préversion](docs/SPRINT5_PREVIEW.md). Les besoins des dix brebis
+sont suivis sans sanction ; le carnet (J ou bouton Carnet) s'enrichit avec les
+étapes du chapitre. Les obstacles statiques du village disposent d'un
+contournement local, sans navmesh. Le carnet et les besoins n'altèrent pas la
+sauvegarde. Windows et Web prévus sur la branche preview/sprint-5 ; validation
+humaine avant fusion ou publication.
+
+## Préversion Sprint 6 — Bethléem vivant
+Voir [guide de préversion](docs/SPRINT6_PREVIEW.md). Routines locales de villageois,
+poses visuelles de soin dans les zones, petite mission facultative de service.
+La progression principale est inchangée et la lumière est adoucie. Le jeu reste
+une fiction pédagogique, pas une reconstitution attestée.
+
+### Sprint 7 — Chapitres et interactions
+Le menu principal permet de poursuivre le chapitre 1, déverrouiller la rencontre avec Samuel, puis effectuer une mission de livraison. [Guide Sprint 7](docs/SPRINT7_PREVIEW.md).
+
+### Sprint 8 — Casting riggé
+David a un bâton et une morphologie adaptée. Les autres personnages du village sont animés et les interactions sont conservées. Voir [guide Sprint 8](docs/SPRINT8_PREVIEW.md).
+
+### Sprint 9 — Le palais
+Nouveau chapitre 3D inspiré de 1 Samuel 16:14–23 (retour en arrière), inventaire de mission et migration des sauvegardes. Voir [la préversion et les limites](docs/SPRINT9_PREVIEW.md). Les exports Windows et Web sont préparés par les workflows de la branche `preview/sprint-9-palace` et restent soumis à la validation humaine.
+
+### Sprint 10 — David et Goliath
+Cinquième chapitre inspiré de 1 Samuel 17, exploration, dialogue, collecte de cinq pierres et défi d'adresse symbolique. Voir [préversion](docs/SPRINT10_PREVIEW.md). Workflows Windows/Web et captures sur `preview/sprint-10-elah` ; validation humaine requise.
+
+### Sprint 11 — Direction artistique
+Repère d'objectif compact et palette naturelle plus douce dans les cinq chapitres. Voir [préversion](docs/SPRINT11_PREVIEW.md). Workflows Windows/Web et captures sur `preview/sprint-11-art-direction` ; validation humaine requise.
+
+### Sprint 12 — Immersion et préparation des assets
+Détails originaux de la vallée et du palais, nouvelle expressivité des brebis,
+personnage orienté vers les interactions et dialogues harmonisés. Voir
+[préversion Sprint 12](docs/SPRINT12_PREVIEW.md) et
+[protocole de réception des modèles](docs/ASSET_INTAKE.md).
+La branche `preview/sprint-12-immersion` prépare Windows, Web et captures, sans fusion ni publication automatique.
+
+### Sprint 13 — Atmosphère et mise en scène
+Ouvertures de chapitres non bloquantes, premiers bruitages d'environnement
+originaux, bouton son dans la pause et palette des pâturages adoucie.
+Voir [préversion Sprint 13](docs/SPRINT13_PREVIEW.md). Les exports sur
+`preview/sprint-13-atmosphere` ne publient pas Pages et restent à valider.
+
+### Sprint 14 — Vie du village et du troupeau
+Une nouvelle mission de service facultative, un hameau enrichi et des
+comportements individuels du troupeau. Le parcours biblique principal reste
+inchangé. Voir [préversion Sprint 14](docs/SPRINT14_PREVIEW.md). La branche
+`preview/sprint-14-village` prépare les exports Windows/Web et les captures,
+sans fusion ni publication automatique.
+
+### Sprint 15 — Exploration, repos et sac de service
+Un endroit à découvrir, un camp de repos facultatif et la visualisation des
+objets de service portés au chapitre 1. Voir [préversion Sprint 15](docs/SPRINT15_PREVIEW.md).
+Les exports Windows/Web et captures sont construits sur
+`preview/sprint-15-exploration` ; aucune publication Pages automatique.

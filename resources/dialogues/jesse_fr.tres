@@ -1,0 +1,12 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/dialogues/dialogue_data.gd" id="1_dialogue"]
+
+[resource]
+script = ExtResource("1_dialogue")
+dialogue_id = &"jesse_greeting"
+locale = &"fr"
+speaker_name = "Isaï"
+line_ids = PackedStringArray("greeting", "care", "encouragement")
+lines = PackedStringArray("Bonjour, David. Chaque brebis confiée à tes soins a sa place dans le troupeau.", "Quand l'une s'éloigne, prends le temps de l'appeler et de l'attendre. Le soin demande de la patience.", "Accomplis ta tâche avec fidélité, même quand personne ne te regarde.")
+biblical_reference = "1 Samuel 16:11 — David gardait les brebis."

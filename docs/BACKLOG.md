@@ -14,10 +14,10 @@ Les états « prototype livré » et « partiel » indiquent le code initial, pa
 | [PLY-03](tickets/PLY-03.md) | Animations de David | Gameplay | PLY-01 | Partiel |
 | [PLY-04](tickets/PLY-04.md) | Interactions unifiées | Gameplay | PLY-01, CORE-03 | Partiel |
 | [PLY-05](tickets/PLY-05.md) | Inventaire et objets | Gameplay | PLY-04 | À faire |
-| [AI-01](tickets/AI-01.md) | Déplacement autonome des brebis | IA | CORE-01 | Partiel |
+| [AI-01](tickets/AI-01.md) | Déplacement autonome des brebis | IA | CORE-01 | Préversion S5 · revue humaine |
 | [AI-02](tickets/AI-02.md) | Comportement du troupeau | IA | AI-01 | Partiel |
 | [AI-03](tickets/AI-03.md) | Suivre le berger | IA | AI-02, PLY-04 | Prototype livré |
-| [AI-04](tickets/AI-04.md) | Faim, soif et repos | IA | AI-03, WLD-02 | À faire |
+| [AI-04](tickets/AI-04.md) | Faim, soif et repos | IA | AI-03, WLD-02 | Préversion S5 · revue humaine |
 | [AI-05](tickets/AI-05.md) | Brebis égarées et prédateurs | IA | AI-03, WLD-05 | Partiel |
 | [WLD-01](tickets/WLD-01.md) | Pâturages et carte 3D | World | CORE-01 | Prototype livré |
 | [WLD-02](tickets/WLD-02.md) | Bethléem et point d'eau | World | WLD-01 | Partiel |
@@ -26,7 +26,7 @@ Les états « prototype livré » et « partiel » indiquent le code initial, pa
 | [WLD-05](tickets/WLD-05.md) | Zones d'exploration | World | WLD-01, QST-01 | Partiel |
 | [QST-01](tickets/QST-01.md) | Moteur de quêtes | Narrative | CORE-01 | Partiel |
 | [QST-02](tickets/QST-02.md) | Système de dialogues | Narrative | QST-01, PLY-04 | À faire |
-| [QST-03](tickets/QST-03.md) | Progression spirituelle | Narrative | QST-02 | À faire |
+| [QST-03](tickets/QST-03.md) | Progression spirituelle | Narrative | QST-02 | Préversion S5 · revue humaine |
 | [QST-04](tickets/QST-04.md) | Événements bibliques | Narrative | QST-02, QST-03 | À faire |
 | [QST-05](tickets/QST-05.md) | Premier chapitre jouable | Narrative | QST-01, AI-03, WLD-01, UI-01 | Prototype livré |
 | [UI-01](tickets/UI-01.md) | HUD, menus et accessibilité | UI | CORE-03, QST-01 | Partiel |
@@ -42,3 +42,18 @@ Les états « prototype livré » et « partiel » indiquent le code initial, pa
 3. Quêtes/UI : QST-01, UI-01, puis QST-02/03 ; intégrer AI-03 + WLD-01, playtest QST-05.
 4. Save, polish, audio : CORE-04, WLD-03/04/05, AI-04/05, PLY-05, AUD-01. Dépendances selon tableau.
 5. Validation et version PC : QA-01 → REL-01 ; QA-02 seulement quand les contrôles tactiles sont prêts. QST-04 prépare les chapitres suivants après revue.
+
+## Revue Sprint 4
+WLD-02 : hameau et source enrichis, implémentés pour revue.
+QST-02 : dialogues d'Isaï et de l'artisan, boutons tactiles et clavier,
+implémentés pour revue. PLY-03 : adaptateur de maillages animés, prêt pour
+les modèles à recevoir ; retargeting/validation des actifs réels non réalisés.
+La préversion combinée est distincte de main ; tous les états restent soumis
+à l'approbation humaine.
+
+## Extension Sprint 6 (nouveaux tickets, distincts des 30 initiaux)
+| ID | Travail | Périmètre | État |
+|---|---|---|---|
+| [WLD-06](tickets/WLD-06.md) | Routines courtes et animation des villageois, interaction proche préservée | World/Narrative | Préversion S6 · revue humaine |
+| [AI-06](tickets/AI-06.md) | Poses de pâturage, boisson et repos, sans modifier la locomotion | IA/Art | Préversion S6 · revue humaine |
+| [QST-06](tickets/QST-06.md) | Service facultatif de village (panier), sans progression forcée | Narrative | Préversion S6 · revue humaine |

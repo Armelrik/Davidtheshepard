@@ -1,0 +1,85 @@
+name: Web mobile preview — Sprint 3
+on:
+  push:
+    branches: ["preview/sprint-3"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  export-web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GODOT_VERSION: "4.8"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot and matching Web templates
+        shell: bash
+        run: |
+          set -euo pipefail
+          url="https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable"
+          engine="Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          templates="Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          curl --fail --location --retry 3 "$url/$engine" -o "$RUNNER_TEMP/$engine"
+          unzip -q "$RUNNER_TEMP/$engine" -d "$RUNNER_TEMP/godot"
+          godot="$RUNNER_TEMP/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64"
+          chmod +x "$godot"
+          "$godot" --version
+          echo "GODOT=$godot" >> "$GITHUB_ENV"
+          curl --fail --location --retry 3 "$url/$templates" -o "$RUNNER_TEMP/$templates"
+          template_dir="$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
+          mkdir -p "$template_dir"
+          unzip -jo "$RUNNER_TEMP/$templates" 'templates/web_nothreads_release.zip' 'templates/web_nothreads_debug.zip' -d "$template_dir"
+          test -s "$template_dir/web_nothreads_release.zip"
+      - name: Test source
+        run: |
+          set -euo pipefail
+          bash tests/run.sh 2>&1 | tee validation.log
+          if grep -Eq 'SCRIPT ERROR:|Parse Error:|FAIL:' validation.log; then exit 1; fi
+      - name: Export Web without threads
+        run: |
+          set -euo pipefail
+          mkdir -p export/web
+          "$GODOT" --headless --path . --export-release "Web" export/web/index.html 2>&1 | tee export-web.log
+          if grep -Eq 'ERROR:|Parse Error:|FAIL:' export-web.log; then exit 1; fi
+          for ext in html wasm pck js; do test -s "export/web/index.$ext"; done
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("export/web/index.wasm")
+          with p.open("rb") as f:
+              assert f.read(4) == b"\0asm"
+          print("WebAssembly:", p.stat().st_size, "bytes")
+          PY
+          touch export/web/.nojekyll
+      - uses: actions/upload-artifact@v4
+        with:
+          name: David_le_Berger_Web_Sprint3
+          path: export/web/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: export/web
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: web-preview-logs
+          path: |
+            validation.log
+            export-web.log
+          if-no-files-found: ignore
+  deploy-pages:
+    needs: export-web
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+      contents: read
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - uses: actions/deploy-pages@v4
+        id: deployment

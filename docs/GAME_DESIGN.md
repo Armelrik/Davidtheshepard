@@ -29,7 +29,7 @@ Terrain 84 m × 84 m, quatre repères : enclos sud, arbres nord, eau ouest, roch
 Le joueur peut recruter tôt la brebis isolée : la progression reste ordonnée, sans punition. Toutes les valeurs et placements sont provisoires.
 
 ## Expérience et direction artistique
-3D stylisée low-poly, silhouettes lisibles, collines de Judée évoquées (pas de prétention photographique), palette olive, ocre, bleu eau, lumière dorée. David jeune, vêtements simples, bâton de berger non destiné au combat dans ce chapitre. Les moutons se distinguent du terrain. Caméra fixe en orientation et suiveuse pour accessibilité ; caméra orbitale possible plus tard. HUD lisible, une consigne principale, compteur et direction. Pas de versets inventés, pas de caricatures de cultures.
+3D stylisée low-poly, silhouettes lisibles, collines de Judée évoquées (pas de prétention photographique), palette vert sauge, calcaire beige-gris, bleu eau, lumière douce et neutre. David jeune, vêtements simples, bâton de berger non destiné au combat dans ce chapitre. Les moutons se distinguent du terrain. Caméra fixe en orientation et suiveuse pour accessibilité ; caméra orbitale possible plus tard. HUD lisible, une consigne principale, compteur et direction. Pas de versets inventés, pas de caricatures de cultures.
 Audio futur : vent, pas, bêlements, ambiance instrumentale originale discrète et réglable ; pas d'assets tiers non autorisés.
 Accessibilité : commandes remappables, texte ajustable, indicateurs couleur + forme/texte, pause, alternatives au son, pas de clignotements. À implémenter.
 

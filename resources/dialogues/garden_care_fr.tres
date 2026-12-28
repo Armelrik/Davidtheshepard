@@ -1,0 +1,12 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/dialogues/dialogue_data.gd" id="1_dialogue"]
+
+[resource]
+script = ExtResource("1_dialogue")
+dialogue_id = &"garden_care"
+locale = &"fr"
+speaker_name = "Prendre soin du jardin"
+line_ids = PackedStringArray("care", "reflection")
+lines = PackedStringArray("Avec l'eau de la cruche, David peut humidifier la terre pour aider les plantes à grandir.", "[Terminer : arroser le jardin · Fermer : revenir plus tard.]")
+biblical_reference = "Luc 16:10 — fidélité dans les petites choses (rapprochement thématique)."

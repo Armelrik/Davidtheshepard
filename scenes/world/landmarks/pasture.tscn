@@ -8,7 +8,7 @@
 
 [sub_resource type="StandardMaterial3D" id="mat_Meadow"]
 resource_name = "Meadow"
-albedo_color = Color(0.41961, 0.54902, 0.31373, 1)
+albedo_color = Color(0.45490, 0.53333, 0.44706, 1)
 roughness = 1.0
 
 [sub_resource type="CylinderMesh" id="mesh_Meadow"]
@@ -20,7 +20,7 @@ radial_segments = 22
 
 [sub_resource type="StandardMaterial3D" id="mat_MeadowHeart"]
 resource_name = "MeadowHeart"
-albedo_color = Color(0.51373, 0.64314, 0.38824, 1)
+albedo_color = Color(0.57255, 0.63137, 0.54118, 1)
 roughness = 1.0
 
 [sub_resource type="CylinderMesh" id="mesh_MeadowHeart"]

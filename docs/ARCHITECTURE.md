@@ -47,3 +47,43 @@ La scène est une carte plate stylisée, pas de NavigationMesh. La logique d'ani
 
 ## Git et versionnement
 main = validé ; branche feat/<ticket>-<slug> depuis main ; une PR par ticket, CI manuelle/automatique selon quota, review QA et humain avant merge. Pas de force-push, pas d'auto-merge. Nommage snake_case fichiers/actions ; noms Node PascalCase. Conserver .uid, ignorer .godot et exports. Toute mise à jour de contrat : documenter version, migration, tests et coordination.
+
+## Préversion Sprint 5 : évolution de composition
+La description 0.1 ci-dessus est l'historique du Starter Kit. Le chapitre
+compose désormais la carte instanciée, le HUD, la caméra, les dialogues,
+la sauvegarde et les contrôles tactiles. S5 ajoute :
+- `ObstacleNavigation` : graphe de visibilité planaire partagé par scène,
+  construit sur les collisions statiques de type boîte ; `ObstacleRoute`
+  garde un itinéraire par brebis et passe les points de passage à la
+  physique existante. Pas de NavigationAgent3D/navmesh dans cette version.
+- `FlockNeedsMonitor` : observe les dix corps (position et vitesse réelle)
+  à 1 Hz, émet une synthèse en lecture seule vers ChapterOne, qui alimente le
+  HUD. Repos, eau et pâturage modifient seulement les besoins transitoires ;
+  aucun effet sur la progression, la vitesse ni la survie.
+- `ShepherdJournal` : CanvasLayer indépendant, alimenté par le stage
+  courant (y compris restauration), propriétaire de sa propre pause.
+  Ressource FR séparée, sans score ni écriture de sauvegarde.
+Les états de quête conservent leur API. Les deux modules transitoires sont
+réinitialisés au redémarrage ; les pages du carnet découlent du stage chargé.
+
+## Préversion Sprint 13 — présentation indépendante
+`ChapterPresentation.install(chapter, actor, chapter_number)` ajoute une
+seule fois un habillage d'ouverture non modal et l'environnement sonore
+à la scène courante, après contrôle d'accès et restauration éventuelle.
+L'habillage n'a aucune autorité sur les quêtes, la physique ni la sauvegarde.
+Les scènes de test non courantes restent silencieuses. Le bouton Son de la
+pause contrôle le mute global Master pour la session en cours ; pas de
+changement de format de sauvegarde. Aucun nouvel actif externe ni musique.
+
+### Sprint 14 — Services facultatifs et vie locale
+Les activités facultatives du hameau restent des modules de session séparés
+et utilisent le routeur de proximité existant. L'état du chapitre principal,
+les checkpoints et la progression des niveaux n'en dépendent pas. Les détails
+visuels du hameau ne changent pas le réseau de collisions de navigation.
+
+### Sprint 15 — Exploration, repos et objets de service
+Les points facultatifs utilisent le routeur d'interaction et le présentateur
+modal existants. Leur état est limité à la session, sans dépendance de la
+progression principale. Le sac de service est une projection en lecture seule
+des phases des deux services existants (panier et cruche). Il ne modifie ni
+l'inventaire des autres chapitres ni le format des sauvegardes.

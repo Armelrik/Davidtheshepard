@@ -1,0 +1,12 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/dialogues/dialogue_data.gd" id="1_dialogue"]
+
+[resource]
+script = ExtResource("1_dialogue")
+dialogue_id = &"rest_camp"
+locale = &"fr"
+speaker_name = "Une halte près de l'abri"
+line_ids = PackedStringArray("rest", "reflection")
+lines = PackedStringArray("Prendre un instant de calme permet à David de reprendre son souffle. Le troupeau attend, sans que le temps du jeu avance.", "En gardant les brebis, David peut apprendre la patience et l'attention. Prends ton temps, puis poursuis librement ton chemin.")
+biblical_reference = "Psaume 23 ; Jean 10:11–18 — liens thématiques, hors récit de David."

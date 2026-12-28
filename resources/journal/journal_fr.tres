@@ -1,0 +1,9 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/journal/journal_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+titles = PackedStringArray("Une responsabilité confiée", "Prendre le temps de rassembler", "Apprendre à accompagner", "Être attentif aux besoins", "Personne n’est oublié", "Servir avec fidélité")
+reflections = PackedStringArray("Avant toute aventure, prendre soin des brebis est déjà important. Observe le troupeau et avance sans te presser.", "Tu as rassemblé les brebis. Prendre soin de quelqu’un commence souvent par le remarquer et lui faire une place.", "Tu as conduit le troupeau au pâturage. Accompagner, c’est aussi adapter son pas à ceux qui nous suivent.", "Tu as conduit le troupeau vers l’eau. L’attention aux besoins des autres compte, même dans les gestes les plus simples.", "Tu as retrouvé la brebis isolée. Chercher celle qui manque rappelle que chaque personne compte.", "Tu as ramené les dix brebis à l’enclos. Pense à un petit geste de service que tu pourrais offrir à quelqu’un aujourd’hui.")
+references = PackedStringArray("1 Samuel 16:11–13", "Luc 16:10 — enseignement de Jésus, bien après l’époque de David", "1 Samuel 17:34–37", "Luc 16:10 — enseignement de Jésus, bien après l’époque de David", "Luc 15:3–7 — parabole de Jésus, bien après l’époque de David", "Jean 10:11–18 — Jésus, le bon berger, bien après l’époque de David")

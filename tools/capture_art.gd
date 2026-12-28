@@ -1,0 +1,246 @@
+extends SceneTree
+## Capture the actual chapter in a graphical Godot session, not a mockup.
+## Usage: godot --path . --script res://tools/capture_art.gd -- /absolute/output
+
+const Chapter = preload("res://scenes/world/chapter_one.tscn")
+
+var _output_directory: String
+var _chapter: Node3D
+var _camera: Camera3D
+var _capture_failed := false
+
+func _initialize() -> void:
+	call_deferred("_capture")
+
+func _capture() -> void:
+	if DisplayServer.get_name() == "headless":
+		push_error("Art capture requires a graphical renderer.")
+		quit(1)
+		return
+	var args := OS.get_cmdline_user_args()
+	_output_directory = args[0] if not args.is_empty() else ProjectSettings.globalize_path("user://art-captures")
+	if DirAccess.make_dir_recursive_absolute(_output_directory) != OK:
+		push_error("Cannot create capture directory.")
+		quit(1)
+		return
+	root.size = Vector2i(1280, 720)
+	_chapter = Chapter.instantiate()
+	root.add_child(_chapter)
+	# Intentionally not current_scene: capture cannot read or overwrite gameplay saves.
+	for frame in range(12):
+		await physics_frame
+	_camera = _chapter.camera
+	_camera.set_physics_process(false)
+	var player: Node3D = _chapter.player
+	var sheep: Node3D = _chapter.sheep[0]
+	await _view("01_gameplay", player.global_position + Vector3(0, 10.5, 14), player.global_position + Vector3.UP, 52.0)
+	var intro := preload("res://scripts/ui/chapter_intro.gd").new()
+	if intro.configure(1):
+		_chapter.add_child(intro)
+		await create_timer(0.8).timeout
+		await _capture_frame("26_intro_chapitre")
+		intro.skip()
+	else:
+		intro.free()
+		_capture_failed = true
+	_chapter.hud.pause_menu.request_pause()
+	await _capture_frame("27_pause_son")
+	_chapter.hud.pause_menu.resume()
+	# Show the compact objective in the first chapter. Snapshot has no persistence.
+	var initial_position := player.global_position
+	_chapter.state.restore_stage(1)
+	_chapter.refresh_hud()
+	_chapter.player.global_position = _chapter.current_goal() + Vector3(0,0.1,5)
+	_chapter.set_physics_process(false)
+	var goal: Vector3 = _chapter.current_goal()
+	await _view("21_objective_pasture", goal + Vector3(4,7,10), goal + Vector3.UP, 48.0)
+	_chapter.state.restore_stage(0)
+	_chapter.refresh_hud()
+	_chapter.player.global_position = initial_position
+	_chapter.process_mode = Node.PROCESS_MODE_DISABLED
+	_chapter.hud.hide()
+	_chapter.hud.pause_menu.hide()
+	_chapter.beacon.hide()
+	_chapter.journal.hide()
+	var visual: Node3D = player.get_node("Visual")
+	visual.rotation.y = 0.0
+	await _view("02_david", player.global_position + Vector3(2.6, 1.9, -4.5), player.global_position + Vector3.UP * 0.9, 29.0)
+	var flock_visual: Node3D = sheep.visual
+	flock_visual.rotation.y = 0.0
+	await _view("03_brebis", sheep.global_position + Vector3(1.7, 1.3, -2.7), sheep.global_position + Vector3.UP * 0.6, 30.0)
+	await _view("23_troupeau", sheep.global_position + Vector3(5, 5, -7), sheep.global_position + Vector3.UP * 0.6, 56.0)
+	await _view("04_paysage", Vector3(9, 14, 33), Vector3(-7, 1, -24), 66.0)
+	# Preview of the new explorable village and an actual optional conversation.
+	await _view("05_village", Vector3(7, 15, 12), Vector3(25, 1.8, 25), 55.0)
+	await _view("28_village_quotidien", Vector3(15, 8, 39), Vector3(18.2, 3.65, 32.4), 35.0)
+	await _view("29_marche", Vector3(23, 3.8, 20.5), Vector3(25.5, 0.9, 17.0), 33.0)
+	await _view("07_source", Vector3(-19, 7, 5), Vector3(-27, 0.2, -4), 52.0)
+	var jesse: Node3D = _chapter.villagers[0]
+	player.global_position = jesse.global_position + Vector3(-1.6, 0.1, 0.4)
+	visual.rotation.y = -PI / 2.0
+	if not jesse.interact(player):
+		push_error("Cannot open village conversation for capture")
+		_capture_failed = true
+	else:
+		await _view("06_dialogue", Vector3(16, 5, 24), Vector3(21, 1.0, 19), 48.0)
+		_chapter.dialogue_presenter.close_dialogue(false)
+	_chapter.journal.show()
+	_chapter.journal.update_stage(3)
+	if not _chapter.journal.open_journal():
+		push_error("Cannot open shepherd journal for capture")
+		_capture_failed = true
+	else:
+		await _view("08_carnet", Vector3(16, 5, 24), Vector3(21, 1.0, 19), 48.0)
+		_chapter.journal.close_journal()
+	# Optional fictional service dialogue with the actual new NPC.
+	_chapter.journal.hide()
+	var requester: Node3D = _chapter.village_service.requester
+	player.global_position = requester.global_position + Vector3(-1.6, 0.1, 0.0)
+	if not requester.interact(player):
+		push_error("Cannot open village service for capture")
+		_capture_failed = true
+	else:
+		await _view("09_service", requester.global_position + Vector3(-4, 3.2, 6), requester.global_position + Vector3.UP, 48.0)
+		while _chapter.dialogue_presenter.is_active():
+			_chapter.dialogue_presenter.advance()
+		var neighbor: Node3D = _chapter.village_service.neighbor
+		player.global_position = neighbor.global_position + Vector3(-1.5, 0.1, 0)
+		if not neighbor.interact(player):
+			push_error("Cannot collect basket for service inventory capture")
+			_capture_failed = true
+		else:
+			while _chapter.dialogue_presenter.is_active():
+				_chapter.dialogue_presenter.advance()
+	# Garden service: capture the real well interaction and completed planter.
+	var garden_service: Node3D = _chapter.garden_service
+	var well: Node3D = garden_service.well
+	var garden: Node3D = garden_service.garden
+	player.global_position = well.global_position + Vector3(-1.5, 0.1, 0)
+	if not well.interact(player):
+		push_error("Cannot open garden water interaction for capture")
+		_capture_failed = true
+	else:
+		await _view("30_puiser", well.global_position + Vector3(-4, 3.5, 5), well.global_position + Vector3.UP, 46.0)
+		while _chapter.dialogue_presenter.is_active():
+			_chapter.dialogue_presenter.advance()
+		# The HUD is temporarily shown for the carried-water inventory shot.
+		_chapter.hud.show()
+		_chapter.refresh_hud()
+		if _chapter.service_inventory.held_items().size() != 2:
+			push_error("Service inventory should contain basket and jug for capture")
+			_capture_failed = true
+		await _view("34_sac_service", well.global_position + Vector3(-4, 4.5, 6), well.global_position + Vector3.UP, 52.0)
+		_chapter.hud.hide()
+		player.global_position = garden.global_position + Vector3(-1.5, 0.1, 0)
+		if not garden.interact(player):
+			push_error("Cannot open garden care interaction for capture")
+			_capture_failed = true
+		else:
+			while _chapter.dialogue_presenter.is_active():
+				_chapter.dialogue_presenter.advance()
+			await _view("31_jardin", garden.global_position + Vector3(-3.4, 3.0, 4.2), garden.global_position + Vector3.UP * 0.4, 38.0)
+	var overlook: Node3D = _chapter.scenic_discovery
+	player.global_position = overlook.global_position + Vector3(1.0, 0.1, 0)
+	await _view("32_sentier_oliviers", overlook.global_position + Vector3(7, 5, 6), overlook.global_position + Vector3(1, 0.8, 0), 52.0)
+	var camp: Node3D = _chapter.rest_camp
+	player.global_position = camp.global_position + Vector3(1.0, 0.1, 0.0)
+	await _view("35_campement", camp.global_position + Vector3(3.0, 2.4, 4.0), camp.global_position + Vector3(0, 0.5, -1), 46.0)
+	if not camp.interact(player):
+		push_error("Cannot open rest camp for capture")
+		_capture_failed = true
+	else:
+		await _view("33_halte_berger", camp.global_position + Vector3(4, 3.2, 5), camp.global_position + Vector3(0, 0.65, -1), 46.0)
+		_chapter.dialogue_presenter.close_dialogue(false)
+	# Show real articulated sheep in a static, deterministic care pose at pasture.
+	var care_sheep: Node3D = _chapter.sheep[0]
+	care_sheep.global_position = Vector3(0, 0.1, -25)
+	care_sheep.visual.rotation.y = 0.0
+	for frame in range(120):
+		care_sheep.visual.update_pose(1.0 / 60.0, 0.0, true)
+	await _view("10_soins", care_sheep.global_position + Vector3(2.4, 1.65, -3.1), care_sheep.global_position + Vector3.UP * 0.55, 33.0)
+	care_sheep.global_position = Vector3(-23.5, 0.1, -4)
+	for frame in range(120):
+		care_sheep.visual.update_pose(1.0 / 60.0, 0.0, true)
+	await _view("11_abreuvoir", care_sheep.global_position + Vector3(3.2, 1.65, 3.2), care_sheep.global_position + Vector3.UP * 0.55, 33.0)
+	care_sheep.global_position = Vector3(0, 0.1, 25)
+	care_sheep.visual.rotation.y = 0.0
+	for frame in range(120):
+		care_sheep.visual.update_pose(1.0 / 60.0, 0.0, true)
+	await _view("12_repos", care_sheep.global_position + Vector3(2.4, 1.5, -3.1), care_sheep.global_position + Vector3.UP * 0.45, 33.0)
+	_chapter.free()
+	var menu := preload("res://scenes/ui/main_menu.tscn").instantiate()
+	menu.checkpoint_path = "user://capture_no_checkpoint.json"
+	menu.progress_path = "user://capture_no_levels.json"
+	menu.navigate_on_selection = false
+	root.add_child(menu)
+	await _capture_frame("13_menu")
+	menu.free()
+	for scene in [preload("res://scenes/world/chapter_two.tscn"), preload("res://scenes/world/chapter_three.tscn")]:
+		var story: Node3D = scene.instantiate()
+		root.add_child(story)
+		await physics_frame
+		_camera = story.camera
+		story.set_physics_process(false)
+		story.player.global_position = story.targets[0].global_position + Vector3(-1.5, 0.1, 0)
+		if not story.targets[0].interact(story.player):
+			push_error("Cannot open story dialogue")
+			_capture_failed = true
+		elif story.level == 2:
+			await _view("14_samuel_chapter", Vector3(15,5,28),Vector3(17,1,23),48.0)
+			story.presenter.close_dialogue(false)
+		else:
+			while story.presenter.is_active():
+				story.presenter.advance()
+			await _view("15_provisions", Vector3(17,5,24),Vector3(21,1,19),48.0)
+		story.free()
+	var palace := preload("res://scenes/world/chapter_four.tscn").instantiate()
+	root.add_child(palace)
+	await physics_frame
+	_camera = palace.camera
+	palace.set_physics_process(false)
+	await _view("16_palace", Vector3(15,13,20), Vector3(0,1,-2), 60.0)
+	await _view("24_cour_palais", Vector3(11,5.5,16), Vector3(0,1.5,-5), 57.0)
+	await _view("22_objective_palace", Vector3(-1,4.4,14), Vector3(-5,1.8,9), 43.0)
+	palace.player.global_position = palace.targets[0].global_position + Vector3(0,0.1,1)
+	if palace.targets[0].interact(palace.player):
+		while palace.presenter.is_active():
+			palace.presenter.advance()
+		palace.player.global_position = palace.pickup.global_position + Vector3(0,0.1,1)
+		await _view("17_lyre", Vector3(9,3.8,7), Vector3(6,0.9,2), 46.0)
+	else:
+		push_error("Cannot open palace dialogue")
+		_capture_failed = true
+	palace.free()
+	var elah := preload("res://scenes/world/chapter_five.tscn").instantiate()
+	root.add_child(elah)
+	await physics_frame
+	_camera = elah.camera
+	elah.set_physics_process(false)
+	await _view("18_elah", Vector3(20,19,29),Vector3(0,0,-8),61.0)
+	await _view("25_ruisseau_elah", Vector3(13,5.5,8),Vector3(-6,0.5,-3),56.0)
+	await _view("19_goliath",Vector3(5,4,-8),Vector3(0,2.1,-17),48.0)
+	if elah.challenge.open_challenge():
+		await _capture_frame("20_challenge")
+		elah.challenge.cancel()
+	else:
+		push_error("Cannot open challenge")
+		_capture_failed = true
+	elah.free()
+	quit(1 if _capture_failed else 0)
+
+func _view(label: String, from: Vector3, to: Vector3, fov: float) -> void:
+	_camera.global_position = from
+	_camera.look_at(to)
+	_camera.fov = fov
+	await _capture_frame(label)
+
+func _capture_frame(label: String) -> void:
+	for frame in range(4):
+		await process_frame
+		await RenderingServer.frame_post_draw
+	var image := root.get_texture().get_image()
+	if image == null or image.is_empty() or image.save_png(_output_directory.path_join(label + ".png")) != OK:
+		push_error("Cannot capture " + label)
+		_capture_failed = true
+		return
+	print("CAPTURE OK: ", label, " ", image.get_size())

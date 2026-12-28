@@ -9,3 +9,33 @@
 | Jean 10:11–18 | Jésus se présente comme le bon berger. | Épilogue ou carnet de réflexion chrétien, pas assimilation de David à Jésus. |
 
 Les dix brebis, lieux précis et quêtes du prototype sont des inventions pédagogiques, non des détails attestés. Ne pas attribuer à Dieu des promesses inventées ; aucun système de « niveau de foi », ni de guérison garantie par une mécanique. Préférer références et paraphrases explicitement identifiées ; toute citation exacte doit être vérifiée dans une édition autorisée. Armel procède à la validation théologique finale. Les futurs dialogues, choix narratifs et contenus destinés aux enfants requièrent une relecture.
+
+### Sprint 6 — mission de service au village
+La potière, la voisine et la demande de retrouver un panier sont des éléments
+fictifs. Le service dans les petites choses constitue un rapprochement
+pédagogique avec Luc 16:10 (enseignement de Jésus bien après David), pas
+un épisode biblique ni une parole attribuée à Dieu. Validation humaine requise.
+
+### Chapitres 2 et 3 (Sprint 7, à valider)
+- 1 Samuel 16:11–13 : appel de David et onction par Samuel. Les paroles du père et du frère sont des adaptations imaginées.
+- 1 Samuel 17:17–18 : envoi de David avec des provisions. Le panier interactif et la remise simplifiée illustrent le service ; ce n’est pas une reconstitution détaillée du passage. La chronologie du service auprès de Saül n’est pas représentée dans ce prototype.
+
+## Chapitre 4 — David au service de Saül
+Retour narratif à 1 Samuel 16:14–23 (antérieur à la livraison des provisions de 1 Samuel 17). Le récit biblique rapporte que David joue pour Saül et qu'il trouve du soulagement. Les dialogues, l'intendant, le cheminement et le palais sont des mises en scène pédagogiques ; pas de citation littérale ni d'affirmation sur l'architecture historique ou les techniques musicales anciennes. Le jeu ne simule ni soin médical, ni guérison, ni mesure de foi.
+
+## Chapitre 5 — David et Goliath
+1 Samuel 17:26–30 (échange avec les frères), 32–40 (Saül, refus de l'armure et cinq pierres), 45–50 (confiance en Dieu et victoire de David). Le parcours, le soldat-guide, les phrases de dialogue et le défi de timing sont inventés pour le jeu ; ils ne sont ni citations, ni reconstruction historique. L'issue représentée est non graphique ; les reprises ne constituent pas une mesure spirituelle.
+
+## Sprint 14 — Le jardin du village
+La mission de puiser de l'eau et d'arroser un jardin est une invention
+pédagogique, non un événement attesté de la vie de David. Elle illustre
+le service et la fidélité dans les petites choses (Luc 16:10, enseignement
+de Jésus bien postérieur à David). Elle est facultative et ne mesure ni la foi
+ni la faveur de Dieu. Validation narrative et théologique par Armel requise.
+
+## Sprint 15 — Exploration et repos
+Les lieux et actions facultatifs (sentier des oliviers, abri de repos) sont
+imaginaires. Les références bibliques sont des rapprochements thématiques,
+présentés hors dialogue historique ; Jean 10 appartient à l'enseignement de
+Jésus bien après David. Aucune mécanique de foi, faveur divine, guérison ou
+récompense spirituelle. Validation théologique humaine requise.

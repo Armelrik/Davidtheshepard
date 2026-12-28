@@ -2,7 +2,7 @@
 
 [sub_resource type="StandardMaterial3D" id="mat_StoneWalls"]
 resource_name = "StoneWalls"
-albedo_color = Color(0.73725, 0.64706, 0.48235, 1)
+albedo_color = Color(0.66667, 0.62745, 0.58431, 1)
 roughness = 1.0
 
 [sub_resource type="BoxMesh" id="mesh_StoneWalls"]
@@ -14,7 +14,7 @@ size = Vector3(4, 2, 4)
 
 [sub_resource type="StandardMaterial3D" id="mat_DoorFrame"]
 resource_name = "DoorFrame"
-albedo_color = Color(0.53725, 0.43922, 0.3098, 1)
+albedo_color = Color(0.53333, 0.48235, 0.43137, 1)
 roughness = 1.0
 
 [sub_resource type="BoxMesh" id="mesh_DoorFrame"]
@@ -23,7 +23,7 @@ size = Vector3(1.18, 1.58, 0.075)
 
 [sub_resource type="StandardMaterial3D" id="mat_Door"]
 resource_name = "Door"
-albedo_color = Color(0.4, 0.30196, 0.21961, 1)
+albedo_color = Color(0.40000, 0.34902, 0.30588, 1)
 roughness = 1.0
 
 [sub_resource type="BoxMesh" id="mesh_Door"]
@@ -32,7 +32,7 @@ size = Vector3(0.86, 1.42, 0.09)
 
 [sub_resource type="StandardMaterial3D" id="mat_DoorPlank1"]
 resource_name = "DoorPlank1"
-albedo_color = Color(0.47451, 0.3451, 0.23137, 1)
+albedo_color = Color(0.46667, 0.40000, 0.34902, 1)
 roughness = 1.0
 
 [sub_resource type="BoxMesh" id="mesh_DoorPlank1"]
@@ -41,7 +41,7 @@ size = Vector3(0.23, 1.35, 0.04)
 
 [sub_resource type="StandardMaterial3D" id="mat_Lintel"]
 resource_name = "Lintel"
-albedo_color = Color(0.83922, 0.73333, 0.54902, 1)
+albedo_color = Color(0.77255, 0.73333, 0.68235, 1)
 roughness = 1.0
 
 [sub_resource type="BoxMesh" id="mesh_Lintel"]
@@ -50,7 +50,7 @@ size = Vector3(1.34, 0.19, 0.15)
 
 [sub_resource type="StandardMaterial3D" id="mat_Window"]
 resource_name = "Window"
-albedo_color = Color(0.34118, 0.30588, 0.25098, 1)
+albedo_color = Color(0.35294, 0.32549, 0.29020, 1)
 roughness = 1.0
 
 [sub_resource type="BoxMesh" id="mesh_Window"]
@@ -63,7 +63,7 @@ size = Vector3(0.67, 0.13, 0.13)
 
 [sub_resource type="StandardMaterial3D" id="mat_FacadeStone1"]
 resource_name = "FacadeStone1"
-albedo_color = Color(0.80784, 0.72941, 0.56471, 1)
+albedo_color = Color(0.74902, 0.70980, 0.65490, 1)
 roughness = 1.0
 
 [sub_resource type="BoxMesh" id="mesh_FacadeStone1"]
@@ -72,7 +72,7 @@ size = Vector3(0.6, 0.17, 0.07)
 
 [sub_resource type="StandardMaterial3D" id="mat_RoofLeft"]
 resource_name = "RoofLeft"
-albedo_color = Color(0.6, 0.40784, 0.27451, 1)
+albedo_color = Color(0.58039, 0.50196, 0.43529, 1)
 roughness = 1.0
 
 [sub_resource type="BoxMesh" id="mesh_RoofLeft"]
@@ -81,7 +81,7 @@ size = Vector3(2.41, 0.23, 4.52)
 
 [sub_resource type="StandardMaterial3D" id="mat_RoofRight"]
 resource_name = "RoofRight"
-albedo_color = Color(0.69804, 0.5098, 0.33333, 1)
+albedo_color = Color(0.65882, 0.57255, 0.49804, 1)
 roughness = 1.0
 
 [sub_resource type="BoxMesh" id="mesh_RoofRight"]
@@ -90,7 +90,7 @@ size = Vector3(2.41, 0.23, 4.52)
 
 [sub_resource type="StandardMaterial3D" id="mat_Ridge"]
 resource_name = "Ridge"
-albedo_color = Color(0.47451, 0.34118, 0.22353, 1)
+albedo_color = Color(0.46667, 0.39216, 0.33725, 1)
 roughness = 1.0
 
 [sub_resource type="BoxMesh" id="mesh_Ridge"]
@@ -99,7 +99,7 @@ size = Vector3(0.3, 0.18, 4.6)
 
 [sub_resource type="StandardMaterial3D" id="mat_Threshold"]
 resource_name = "Threshold"
-albedo_color = Color(0.67843, 0.6, 0.46275, 1)
+albedo_color = Color(0.62353, 0.58431, 0.53333, 1)
 roughness = 1.0
 
 [sub_resource type="BoxMesh" id="mesh_Threshold"]

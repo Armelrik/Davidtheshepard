@@ -2,7 +2,7 @@
 
 [sub_resource type="StandardMaterial3D" id="mat_MainStone"]
 resource_name = "MainStone"
-albedo_color = Color(0.61569, 0.57255, 0.48627, 1)
+albedo_color = Color(0.59608, 0.57255, 0.54118, 1)
 roughness = 1.0
 
 [sub_resource type="SphereMesh" id="mesh_MainStone"]
@@ -14,7 +14,7 @@ rings = 4
 
 [sub_resource type="StandardMaterial3D" id="mat_CompanionStone"]
 resource_name = "CompanionStone"
-albedo_color = Color(0.70196, 0.65098, 0.54118, 1)
+albedo_color = Color(0.69020, 0.66667, 0.62353, 1)
 roughness = 1.0
 
 [sub_resource type="SphereMesh" id="mesh_CompanionStone"]
@@ -26,7 +26,7 @@ rings = 4
 
 [sub_resource type="StandardMaterial3D" id="mat_SmallStone"]
 resource_name = "SmallStone"
-albedo_color = Color(0.5098, 0.48235, 0.41569, 1)
+albedo_color = Color(0.50980, 0.49412, 0.46275, 1)
 roughness = 1.0
 
 [sub_resource type="SphereMesh" id="mesh_SmallStone"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=52 format=3]
+[gd_scene load_steps=55 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/world/landmarks/pen.tscn" id="scene_pen"]
 
@@ -14,11 +14,17 @@
 
 [ext_resource type="PackedScene" path="res://scenes/world/props/grass_tuft.tscn" id="scene_grass_tuft"]
 
+[ext_resource type="Script" path="res://scripts/world/day_cycle.gd" id="day_cycle"]
+
+[ext_resource type="Script" path="res://scripts/world/landscape_detail.gd" id="landscape_detail"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/bethlehem_hamlet.tscn" id="scene_bethlehem_hamlet"]
+
 [sub_resource type="ProceduralSkyMaterial" id="sky_material"]
-sky_top_color = Color(0.44706, 0.62353, 0.72941, 1)
-sky_horizon_color = Color(0.83922, 0.85098, 0.73333, 1)
-ground_bottom_color = Color(0.54118, 0.58824, 0.47059, 1)
-ground_horizon_color = Color(0.83922, 0.85098, 0.73333, 1)
+sky_top_color = Color(0.51373, 0.66275, 0.74902, 1)
+sky_horizon_color = Color(0.83529, 0.87843, 0.89020, 1)
+ground_bottom_color = Color(0.52941, 0.59608, 0.54510, 1)
+ground_horizon_color = Color(0.83529, 0.87843, 0.89020, 1)
 sun_angle_max = 18.0
 
 [sub_resource type="Sky" id="sky"]
@@ -28,12 +34,13 @@ sky_material = SubResource("sky_material")
 background_mode = 2
 sky = SubResource("sky")
 ambient_light_source = 2
-ambient_light_color = Color(0.9098, 0.89412, 0.81961, 1)
-ambient_light_energy = 0.65
+ambient_light_color = Color(0.87843, 0.90980, 0.92549, 1)
+ambient_light_sky_contribution = 0.0
+ambient_light_energy = 0.48
 
 [sub_resource type="StandardMaterial3D" id="mat_Ground"]
 resource_name = "Ground"
-albedo_color = Color(0.52941, 0.59608, 0.33725, 1)
+albedo_color = Color(0.46, 0.56, 0.43, 1)
 roughness = 1.0
 
 [sub_resource type="BoxMesh" id="mesh_Ground"]
@@ -45,7 +52,7 @@ size = Vector3(84, 1, 84)
 
 [sub_resource type="StandardMaterial3D" id="mat_TerrainPatch1"]
 resource_name = "TerrainPatch1"
-albedo_color = Color(0.56863, 0.62745, 0.37647, 1)
+albedo_color = Color(0.50, 0.60, 0.46, 1)
 roughness = 1.0
 
 [sub_resource type="CylinderMesh" id="mesh_TerrainPatch1"]
@@ -57,7 +64,7 @@ radial_segments = 9
 
 [sub_resource type="StandardMaterial3D" id="mat_TerrainPatch2"]
 resource_name = "TerrainPatch2"
-albedo_color = Color(0.59216, 0.64314, 0.4, 1)
+albedo_color = Color(0.53, 0.62, 0.48, 1)
 roughness = 1.0
 
 [sub_resource type="CylinderMesh" id="mesh_TerrainPatch2"]
@@ -69,7 +76,7 @@ radial_segments = 9
 
 [sub_resource type="StandardMaterial3D" id="mat_TerrainPatch3"]
 resource_name = "TerrainPatch3"
-albedo_color = Color(0.48627, 0.56078, 0.32157, 1)
+albedo_color = Color(0.42, 0.52, 0.40, 1)
 roughness = 1.0
 
 [sub_resource type="CylinderMesh" id="mesh_TerrainPatch3"]
@@ -81,7 +88,7 @@ radial_segments = 9
 
 [sub_resource type="StandardMaterial3D" id="mat_TerrainPatch4"]
 resource_name = "TerrainPatch4"
-albedo_color = Color(0.56078, 0.63922, 0.39608, 1)
+albedo_color = Color(0.50, 0.61, 0.47, 1)
 roughness = 1.0
 
 [sub_resource type="CylinderMesh" id="mesh_TerrainPatch4"]
@@ -93,7 +100,7 @@ radial_segments = 9
 
 [sub_resource type="StandardMaterial3D" id="mat_TerrainPatch5"]
 resource_name = "TerrainPatch5"
-albedo_color = Color(0.50588, 0.58431, 0.32549, 1)
+albedo_color = Color(0.44, 0.54, 0.41, 1)
 roughness = 1.0
 
 [sub_resource type="CylinderMesh" id="mesh_TerrainPatch5"]
@@ -243,6 +250,7 @@ rings = 4
 [node name="WorldMap" type="Node3D"]
 
 [node name="Lighting" type="Node3D" parent="."]
+script = ExtResource("day_cycle")
 
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Lighting"]
@@ -250,8 +258,8 @@ environment = SubResource("daylight")
 
 [node name="Sun" type="DirectionalLight3D" parent="Lighting"]
 rotation = Vector3(-0.90757, -0.69813, 0)
-light_color = Color(1, 0.9451, 0.8, 1)
-light_energy = 1.3
+light_color = Color(0.97647, 0.97255, 0.96471, 1)
+light_energy = 0.42
 shadow_enabled = true
 
 [node name="Terrain" type="Node3D" parent="."]
@@ -501,7 +509,7 @@ rotation = Vector3(0, 2.13, 0)
 scale = Vector3(1.14, 1.14, 1.14)
 
 [node name="Olive5" parent="Scenery/Trees" instance=ExtResource("scene_olive_tree")]
-position = Vector3(34, 0, 22)
+position = Vector3(38.5, 0, 20)
 rotation = Vector3(0, 2.84, 0)
 scale = Vector3(0.86, 0.86, 0.86)
 
@@ -559,7 +567,7 @@ rotation = Vector3(0, 0.52829, 0)
 scale = Vector3(0.70484, 0.70484, 0.70484)
 
 [node name="Stone2" parent="Scenery/Rocks" instance=ExtResource("scene_stone_cluster")]
-position = Vector3(21.05477, 0, 18.07713)
+position = Vector3(14.8, 0, 19.0)
 rotation = Vector3(0, 0.11768, 0)
 scale = Vector3(0.66814, 0.66814, 0.66814)
 
@@ -574,7 +582,7 @@ rotation = Vector3(0, -3.12439, 0)
 scale = Vector3(0.62095, 0.62095, 0.62095)
 
 [node name="Stone5" parent="Scenery/Rocks" instance=ExtResource("scene_stone_cluster")]
-position = Vector3(29.68199, 0, 29.08985)
+position = Vector3(37.7, 0, 34.8)
 rotation = Vector3(0, 0.3414, 0)
 scale = Vector3(0.61512, 0.61512, 0.61512)
 
@@ -629,7 +637,7 @@ rotation = Vector3(0, -2.9379, 0)
 scale = Vector3(0.54353, 0.54353, 0.54353)
 
 [node name="Stone16" parent="Scenery/Rocks" instance=ExtResource("scene_stone_cluster")]
-position = Vector3(21.64671, 0, 31.13766)
+position = Vector3(14.9, 0, 30.5)
 rotation = Vector3(0, 1.15676, 0)
 scale = Vector3(0.80926, 0.80926, 0.80926)
 
@@ -978,3 +986,9 @@ position = Vector3(57.06339, 0.3, -18.54102)
 rotation = Vector3(0, 5.96903, 0)
 scale = Vector3(18.29106, 10.7293, 12.28974)
 mesh = SubResource("mesh_Hill2")
+
+[node name="LandscapeDetail" type="Node3D" parent="."]
+script = ExtResource("landscape_detail")
+
+[node name="BethlehemHamlet" parent="Landmarks" instance=ExtResource("scene_bethlehem_hamlet")]
+position = Vector3(26, 0, 24)
