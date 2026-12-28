@@ -36,6 +36,8 @@ func recruit(player: Node3D) -> void:
 	if leader != player:
 		_sampled_leader = null
 		_social = SheepSocial.new(sheep_id)
+		if is_instance_valid(player) and is_instance_valid(visual):
+			visual.acknowledge_call()
 	leader = player
 	following = true
 	lost_marker.visible = false

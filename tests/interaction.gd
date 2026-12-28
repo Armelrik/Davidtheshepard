@@ -65,6 +65,8 @@ func run() -> void:
 	check(router.get_child(0).visible, "visual feedback visible")
 	check(router.request(actor) == Interaction.Result.IGNORED and npc.calls == 1, "duplicate NPC click ignored")
 	await frames(24)
+	check(router.get_child(0).visible and router._remaining <= 0.0, "Readable feedback outlasts unchanged action cooldown")
+	await frames(26)
 	check(not router.get_child(0).visible, "feedback expires")
 	npc.enabled = false
 	farther.global_position = actor.global_position + Vector3(4, 0, 0)

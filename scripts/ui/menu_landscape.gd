@@ -33,17 +33,17 @@ func _build_landscape() -> void:
 	environment.background_color = Color("#c8dce2")
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	environment.ambient_light_color = Color("#e8eff4")
-	environment.ambient_light_energy = 0.8
+	environment.ambient_light_energy = 0.52
 	var world_env := WorldEnvironment.new()
 	world_env.environment = environment
 	scenery.add_child(world_env)
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-48, -44, 0)
 	sun.light_color = Color("#f9f8ef")
-	sun.light_energy = 0.9
+	sun.light_energy = 0.65
 	sun.shadow_enabled = true
 	scenery.add_child(sun)
-	Geometry.box(scenery, Vector3(0,-0.25,0), Vector3(85,0.5,85), Color("#829b78"))
+	Geometry.box(scenery, Vector3(0,-0.25,0), Vector3(85,0.5,85), Color("#789082"))
 	# Layered, deliberately stylized contours with cool atmospheric distance.
 	for spec in [[Vector3(-19,-1,-25),Vector3(32,11,15),Color("#a4b7ae")], [Vector3(16,-1,-29),Vector3(31,13,16),Color("#95aca5")], [Vector3(-11,-1,-14),Vector3(22,5.5,13),Color("#91a78c")], [Vector3(14,-1,-16),Vector3(25,6.7,12),Color("#76917c")]]:
 		Geometry.sph(scenery, spec[0], spec[1], spec[2])

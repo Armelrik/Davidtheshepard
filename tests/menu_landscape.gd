@@ -25,6 +25,9 @@ func run() -> void:
 	check(art.stage.render_target_update_mode in [SubViewport.UPDATE_DISABLED, SubViewport.UPDATE_ONCE], "No continuous render loop")
 	check(art.mouse_filter == Control.MOUSE_FILTER_IGNORE and art.stage.gui_disable_input, "Scenery never handles game input")
 	check(art.scenery.find_children("*", "PhysicsBody3D", true, false).is_empty(), "No physics bodies in menu scene")
+	var menu_env: WorldEnvironment = art.scenery.find_children("*", "WorldEnvironment", true, false)[0]
+	var menu_sun: DirectionalLight3D = art.scenery.find_children("*", "DirectionalLight3D", true, false)[0]
+	check(menu_env.environment.ambient_light_energy + menu_sun.light_energy <= 1.2, "Menu lighting budget remains restrained")
 	check(art.scenery.find_children("*", "MeshInstance3D", true, false).size() >= 30, "Actual 3D vignette contains landscape and flock")
 	check(menu._panel.position.x + menu._center.position.x > menu.size.x * 0.48, "Wide layout leaves landscape visible at left")
 	check(Rect2(Vector2.ZERO,menu.size).encloses(menu._panel.get_global_rect()), "Wide controls fit")

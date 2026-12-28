@@ -5,6 +5,8 @@ extends Node3D
 const RiggedVisualDriver := preload("res://scripts/player/rigged_visual_driver.gd")
 
 const CALL_DURATION := 0.85
+const PICKUP_DURATION := 0.68
+const HIPS_HEIGHT := 0.66
 const WALK_THRESHOLD := 0.08
 
 @onready var body: Node3D = $BodyRig
@@ -24,6 +26,7 @@ var _idle_phase := 0.0
 var _stride := 0.0
 var _walk_weight := 0.0
 var _call_left := 0.0
+var _pickup_left := 0.0
 var _pulse_material: StandardMaterial3D
 var _using_external_model := false
 
@@ -35,6 +38,7 @@ func _ready() -> void:
 	_sync_fallback()
 
 func play_call() -> void:
+	_pickup_left = 0.0
 	_call_left = CALL_DURATION
 	call_pulse.scale = Vector3(0.45, 1.0, 0.45)
 	_set_pulse_alpha(0.72)
@@ -43,7 +47,16 @@ func play_call() -> void:
 		model_driver.play_call()
 
 func play_pickup() -> bool:
-	return model_driver.play_pickup() if model_driver.is_active() else false
+	if model_driver.is_active():
+		if not model_driver.play_pickup():
+			return false
+	else:
+		# The original model is still a fully playable fallback: animate its
+		# free hand without moving David or touching the imported skeleton.
+		_pickup_left = PICKUP_DURATION
+	_call_left = 0.0
+	call_pulse.hide()
+	return true
 
 func update_pose(delta: float, planar_speed: float, nominal_speed: float) -> void:
 	_sync_fallback()
@@ -87,12 +100,30 @@ func update_pose(delta: float, planar_speed: float, nominal_speed: float) -> voi
 	left_elbow.rotation.x = lerpf(0.05, 0.65, call_blend)
 	head.rotation.x = lerpf(0.0, -0.08, call_blend)
 
+	# Short, non-blocking pickup overlay on the original rig. Bend around
+	# the waist, not the feet, and never move the visual/root collision.
+	var pickup_blend := 0.0
+	if _pickup_left > 0.0:
+		_pickup_left = maxf(0.0, _pickup_left - delta)
+		var progress := 1.0 - _pickup_left / PICKUP_DURATION
+		pickup_blend = smoothstep(0.0, 0.30, progress) * (1.0 - smoothstep(0.57, 1.0, progress))
+	body.rotation.x = -0.46 * pickup_blend
+	var pivot := Vector3(0, HIPS_HEIGHT, 0)
+	var correction := pivot - pivot.rotated(Vector3.RIGHT, body.rotation.x)
+	body.position.y += correction.y
+	body.position.z = correction.z
+	left_arm.rotation.x = lerpf(left_arm.rotation.x, 0.48, pickup_blend)
+	left_arm.rotation.z = lerpf(left_arm.rotation.z, -0.08, pickup_blend)
+	left_elbow.rotation.x = lerpf(left_elbow.rotation.x, 0.12, pickup_blend)
+	head.rotation.x = lerpf(head.rotation.x, -0.16, pickup_blend)
+
 func _sync_fallback() -> void:
 	var active := model_driver.is_active()
 	model_driver.visible = active
 	if active == _using_external_model:
 		return
 	_using_external_model = active
+	_pickup_left = 0.0
 	body.visible = not active
 	left_leg.visible = not active
 	right_leg.visible = not active
