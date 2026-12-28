@@ -13,6 +13,9 @@ var message_label: Label
 var resume_button: Button
 var restart_button: Button
 var main_menu_button: Button
+var audio_button: Button
+var _panel_style: StyleBoxFlat
+var _rows: VBoxContainer
 var _confirming_menu := false
 var confirm_restart_button: Button
 var cancel_restart_button: Button
@@ -54,9 +57,11 @@ func _ready() -> void:
 	theme_box.set_corner_radius_all(16)
 	for side in [SIDE_LEFT, SIDE_RIGHT, SIDE_TOP, SIDE_BOTTOM]:
 		theme_box.set_content_margin(side, 20.0)
+	_panel_style = theme_box
 	panel.add_theme_stylebox_override("panel", theme_box)
 	center.add_child(panel)
 	var rows := VBoxContainer.new()
+	_rows = rows
 	rows.add_theme_constant_override("separation", 10)
 	panel.add_child(rows)
 	title_label = Label.new()
@@ -71,13 +76,15 @@ func _ready() -> void:
 	resume_button = _make_button("Reprendre")
 	restart_button = _make_button("Recommencer le chapitre")
 	main_menu_button = _make_button("Menu principal")
+	audio_button = _make_button("Son : activé")
 	confirm_restart_button = _make_button("Oui, recommencer")
 	cancel_restart_button = _make_button("Annuler")
-	for button in [resume_button, restart_button, main_menu_button, confirm_restart_button, cancel_restart_button]:
+	for button in [resume_button, restart_button, main_menu_button, audio_button, confirm_restart_button, cancel_restart_button]:
 		rows.add_child(button)
 	resume_button.pressed.connect(resume)
 	restart_button.pressed.connect(request_restart)
 	main_menu_button.pressed.connect(request_main_menu)
+	audio_button.pressed.connect(_toggle_audio)
 	confirm_restart_button.pressed.connect(confirm_restart)
 	cancel_restart_button.pressed.connect(cancel_restart)
 	root_control.resized.connect(_layout)
@@ -113,10 +120,14 @@ func _layout() -> void:
 	var panel_width := minf(430.0, size.x - 30.0)
 	panel.custom_minimum_size.x = maxf(260.0, panel_width)
 	var compact := size.y < 500 or size.x < 800
+	var short := size.y < 380
+	_rows.add_theme_constant_override("separation", 4 if short else (6 if compact else 10))
+	for side in [SIDE_TOP,SIDE_BOTTOM]:
+		_panel_style.set_content_margin(side, 8.0 if short else (14.0 if compact else 20.0))
 	title_label.add_theme_font_size_override("font_size", 23 if compact else 28)
 	message_label.add_theme_font_size_override("font_size", 14 if compact else 16)
-	for button in [resume_button, restart_button, main_menu_button, confirm_restart_button, cancel_restart_button]:
-		button.custom_minimum_size.y = 42 if compact else 48
+	for button in [resume_button, restart_button, main_menu_button, audio_button, confirm_restart_button, cancel_restart_button]:
+		button.custom_minimum_size.y = 36 if short else (42 if compact else 48)
 		button.add_theme_font_size_override("font_size", 16 if compact else 19)
 
 func _input(event: InputEvent) -> void:
@@ -170,8 +181,19 @@ func _show_initial_choices() -> void:
 	message_label.text = "L’aventure reprend là où tu en étais."
 	resume_button.show()
 	restart_button.show()
+	audio_button.show()
+	_refresh_audio_button()
 	confirm_restart_button.hide()
 	cancel_restart_button.hide()
+
+func _refresh_audio_button() -> void:
+	audio_button.text = "Son : coupé" if AudioServer.is_bus_mute(0) else "Son : activé"
+
+func _toggle_audio() -> void:
+	if not _owns_pause or _confirming_restart:
+		return
+	AudioServer.set_bus_mute(0, not AudioServer.is_bus_mute(0))
+	_refresh_audio_button()
 
 func resume() -> void:
 	if not _owns_pause:
@@ -199,6 +221,7 @@ func request_restart() -> void:
 	resume_button.hide()
 	restart_button.hide()
 	main_menu_button.hide()
+	audio_button.hide()
 	confirm_restart_button.show()
 	cancel_restart_button.show()
 	cancel_restart_button.grab_focus()

@@ -101,3 +101,9 @@ personnage orienté vers les interactions et dialogues harmonisés. Voir
 [préversion Sprint 12](docs/SPRINT12_PREVIEW.md) et
 [protocole de réception des modèles](docs/ASSET_INTAKE.md).
 La branche `preview/sprint-12-immersion` prépare Windows, Web et captures, sans fusion ni publication automatique.
+
+### Sprint 13 — Atmosphère et mise en scène
+Ouvertures de chapitres non bloquantes, premiers bruitages d'environnement
+originaux, bouton son dans la pause et palette des pâturages adoucie.
+Voir [préversion Sprint 13](docs/SPRINT13_PREVIEW.md). Les exports sur
+`preview/sprint-13-atmosphere` ne publient pas Pages et restent à valider.
