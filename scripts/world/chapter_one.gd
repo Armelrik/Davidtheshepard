@@ -18,6 +18,7 @@ const HUDScene = preload("res://scenes/ui/hud.tscn")
 const WorldScene = preload("res://scenes/world/world_map.tscn")
 const DialoguePresenter = preload("res://scripts/narrative/dialogue_presenter.gd")
 const VillageService = preload("res://scripts/narrative/village_service.gd")
+const GardenService := preload("res://scripts/narrative/village_garden_service.gd")
 const VillagerScene = preload("res://scenes/npc/villager.tscn")
 const JesseDialogue = preload("res://resources/dialogues/jesse_fr.tres")
 const ArtisanDialogue = preload("res://resources/dialogues/artisan_fr.tres")
@@ -35,6 +36,7 @@ var hud: CanvasLayer
 var dialogue_presenter: DialoguePresenter
 var villagers: Array[Node3D] = []
 var village_service: Node3D
+var garden_service: Node3D
 var touch_controls: Control
 var camera: Camera3D
 var beacon: Node3D
@@ -89,6 +91,10 @@ func _ready() -> void:
 	village_service.actor = player
 	village_service.presenter = dialogue_presenter
 	add_child(village_service)
+	garden_service = GardenService.new()
+	garden_service.actor = player
+	garden_service.presenter = dialogue_presenter
+	add_child(garden_service)
 	journal = ShepherdJournal.new()
 	add_child(journal)
 	beacon = ObjectiveMarker.new()
@@ -216,10 +222,9 @@ func refresh_hud() -> void:
 	var direction := "Repère : %s · %.0f m" % [bearing, distance]
 	if not _needs_summary.is_empty():
 		direction += "\n" + _needs_summary
-	if is_instance_valid(village_service):
-		var optional_goal: String = village_service.status_text()
-		if not optional_goal.is_empty():
-			direction += "\n" + optional_goal
+	var optional_goal := optional_goal_text()
+	if not optional_goal.is_empty():
+		direction += "\n" + optional_goal
 	if _checkpoint_message_remaining > 0.0:
 		direction += "\n" + checkpoint_message
 	hud.refresh(State.TITLES[state.stage], State.HINTS[state.stage], recruited_count(), direction, state.stage == State.Stage.COMPLETE)
@@ -227,12 +232,30 @@ func refresh_hud() -> void:
 		beacon.position = goal
 		beacon.visible = state.stage not in [State.Stage.GATHER, State.Stage.COMPLETE]
 
+## One optional hint at a time: an unfinished service takes priority over
+## completed ones, keeping the small-screen HUD compact.
+func optional_goal_text() -> String:
+	if is_instance_valid(garden_service) and garden_service.phase == GardenService.Phase.WATER:
+		return garden_service.status_text()
+	if is_instance_valid(village_service) and village_service.phase in [VillageService.Phase.COLLECT, VillageService.Phase.RETURN]:
+		return village_service.status_text()
+	if is_instance_valid(garden_service) and garden_service.phase == GardenService.Phase.COMPLETE:
+		return garden_service.status_text()
+	return village_service.status_text() if is_instance_valid(village_service) else ""
+
+func interaction_caption(target: Node3D) -> String:
+	if is_instance_valid(garden_service):
+		if target == garden_service.well: return "Puiser"
+		if target == garden_service.garden: return "Arroser"
+	return "Parler"
+
 func _physics_process(delta: float) -> void:
 	_checkpoint_message_remaining = maxf(0.0, _checkpoint_message_remaining - delta)
 	camera.update_follow(delta)
 	player.view_yaw = camera.yaw
 	if is_instance_valid(touch_controls):
-		touch_controls.set_talk_available(is_instance_valid(player.interaction.nearest_target(player)))
+		var target: Node3D = player.interaction.nearest_target(player)
+		touch_controls.set_talk_available(is_instance_valid(target), interaction_caption(target))
 	advance_objective()
 	refresh_hud()
 	if Input.is_action_just_pressed("restart"):

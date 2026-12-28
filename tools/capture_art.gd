@@ -72,6 +72,8 @@ func _capture() -> void:
 	await _view("04_paysage", Vector3(9, 14, 33), Vector3(-7, 1, -24), 66.0)
 	# Preview of the new explorable village and an actual optional conversation.
 	await _view("05_village", Vector3(7, 15, 12), Vector3(25, 1.8, 25), 55.0)
+	await _view("28_village_quotidien", Vector3(15, 8, 39), Vector3(18.2, 3.65, 32.4), 35.0)
+	await _view("29_marche", Vector3(23, 3.8, 20.5), Vector3(25.5, 0.9, 17.0), 33.0)
 	await _view("07_source", Vector3(-19, 7, 5), Vector3(-27, 0.2, -4), 52.0)
 	var jesse: Node3D = _chapter.villagers[0]
 	player.global_position = jesse.global_position + Vector3(-1.6, 0.1, 0.4)
@@ -100,6 +102,26 @@ func _capture() -> void:
 	else:
 		await _view("09_service", requester.global_position + Vector3(-4, 3.2, 6), requester.global_position + Vector3.UP, 48.0)
 		_chapter.dialogue_presenter.close_dialogue(false)
+	# Garden service: capture the real well interaction and completed planter.
+	var garden_service: Node3D = _chapter.garden_service
+	var well: Node3D = garden_service.well
+	var garden: Node3D = garden_service.garden
+	player.global_position = well.global_position + Vector3(-1.5, 0.1, 0)
+	if not well.interact(player):
+		push_error("Cannot open garden water interaction for capture")
+		_capture_failed = true
+	else:
+		await _view("30_puiser", well.global_position + Vector3(-4, 3.5, 5), well.global_position + Vector3.UP, 46.0)
+		while _chapter.dialogue_presenter.is_active():
+			_chapter.dialogue_presenter.advance()
+		player.global_position = garden.global_position + Vector3(-1.5, 0.1, 0)
+		if not garden.interact(player):
+			push_error("Cannot open garden care interaction for capture")
+			_capture_failed = true
+		else:
+			while _chapter.dialogue_presenter.is_active():
+				_chapter.dialogue_presenter.advance()
+			await _view("31_jardin", garden.global_position + Vector3(-3.4, 3.0, 4.2), garden.global_position + Vector3.UP * 0.4, 38.0)
 	# Show real articulated sheep in a static, deterministic care pose at pasture.
 	var care_sheep: Node3D = _chapter.sheep[0]
 	care_sheep.global_position = Vector3(0, 0.1, -25)

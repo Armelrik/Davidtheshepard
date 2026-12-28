@@ -25,3 +25,10 @@ Retour narratif à 1 Samuel 16:14–23 (antérieur à la livraison des provision
 
 ## Chapitre 5 — David et Goliath
 1 Samuel 17:26–30 (échange avec les frères), 32–40 (Saül, refus de l'armure et cinq pierres), 45–50 (confiance en Dieu et victoire de David). Le parcours, le soldat-guide, les phrases de dialogue et le défi de timing sont inventés pour le jeu ; ils ne sont ni citations, ni reconstruction historique. L'issue représentée est non graphique ; les reprises ne constituent pas une mesure spirituelle.
+
+## Sprint 14 — Le jardin du village
+La mission de puiser de l'eau et d'arroser un jardin est une invention
+pédagogique, non un événement attesté de la vie de David. Elle illustre
+le service et la fidélité dans les petites choses (Luc 16:10, enseignement
+de Jésus bien postérieur à David). Elle est facultative et ne mesure ni la foi
+ni la faveur de Dieu. Validation narrative et théologique par Armel requise.
