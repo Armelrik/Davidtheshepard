@@ -140,7 +140,7 @@ func run() -> void:
 	check(not paused and not presenter.is_active() and not pause_menu.overlay.visible and completed == 1, "Escape closes/skips without opening pause menu")
 	check(presenter.open_dialogue(Jesse), "Conversation can be replayed")
 	await frames(3)
-	for logical_size in [Vector2(1280,720), Vector2(640,360)]:
+	for logical_size in [Vector2(1280,720), Vector2(640,360), Vector2(568,320), Vector2(375,667)]:
 		presenter.root_control.set_anchors_preset(Control.PRESET_TOP_LEFT)
 		presenter.root_control.size = logical_size
 		presenter._layout()

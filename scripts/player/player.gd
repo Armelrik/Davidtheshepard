@@ -13,6 +13,13 @@ func _ready() -> void:
 	interaction.target_interacted.connect(_on_target_interacted)
 
 func _on_target_interacted(target: Node3D) -> void:
+	# Accepted interactions orient only the visible model. Dialogues may have
+	# paused the tree synchronously before the router emits this signal.
+	if not is_instance_valid(target) or not target.is_inside_tree():
+		return
+	var local_target := to_local(target.global_position)
+	if local_target.is_finite() and Vector2(local_target.x, local_target.z).length_squared() > 0.0001:
+		visual.rotation.y = atan2(-local_target.x, -local_target.z)
 	if not get_tree().paused and target.has_method("interaction_gesture") and target.interaction_gesture() == &"pickup":
 		visual.play_pickup()
 

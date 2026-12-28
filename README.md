@@ -94,3 +94,10 @@ Cinquième chapitre inspiré de 1 Samuel 17, exploration, dialogue, collecte de 
 
 ### Sprint 11 — Direction artistique
 Repère d'objectif compact et palette naturelle plus douce dans les cinq chapitres. Voir [préversion](docs/SPRINT11_PREVIEW.md). Workflows Windows/Web et captures sur `preview/sprint-11-art-direction` ; validation humaine requise.
+
+### Sprint 12 — Immersion et préparation des assets
+Détails originaux de la vallée et du palais, nouvelle expressivité des brebis,
+personnage orienté vers les interactions et dialogues harmonisés. Voir
+[préversion Sprint 12](docs/SPRINT12_PREVIEW.md) et
+[protocole de réception des modèles](docs/ASSET_INTAKE.md).
+La branche `preview/sprint-12-immersion` prépare Windows, Web et captures, sans fusion ni publication automatique.
