@@ -62,7 +62,7 @@ jobs:
               assert struct.unpack("<H",f.read(2))[0]==0x8664,"Not Windows x64"
           print("Windows PE x64:",p.stat().st_size,"bytes")
           PY
-          cp docs/SPRINT13_PREVIEW.md export/windows/LIRE_MOI.txt
+          cp docs/SPRINT16_PREVIEW.md export/windows/LIRE_MOI.txt
           (cd export/windows && sha256sum David_le_Berger.exe > SHA256.txt)
       - uses: actions/upload-artifact@v4
         with:
