@@ -18,6 +18,7 @@ const STATIONARY_SPEED := 0.15
 const PASTURE_RADIUS := 8.0
 const WATER_RADIUS := 6.0
 const PEN_RADIUS := 6.5
+const CALL_ATTENTION_SECONDS := 1.15
 
 var _body: MeshInstance3D
 var _head: MeshInstance3D
@@ -35,6 +36,8 @@ var _pasture := Vector3.ZERO
 var _water := Vector3.ZERO
 var _pen := Vector3.ZERO
 var _care_pose: StringName = &"idle"
+var _call_hold := 0.0
+var _call_blend := 0.0
 
 func build(id: int) -> void:
 	var variant := posmod(id, FLEECE.size())
@@ -63,6 +66,11 @@ func configure_care_zones(pasture: Vector3, water: Vector3, pen: Vector3) -> voi
 	_water = water
 	_pen = pen
 	_care_configured = true
+
+## A new recruitment briefly perks the existing ears, without changing
+## movement, orientation, care pose or need state. No Timer nodes or RNG.
+func acknowledge_call() -> void:
+	_call_hold = CALL_ATTENTION_SECONDS
 
 func care_pose() -> StringName:
 	return _care_pose
@@ -96,6 +104,8 @@ func update_pose(delta: float, speed: float, recruited: bool) -> void:
 	_step = fmod(_step + minf(speed * 7.5, 28.0) * delta, TAU)
 	var blend := 1.0 - exp(-10.0 * delta)
 	var walking := _care_pose == &"walk"
+	_call_hold = maxf(0.0, _call_hold - delta)
+	_call_blend = lerpf(_call_blend, smoothstep(0.0, 0.4, _call_hold), blend)
 	_walk = lerpf(_walk, clampf(speed / 1.8, 0.0, 1.0) if walking else 0.0, blend)
 	# A moving body is never shown with its legs tucked. While standing, the
 	# transition to and from resting is soft and only affects mesh parts.
@@ -129,6 +139,10 @@ func update_pose(delta: float, speed: float, recruited: bool) -> void:
 		drink = 0.94 + sin(_idle * 8.0) * 0.06
 	var head_height := 0.78 + _body.position.y - graze * 0.16 - drink * 0.17
 	var head_pitch := -graze * 1.05 - drink * 1.12 - stride * 0.10 + _rest * 0.16
+	if _care_pose == &"idle" or _care_pose == &"rest":
+		# Lift the muzzle gently; care poses and stride keep priority.
+		head_height += _call_blend * 0.035
+		head_pitch += _call_blend * 0.14
 	_head.position.y = lerpf(_head.position.y, head_height, blend)
 	_head.rotation.x = lerpf(_head.rotation.x, head_pitch, blend)
 	_head.rotation.z = sin(_idle * 2.0) * 0.035
@@ -151,8 +165,11 @@ func _update_life(delta: float, blend: float, walking: bool) -> void:
 		var phase := _life_phase + float(i) * 2.1
 		# A short, smooth flick followed by a longer neutral interval.
 		var twitch := smoothstep(0.78, 0.98, sin(phase * 2.0))
-		_ears[i].rotation.z = side * (0.035 * sin(phase * 5.0) + twitch * 0.19) * calm
-		_ears[i].rotation.y = side * twitch * 0.10 * calm
+		var ambient := 0.035 * sin(phase * 5.0) + twitch * 0.19
+		# A visible but bounded response replaces (rather than stacks on) the
+		# ambient ear flick. Keep the walking animation and physics intact.
+		_ears[i].rotation.z = side * lerpf(ambient, 0.47, _call_blend) * calm
+		_ears[i].rotation.y = side * lerpf(twitch * 0.10, -0.10, _call_blend) * calm
 	# The tail follows the body and sways gently, a little quicker on the move.
 	var tail_sway := sin(_life_phase * 4.0) * 0.10
 	if walking:

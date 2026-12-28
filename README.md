@@ -126,3 +126,8 @@ Menu avec vignette 3D originale et rendu isolé statique, détails naturels
 supplémentaires du paysage et finition des personnages riggés existants.
 Voir [préversion Sprint 16](docs/SPRINT16_PREVIEW.md). Exports de validation sur
 `preview/sprint-16-art`, sans fusion ni publication automatique.
+
+### Sprint 17 — Immersion et gestes mobiles
+Voir [préversion Sprint 17](docs/SPRINT17_PREVIEW.md). La branche empilée
+`preview/sprint-17-immersion` prépare Windows, Web et captures sans publication
+automatique ; la fusion dépend de la validation humaine des Sprints 16 et 17.

@@ -197,6 +197,7 @@ func _make_house(node_name: String, at: Vector3, size: Vector2, height: float, y
 	# A few handmade pots sit out of the doorway beneath the wall.
 	_jar(st, Vector3(-w / 2.0 + 0.58, 0.02, front - 0.53), 0.27, 0.73, OCHRE)
 	_jar(st, Vector3(-w / 2.0 + 1.02, 0.02, front - 0.79), 0.23, 0.48, MUD)
+	_add_domestic_facade_details(st, w, d, height, accent)
 	_finish(house, "StoneworkAndRoof", st)
 	var solid := StaticBody3D.new()
 	solid.name = "HouseCollision"
@@ -209,6 +210,53 @@ func _make_house(node_name: String, at: Vector3, size: Vector2, height: float, y
 	collider.shape = shape
 	solid.add_child(collider)
 	house.add_child(solid)
+
+# Small domestic details are baked into the existing house surface. All doors
+# remain closed: the solid footprints, navigation and interactions stay intact.
+# The geometry evokes a fictional village, not a reconstruction of ancient buildings.
+func _add_domestic_facade_details(st: SurfaceTool, w: float, d: float, height: float, accent: Color) -> void:
+	# A narrow woven sunshade protects the threshold. It stays above the player
+	# and no farther out than the existing doorstep, keeping the lane readable.
+	var front := -d * 0.5
+	var inner := front - 0.17
+	var outer := front - 0.63
+	var upper_y := 2.36
+	var lower_y := 2.24
+	var awning_accent := accent.lerp(LINEN, 0.24)
+	for x in [-0.84, 0.84]:
+		_block(st, Vector3(x, 2.26, (inner + outer) * 0.5), Vector3(0.10, 0.11, 0.56), WOOD)
+	_block(st, Vector3(0, 2.24, outer + 0.025), Vector3(1.82, 0.08, 0.09), WOOD_LIGHT)
+	for i in range(7):
+		var x0 := -0.91 + 1.82 * float(i) / 7.0
+		var x1 := -0.91 + 1.82 * float(i + 1) / 7.0
+		var tint := awning_accent if i % 3 != 1 else LINEN
+		var a := Vector3(x0, upper_y, inner)
+		var b := Vector3(x1, upper_y, inner)
+		var c := Vector3(x1, lower_y, outer)
+		var e := Vector3(x0, lower_y, outer)
+		_quad(st, a, b, c, e, tint, Vector3.UP)
+		_quad(st, a - Vector3.UP * 0.014, b - Vector3.UP * 0.014, c - Vector3.UP * 0.014, e - Vector3.UP * 0.014, tint.darkened(0.07), Vector3.DOWN)
+		_quad(st, e, c, c - Vector3.UP * 0.09, e - Vector3.UP * 0.09, tint.darkened(0.04), Vector3.FORWARD)
+	# Shuttered high windows on the rear and right elevations are readable from
+	# the elevated camera; they are shallow closed trim against the existing core.
+	var y := height * 0.69
+	_add_shuttered_window(st, Vector3(-w * 0.23, y, d * 0.5), Vector3.BACK, accent)
+	_add_shuttered_window(st, Vector3(w * 0.5, y, -d * 0.19), Vector3.RIGHT, accent)
+
+func _add_shuttered_window(st: SurfaceTool, at: Vector3, outward: Vector3, accent: Color) -> void:
+	var across := Vector3.RIGHT if outward == Vector3.BACK else Vector3.BACK
+	# Width and depth axes swap for the side wall without changing collision.
+	var horizontal := func(width: float, h: float, depth: float) -> Vector3:
+		return Vector3(width, h, depth) if outward == Vector3.BACK else Vector3(depth, h, width)
+	var c := at + outward * 0.13
+	_block(st, c, horizontal.call(0.78, 0.63, 0.10), SHADOW)
+	for offset in [-0.31, 0.31]:
+		var shutter := c + across * float(offset) + outward * 0.07
+		_block(st, shutter, horizontal.call(0.29, 0.55, 0.11), accent.darkened(0.04))
+		for k in range(3):
+			_block(st, shutter + Vector3.UP * (-0.17 + float(k) * 0.17) + outward * 0.063, horizontal.call(0.24, 0.045, 0.025), WOOD_LIGHT)
+	_block(st, c + Vector3.UP * -0.37 + outward * 0.015, horizontal.call(0.99, 0.13, 0.26), STONE_LIGHT)
+	_block(st, c + Vector3.UP * 0.36, horizontal.call(0.97, 0.12, 0.20), STONE_LIGHT)
 
 func _build_plaza() -> void:
 	var st := _surface()

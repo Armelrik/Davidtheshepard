@@ -68,6 +68,10 @@ func _capture() -> void:
 	var flock_visual: Node3D = sheep.visual
 	flock_visual.rotation.y = 0.0
 	await _view("03_brebis", sheep.global_position + Vector3(1.7, 1.3, -2.7), sheep.global_position + Vector3.UP * 0.6, 30.0)
+	flock_visual.acknowledge_call()
+	flock_visual.update_pose(0.25, 0.0, true)
+	await _view("38_brebis_attention", sheep.global_position + Vector3(1.7, 1.3, -2.7), sheep.global_position + Vector3.UP * 0.6, 30.0)
+	flock_visual.update_pose(2.0, 0.0, false)
 	await _view("23_troupeau", sheep.global_position + Vector3(5, 5, -7), sheep.global_position + Vector3.UP * 0.6, 56.0)
 	await _view("04_paysage", Vector3(9, 14, 33), Vector3(-7, 1, -24), 66.0)
 	var meadow: Node3D = _chapter.get_node("WorldMap/LandscapeDetail/CalcareousMeadow")
@@ -76,6 +80,9 @@ func _capture() -> void:
 	await _view("36_prairie_fleurie", meadow_at + Vector3(3.4,2.1,4.0), meadow_at + Vector3.UP*0.2, 42.0)
 	# Preview of the new explorable village and an actual optional conversation.
 	await _view("05_village", Vector3(7, 15, 12), Vector3(25, 1.8, 25), 55.0)
+	var house: Node3D = _chapter.get_node("WorldMap/Landmarks/BethlehemHamlet/TerraceHouse")
+	var facade := house.global_position + Vector3(0,1.4,-2.1)
+	await _view("37_facade_bethleem", facade + Vector3(-3.3,1.9,-5.5), facade, 43.0)
 	await _view("28_village_quotidien", Vector3(15, 8, 39), Vector3(18.2, 3.65, 32.4), 35.0)
 	await _view("29_marche", Vector3(23, 3.8, 20.5), Vector3(25.5, 0.9, 17.0), 33.0)
 	await _view("07_source", Vector3(-19, 7, 5), Vector3(-27, 0.2, -4), 52.0)
