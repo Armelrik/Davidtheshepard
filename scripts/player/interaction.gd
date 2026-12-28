@@ -16,7 +16,7 @@ func _ready() -> void:
 	_feedback.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	_feedback.font_size = 34
 	_feedback.outline_size = 8
-	_feedback.modulate = Color("#fff1c7")
+	_feedback.modulate = Color("#f1f5f2")
 	_feedback.visible = false
 	add_child(_feedback)
 

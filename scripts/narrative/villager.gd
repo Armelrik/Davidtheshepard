@@ -54,8 +54,8 @@ func _ready() -> void:
 			_build_placeholder()
 	elif not _try_character_model():
 		_build_placeholder()
-	_nameplate = _label(dialogue_resource.speaker_name if dialogue_resource != null else "Villageois", 2.45, 28, Color("#f8edc8"))
-	_prompt = _label("Parler" if MobileControls.enabled() else "E : parler", 2.12, 24, Color("#ffe39b"))
+	_nameplate = _label(dialogue_resource.speaker_name if dialogue_resource != null else "Villageois", 2.45, 28, Color("#f1f5f2"))
+	_prompt = _label("Parler" if MobileControls.enabled() else "E : parler", 2.12, 24, Color("#d7eee3"))
 	_prompt.hide()
 	if not is_instance_valid(actor):
 		# Integration normally assigns actor directly; a packed scene can also

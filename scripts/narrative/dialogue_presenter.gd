@@ -35,7 +35,7 @@ func _ready() -> void:
 	root_control.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root_control.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	overlay = ColorRect.new()
-	overlay.color = Color("#071811be")
+	overlay.color = Color("#102329b8")
 	root_control.add_child(overlay)
 	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -47,8 +47,8 @@ func _ready() -> void:
 	panel = PanelContainer.new()
 	shell.add_child(panel)
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#20352d")
-	style.border_color = Color("#c5ab6d")
+	style.bg_color = Color("#203c3a")
+	style.border_color = Color("#a6c3b9")
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(16)
 	for side in [SIDE_LEFT, SIDE_RIGHT, SIDE_TOP, SIDE_BOTTOM]:
@@ -59,10 +59,10 @@ func _ready() -> void:
 	panel.add_child(rows)
 	var meta := HBoxContainer.new()
 	rows.add_child(meta)
-	var fiction := _label("DIALOGUE IMAGINÉ · FICTION PÉDAGOGIQUE", 13, Color("#dfc78e"))
+	var fiction := _label("DIALOGUE IMAGINÉ · FICTION PÉDAGOGIQUE", 13, Color("#c3d6ce"))
 	fiction.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	meta.add_child(fiction)
-	progress_label = _label("", 13, Color("#dfc78e"))
+	progress_label = _label("", 13, Color("#c3d6ce"))
 	meta.add_child(progress_label)
 	title_label = _label("", 26)
 	rows.add_child(title_label)
@@ -70,7 +70,7 @@ func _ready() -> void:
 	body_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body_label.custom_minimum_size.y = 68
 	rows.add_child(body_label)
-	reference_label = _label("", 14, Color("#d6bd82"))
+	reference_label = _label("", 14, Color("#c3d6ce"))
 	reference_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	rows.add_child(reference_label)
 	var buttons := HBoxContainer.new()
@@ -87,7 +87,7 @@ func _ready() -> void:
 	_layout()
 	overlay.hide()
 
-func _label(caption: String, font_size: int, color := Color("#fff4d8")) -> Label:
+func _label(caption: String, font_size: int, color := Color("#f1f5f2")) -> Label:
 	var label := Label.new()
 	label.text = caption
 	label.add_theme_font_size_override("font_size", font_size)
@@ -102,8 +102,8 @@ func _make_button(caption: String) -> Button:
 	button.add_theme_font_size_override("font_size", 18)
 	for mode in ["normal", "hover", "pressed", "focus"]:
 		var style := StyleBoxFlat.new()
-		style.bg_color = Color("#426747") if mode == "normal" else Color("#5d7954")
-		style.border_color = Color("#dcc38a")
+		style.bg_color = Color("#315652") if mode == "normal" else Color("#416b64")
+		style.border_color = Color("#a6c3b9")
 		style.set_border_width_all(2 if mode == "focus" else 1)
 		style.set_corner_radius_all(8)
 		button.add_theme_stylebox_override(mode, style)

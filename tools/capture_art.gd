@@ -56,6 +56,7 @@ func _capture() -> void:
 	var flock_visual: Node3D = sheep.visual
 	flock_visual.rotation.y = 0.0
 	await _view("03_brebis", sheep.global_position + Vector3(1.7, 1.3, -2.7), sheep.global_position + Vector3.UP * 0.6, 30.0)
+	await _view("23_troupeau", sheep.global_position + Vector3(5, 5, -7), sheep.global_position + Vector3.UP * 0.6, 56.0)
 	await _view("04_paysage", Vector3(9, 14, 33), Vector3(-7, 1, -24), 66.0)
 	# Preview of the new explorable village and an actual optional conversation.
 	await _view("05_village", Vector3(7, 15, 12), Vector3(25, 1.8, 25), 55.0)
@@ -135,6 +136,7 @@ func _capture() -> void:
 	_camera = palace.camera
 	palace.set_physics_process(false)
 	await _view("16_palace", Vector3(15,13,20), Vector3(0,1,-2), 60.0)
+	await _view("24_cour_palais", Vector3(11,5.5,16), Vector3(0,1.5,-5), 57.0)
 	await _view("22_objective_palace", Vector3(-1,4.4,14), Vector3(-5,1.8,9), 43.0)
 	palace.player.global_position = palace.targets[0].global_position + Vector3(0,0.1,1)
 	if palace.targets[0].interact(palace.player):
@@ -152,6 +154,7 @@ func _capture() -> void:
 	_camera = elah.camera
 	elah.set_physics_process(false)
 	await _view("18_elah", Vector3(20,19,29),Vector3(0,0,-8),61.0)
+	await _view("25_ruisseau_elah", Vector3(13,5.5,8),Vector3(-6,0.5,-3),56.0)
 	await _view("19_goliath",Vector3(5,4,-8),Vector3(0,2.1,-17),48.0)
 	if elah.challenge.open_challenge():
 		await _capture_frame("20_challenge")
