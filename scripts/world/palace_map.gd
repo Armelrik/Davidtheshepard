@@ -4,16 +4,16 @@ extends Node3D
 ## The reusable map makes no changes to quests, input or player state.
 
 const Geometry := preload("res://scripts/world/geometry.gd")
-const SAND := Color("#d0b38b")
-const CUT_STONE := Color("#ead2ad")
-const DEEP_STONE := Color("#b08c64")
-const WOOD := Color("#704a36")
-const BRONZE := Color("#b99152")
-const TERRACOTTA := Color("#b05c3f")
-const INDIGO := Color("#344b5c")
-const RUG := Color("#973e36")
-const OLIVE := Color("#71864a")
-const IVORY := Color("#e8cb8c")
+const SAND := Color("#ada195")
+const CUT_STONE := Color("#d0c8ba")
+const DEEP_STONE := Color("#998878")
+const WOOD := Color("#6d564b")
+const BRONZE := Color("#a58b63")
+const TERRACOTTA := Color("#a56b5c")
+const INDIGO := Color("#425d70")
+const RUG := Color("#965951")
+const OLIVE := Color("#64816b")
+const IVORY := Color("#d8cbb1")
 
 const MAP_HALF_X := 19.0
 const MAP_HALF_Z := 22.0
@@ -78,16 +78,16 @@ func _lighting() -> void:
 	var environment := Environment.new()
 	var sky := Sky.new()
 	var material := ProceduralSkyMaterial.new()
-	material.sky_top_color = Color("#84adbc")
-	material.sky_horizon_color = Color("#f0d7b3")
-	material.ground_bottom_color = Color("#99815f")
-	material.ground_horizon_color = Color("#d6be96")
+	material.sky_top_color = Color("#8fb0c2")
+	material.sky_horizon_color = Color("#d9e3e3")
+	material.ground_bottom_color = Color("#8b8e86")
+	material.ground_horizon_color = Color("#bcc5c2")
 	sky.sky_material = material
 	environment.background_mode = Environment.BG_SKY
 	environment.sky = sky
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	environment.ambient_light_color = Color("#fcf2d9")
-	environment.ambient_light_energy = 0.40
+	environment.ambient_light_color = Color("#e8eff3")
+	environment.ambient_light_energy = 0.44
 	var world := WorldEnvironment.new()
 	world.name = "CourtEnvironment"
 	world.environment = environment
@@ -95,8 +95,8 @@ func _lighting() -> void:
 	var sun := DirectionalLight3D.new()
 	sun.name = "LateAfternoon"
 	sun.rotation_degrees = Vector3(-47, -38, 0)
-	sun.light_color = Color("#ffe4bb")
-	sun.light_energy = 0.75
+	sun.light_color = Color("#f8f7f3")
+	sun.light_energy = 0.46
 	sun.shadow_enabled = true
 	sun.directional_shadow_max_distance = 42.0
 	add_child(sun)
@@ -115,9 +115,9 @@ func _floor() -> void:
 				0: light.append(p)
 				1: warm.append(p)
 				2: neutral.append(p)
-	_box_batch(_decor, "FlagstonesLight", Vector3(3.34, 0.012, 3.14), light, Color("#e0c49c"))
-	_box_batch(_decor, "FlagstonesWarm", Vector3(3.34, 0.012, 3.14), warm, Color("#d9ba91"))
-	_box_batch(_decor, "FlagstonesNeutral", Vector3(3.34, 0.012, 3.14), neutral, Color("#d6b78c"))
+	_box_batch(_decor, "FlagstonesLight", Vector3(3.34, 0.012, 3.14), light, Color("#c6bdb0"))
+	_box_batch(_decor, "FlagstonesWarm", Vector3(3.34, 0.012, 3.14), warm, Color("#c1b4a6"))
+	_box_batch(_decor, "FlagstonesNeutral", Vector3(3.34, 0.012, 3.14), neutral, Color("#bcb1a4"))
 	# A long woven runner leads from the open court to the throne alcove.
 	_rug(Vector3(0, 0.026, -7.0), Vector2(4.0, 12.0), RUG)
 	_rug(Vector3(-10.7, 0.026, -11.0), Vector2(3.4, 5.2), INDIGO)
@@ -168,7 +168,7 @@ func _geometry_gate() -> void:
 	var boards: Array[Vector3] = []
 	for i in range(10):
 		boards.append(Vector3(-2.33 + i * 0.52, 1.08, 21.89))
-	_box_batch(_walls, "GateBoards", Vector3(0.45, 1.95, 0.10), boards, Color("#895f41"))
+	_box_batch(_walls, "GateBoards", Vector3(0.45, 1.95, 0.10), boards, Color("#826b5b"))
 
 func _hall() -> void:
 	# Colonnade defines the roofless audience hall. Every column is outside the

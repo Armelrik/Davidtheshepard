@@ -1,6 +1,7 @@
 extends Node3D
 
 const Geometry = preload("res://scripts/world/geometry.gd")
+const ObjectiveMarker := preload("res://scripts/world/objective_marker.gd")
 const Interaction = preload("res://scripts/player/interaction.gd")
 const Controls = preload("res://scripts/core/controls.gd")
 const State = preload("res://scripts/core/chapter_state.gd")
@@ -89,10 +90,8 @@ func _ready() -> void:
 	add_child(village_service)
 	journal = ShepherdJournal.new()
 	add_child(journal)
-	beacon = Node3D.new()
+	beacon = ObjectiveMarker.new()
 	add_child(beacon)
-	Geometry.cylinder(beacon, Vector3(0, 3.5, 0), 0.09, 0.17, 7.0, Color("#f7d56f"), 6)
-	Geometry.sph(beacon, Vector3(0, 7.1, 0), Vector3(0.7, 0.7, 0.7), Color("#e7b54e"))
 	# Current scene identity is reliable after insertion; standalone fixtures never touch saves.
 	call_deferred("_initialize_checkpoint")
 	refresh_hud()

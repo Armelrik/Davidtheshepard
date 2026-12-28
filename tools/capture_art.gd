@@ -34,6 +34,17 @@ func _capture() -> void:
 	var player: Node3D = _chapter.player
 	var sheep: Node3D = _chapter.sheep[0]
 	await _view("01_gameplay", player.global_position + Vector3(0, 10.5, 14), player.global_position + Vector3.UP, 52.0)
+	# Show the compact objective in the first chapter. Snapshot has no persistence.
+	var initial_position := player.global_position
+	_chapter.state.restore_stage(1)
+	_chapter.refresh_hud()
+	_chapter.player.global_position = _chapter.current_goal() + Vector3(0,0.1,5)
+	_chapter.set_physics_process(false)
+	var goal: Vector3 = _chapter.current_goal()
+	await _view("21_objective_pasture", goal + Vector3(4,7,10), goal + Vector3.UP, 48.0)
+	_chapter.state.restore_stage(0)
+	_chapter.refresh_hud()
+	_chapter.player.global_position = initial_position
 	_chapter.process_mode = Node.PROCESS_MODE_DISABLED
 	_chapter.hud.hide()
 	_chapter.hud.pause_menu.hide()
@@ -124,6 +135,7 @@ func _capture() -> void:
 	_camera = palace.camera
 	palace.set_physics_process(false)
 	await _view("16_palace", Vector3(15,13,20), Vector3(0,1,-2), 60.0)
+	await _view("22_objective_palace", Vector3(-1,4.4,14), Vector3(-5,1.8,9), 43.0)
 	palace.player.global_position = palace.targets[0].global_position + Vector3(0,0.1,1)
 	if palace.targets[0].interact(palace.player):
 		while palace.presenter.is_active():

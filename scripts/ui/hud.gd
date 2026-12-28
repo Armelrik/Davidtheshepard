@@ -17,7 +17,7 @@ var control_labels: Array[Label] = []
 var pause_menu: CanvasLayer
 var _layout_frames := 0
 
-func label(text: String, font_size: int, color: Color = Color("#f8f2dd")) -> Label:
+func label(text: String, font_size: int, color: Color = Color("#f1f5f2")) -> Label:
 	var item := Label.new()
 	item.text = text
 	item.add_theme_font_size_override("font_size", font_size)
@@ -40,25 +40,25 @@ func _ready() -> void:
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root)
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	top = panel(Color("#1b2b25e8"))
+	top = panel(Color("#213936ed"))
 	root.add_child(top)
 	var rows := VBoxContainer.new()
 	top.add_child(rows)
-	rows.add_child(label("MELRIK STUDIO  /  DAVID LE BERGER", 13, Color("#d6be86")))
+	rows.add_child(label("MELRIK STUDIO  /  DAVID LE BERGER", 13, Color("#b9d1c9")))
 	title_label = label("", 27)
 	title_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	rows.add_child(title_label)
 	hint_label = label("", 16)
 	hint_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	rows.add_child(hint_label)
-	direction_label = label("", 17, Color("#e4c981"))
+	direction_label = label("", 17, Color("#d0e8df"))
 	direction_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	rows.add_child(direction_label)
-	stats = panel(Color("#1b2b25e8"))
+	stats = panel(Color("#213936ed"))
 	root.add_child(stats)
 	counter_label = label("", 22)
 	stats.add_child(counter_label)
-	controls = panel(Color("#1b2b25e8"))
+	controls = panel(Color("#213936ed"))
 	root.add_child(controls)
 	var control_rows := VBoxContainer.new()
 	controls.add_child(control_rows)
@@ -69,7 +69,7 @@ func _ready() -> void:
 		control_rows.add_child(line)
 	if MobileControls.enabled():
 		controls.hide()
-	ending = panel(Color("#203b2bf5"))
+	ending = panel(Color("#203c3af5"))
 	root.add_child(ending)
 	var endrows := VBoxContainer.new()
 	ending.add_child(endrows)

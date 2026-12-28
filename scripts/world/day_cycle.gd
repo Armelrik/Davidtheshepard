@@ -11,18 +11,18 @@ const MIN_KEY_ENERGY := 0.30
 const SKY_UPDATE_STEP := 1.0 / 2400.0
 
 const NIGHT_TOP := Color("#304b70")
-const DAY_TOP := Color("#729fba")
+const DAY_TOP := Color("#83a9bf")
 const TWILIGHT_TOP := Color("#9c7596")
 const NIGHT_HORIZON := Color("#7185a3")
-const DAY_HORIZON := Color("#d6d9bb")
-const TWILIGHT_HORIZON := Color("#f1bd86")
+const DAY_HORIZON := Color("#d5e0e3")
+const TWILIGHT_HORIZON := Color("#d4b8ad")
 const NIGHT_GROUND := Color("#4c6176")
-const DAY_GROUND := Color("#8a9678")
+const DAY_GROUND := Color("#87988b")
 const NIGHT_AMBIENT := Color("#b5c9f1")
-const DAY_AMBIENT := Color("#e1e6e2")
+const DAY_AMBIENT := Color("#e0e8ec")
 const NIGHT_KEY := Color("#a7c3ff")
-const DAY_KEY := Color("#fff7e8")
-const TWILIGHT_KEY := Color("#f6c59b")
+const DAY_KEY := Color("#f9f8f6")
+const TWILIGHT_KEY := Color("#dfc5ba")
 
 @onready var sun: DirectionalLight3D = $Sun
 @onready var world_environment: WorldEnvironment = $WorldEnvironment
@@ -77,12 +77,12 @@ func _apply_lighting(force_sky_update: bool) -> void:
 	var daylight := smoothstep(-0.15, 0.55, altitude)
 	var twilight := (1.0 - smoothstep(0.05, 0.60, absf(altitude))) * 0.8
 	# A deliberately stylized key light doubles as soft moonlight. It stays above
-	# the ground even at night so sheep and golden objectives remain readable.
+	# the ground even at night so sheep and objectives remain readable.
 	sun.rotation = Vector3(deg_to_rad(-24.0 - 44.0 * daylight), deg_to_rad(-40.0) + TAU * (_phase - 0.37), 0.0)
-	sun.light_energy = lerpf(MIN_KEY_ENERGY, 0.48, daylight)
+	sun.light_energy = lerpf(MIN_KEY_ENERGY, 0.42, daylight)
 	sun.light_color = NIGHT_KEY.lerp(DAY_KEY, daylight).lerp(TWILIGHT_KEY, twilight)
 	_environment.ambient_light_sky_contribution = 0.0
-	_environment.ambient_light_energy = lerpf(MIN_AMBIENT_ENERGY, 0.52, daylight)
+	_environment.ambient_light_energy = lerpf(MIN_AMBIENT_ENERGY, 0.48, daylight)
 	_environment.ambient_light_color = NIGHT_AMBIENT.lerp(DAY_AMBIENT, daylight)
 	# Limit sky map recalculations on the compatibility/mobile renderer. During
 	# a normal 6-minute cycle, the color delta per update is visually tiny.

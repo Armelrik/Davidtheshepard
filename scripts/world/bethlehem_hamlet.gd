@@ -3,18 +3,18 @@ extends Node3D
 ## Only house footprints collide; the plaza, lanes, stalls and pottery are decorative.
 ## Detailed shapes are baked into a handful of vertex-colored meshes for Web/mobile.
 
-const STONE_BASE := Color("#b09a76")
-const STONE_LIGHT := Color("#d0b998")
-const STONE_DARK := Color("#88745c")
-const MUD := Color("#9f7d58")
-const WOOD := Color("#72513a")
-const WOOD_LIGHT := Color("#97714e")
-const SHADOW := Color("#42372b")
-const LINEN := Color("#dbc7a4")
-const OCHRE := Color("#ad6947")
+const STONE_BASE := Color("#a59a8b")
+const STONE_LIGHT := Color("#c7b9aa")
+const STONE_DARK := Color("#80766b")
+const MUD := Color("#95816c")
+const WOOD := Color("#705a4c")
+const WOOD_LIGHT := Color("#927760")
+const SHADOW := Color("#46413b")
+const LINEN := Color("#d4c9b9")
+const OCHRE := Color("#aa725e")
 const TEAL := Color("#66817c")
-const EARTH := Color("#c1ab83")
-const PALE_EARTH := Color("#d3bc94")
+const EARTH := Color("#b3a797")
+const PALE_EARTH := Color("#c4b8a8")
 const PLAZA_Y := 0.024
 
 var _rng := RandomNumberGenerator.new()

@@ -21,10 +21,10 @@
 [ext_resource type="PackedScene" path="res://scenes/world/landmarks/bethlehem_hamlet.tscn" id="scene_bethlehem_hamlet"]
 
 [sub_resource type="ProceduralSkyMaterial" id="sky_material"]
-sky_top_color = Color(0.44706, 0.62353, 0.72941, 1)
-sky_horizon_color = Color(0.83922, 0.85098, 0.73333, 1)
-ground_bottom_color = Color(0.54118, 0.58824, 0.47059, 1)
-ground_horizon_color = Color(0.83922, 0.85098, 0.73333, 1)
+sky_top_color = Color(0.51373, 0.66275, 0.74902, 1)
+sky_horizon_color = Color(0.83529, 0.87843, 0.89020, 1)
+ground_bottom_color = Color(0.52941, 0.59608, 0.54510, 1)
+ground_horizon_color = Color(0.83529, 0.87843, 0.89020, 1)
 sun_angle_max = 18.0
 
 [sub_resource type="Sky" id="sky"]
@@ -34,13 +34,13 @@ sky_material = SubResource("sky_material")
 background_mode = 2
 sky = SubResource("sky")
 ambient_light_source = 2
-ambient_light_color = Color(0.88235, 0.90196, 0.88627, 1)
+ambient_light_color = Color(0.87843, 0.90980, 0.92549, 1)
 ambient_light_sky_contribution = 0.0
-ambient_light_energy = 0.52
+ambient_light_energy = 0.48
 
 [sub_resource type="StandardMaterial3D" id="mat_Ground"]
 resource_name = "Ground"
-albedo_color = Color(0.52941, 0.59608, 0.33725, 1)
+albedo_color = Color(0.46, 0.56, 0.43, 1)
 roughness = 1.0
 
 [sub_resource type="BoxMesh" id="mesh_Ground"]
@@ -52,7 +52,7 @@ size = Vector3(84, 1, 84)
 
 [sub_resource type="StandardMaterial3D" id="mat_TerrainPatch1"]
 resource_name = "TerrainPatch1"
-albedo_color = Color(0.56863, 0.62745, 0.37647, 1)
+albedo_color = Color(0.50, 0.60, 0.46, 1)
 roughness = 1.0
 
 [sub_resource type="CylinderMesh" id="mesh_TerrainPatch1"]
@@ -64,7 +64,7 @@ radial_segments = 9
 
 [sub_resource type="StandardMaterial3D" id="mat_TerrainPatch2"]
 resource_name = "TerrainPatch2"
-albedo_color = Color(0.59216, 0.64314, 0.4, 1)
+albedo_color = Color(0.53, 0.62, 0.48, 1)
 roughness = 1.0
 
 [sub_resource type="CylinderMesh" id="mesh_TerrainPatch2"]
@@ -76,7 +76,7 @@ radial_segments = 9
 
 [sub_resource type="StandardMaterial3D" id="mat_TerrainPatch3"]
 resource_name = "TerrainPatch3"
-albedo_color = Color(0.48627, 0.56078, 0.32157, 1)
+albedo_color = Color(0.42, 0.52, 0.40, 1)
 roughness = 1.0
 
 [sub_resource type="CylinderMesh" id="mesh_TerrainPatch3"]
@@ -88,7 +88,7 @@ radial_segments = 9
 
 [sub_resource type="StandardMaterial3D" id="mat_TerrainPatch4"]
 resource_name = "TerrainPatch4"
-albedo_color = Color(0.56078, 0.63922, 0.39608, 1)
+albedo_color = Color(0.50, 0.61, 0.47, 1)
 roughness = 1.0
 
 [sub_resource type="CylinderMesh" id="mesh_TerrainPatch4"]
@@ -100,7 +100,7 @@ radial_segments = 9
 
 [sub_resource type="StandardMaterial3D" id="mat_TerrainPatch5"]
 resource_name = "TerrainPatch5"
-albedo_color = Color(0.50588, 0.58431, 0.32549, 1)
+albedo_color = Color(0.44, 0.54, 0.41, 1)
 roughness = 1.0
 
 [sub_resource type="CylinderMesh" id="mesh_TerrainPatch5"]
@@ -258,8 +258,8 @@ environment = SubResource("daylight")
 
 [node name="Sun" type="DirectionalLight3D" parent="Lighting"]
 rotation = Vector3(-0.90757, -0.69813, 0)
-light_color = Color(1, 0.9686, 0.9098, 1)
-light_energy = 0.48
+light_color = Color(0.97647, 0.97255, 0.96471, 1)
+light_energy = 0.42
 shadow_enabled = true
 
 [node name="Terrain" type="Node3D" parent="."]
