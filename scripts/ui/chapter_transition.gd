@@ -6,7 +6,7 @@ signal navigation_requested(path: String)
 const MENU_PATH := "res://scenes/ui/main_menu.tscn"
 const Intro := preload("res://scripts/ui/chapter_intro.gd")
 const NAME := "ChapterTransition"
-const CHAPTER_COUNT := 9
+const CHAPTER_COUNT := 12
 const OPEN_DELAY := 0.35
 const PLAY_ACTIONS := ["move_left", "move_right", "move_forward", "move_back", "call_flock", "restart"]
 const SUMMARIES := {
@@ -19,6 +19,9 @@ const SUMMARIES := {
 	7: "Tu as choisi la miséricorde envers Saül.",
 	8: "Tu as pris soin du peuple qui t’est confié.",
 	9: "Tu as accueilli Mephibosheth avec bonté.",
+	10: "Tu as découvert l’importance de reconnaître ses fautes.",
+	11: "Tu as médité sur la grâce et le cœur renouvelé.",
+	12: "Tu as préparé la transmission à Salomon.",
 }
 
 class Medal extends Control:
@@ -214,7 +217,7 @@ func _layout() -> void:
 	_virtue_label.add_theme_font_size_override("font_size", 12 if short else 16)
 	reflection_label.add_theme_font_size_override("font_size", 13 if short else (16 if compact else 19))
 	for step in _progress_steps.get_children():
-		step.custom_minimum_size.x = 24.0 if extent.x < 455.0 else 32.0
+		step.custom_minimum_size.x = 20.0 if extent.x < 455.0 else 29.0
 	for button in [next_button, menu_button, stay_button]:
 		button.custom_minimum_size.y = 31 if short else (48 if compact else 52)
 		button.add_theme_font_size_override("font_size", 14 if short else (17 if compact else 19))

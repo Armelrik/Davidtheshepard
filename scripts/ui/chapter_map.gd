@@ -1,8 +1,8 @@
 extends VBoxContainer
 ## Menu-only journey selector. Button callbacks and saved-level authority stay in MainMenu.
 
-const CHAPTER_COUNT := 9
-const TITLES := ["Le troupeau", "L’appel de David", "Les provisions", "Auprès de Saül", "David et Goliath", "L’amitié avec Jonathan", "David épargne Saül", "David devient roi", "L’accueil de Mephibosheth"]
+const CHAPTER_COUNT := 12
+const TITLES := ["Le troupeau", "L’appel de David", "Les provisions", "Auprès de Saül", "David et Goliath", "L’amitié avec Jonathan", "David épargne Saül", "David devient roi", "L’accueil de Mephibosheth", "Nathan et David", "Un cœur renouvelé", "David transmet à Salomon"]
 const THEMES := [
 	"Fidélité · Prendre soin de chacun.",
 	"Humilité · Accueillir un appel sans chercher les honneurs.",
@@ -13,6 +13,9 @@ const THEMES := [
 	"Miséricorde · Refuser la vengeance et choisir la paix.",
 	"Responsabilité · Rendre service à ceux qui nous sont confiés.",
 	"Bonté · Garder sa parole et accueillir avec dignité.",
+	"Vérité · Reconnaître ses fautes et leurs conséquences.",
+	"Grâce · Se tourner vers Dieu avec un cœur sincère.",
+	"Transmission · Encourager ceux qui nous succèdent.",
 ]
 
 var trail: Control
@@ -20,8 +23,8 @@ var title_label: Label
 var theme_label: Label
 var buttons: Array[Button] = []
 var status_labels: Array[Label] = []
-var unlocked: Array[bool] = [true, false, false, false, false, false, false, false, false]
-var completed: Array[bool] = [false, false, false, false, false, false, false, false, false]
+var unlocked: Array[bool] = [true, false, false, false, false, false, false, false, false, false, false, false]
+var completed: Array[bool] = [false, false, false, false, false, false, false, false, false, false, false, false]
 var selected := 1
 var _compact := false
 var _short := false
@@ -71,11 +74,11 @@ func bind_nodes(nodes: Array[Button]) -> void:
 	_update_appearance()
 	_layout_trail()
 
-func set_layout(compact: bool, short: bool, narrow: bool = false) -> void:
+func set_layout(compact: bool, short: bool, _narrow: bool = false) -> void:
 	_compact = compact
 	_short = short
-	_two_rows = narrow and not short
-	trail.custom_minimum_size.y = 164 if _two_rows else (65 if short else (81 if compact else 101))
+	_two_rows = true
+	trail.custom_minimum_size.y = 112 if short else (158 if compact else 174)
 	title_label.add_theme_font_size_override("font_size", 17 if short else (20 if compact else 23))
 	theme_label.add_theme_font_size_override("font_size", 12 if short else (14 if compact else 16))
 	_layout_trail()
@@ -161,16 +164,16 @@ func _node_center(index: int) -> Vector2:
 	var lane_y := 23.0 if _short else (31.0 if _compact else 36.0)
 	var bend := 2.0 if _short else 6.0
 	if _two_rows:
-		# Five nodes on top, then the path turns right and returns along the second row.
-		var column := index if index < 5 else 9-index
-		var row_y := lane_y if index < 5 else lane_y+80.0
-		return Vector2((float(column)+0.5)*trail.size.x/5.0, row_y + (bend if index % 2 == 1 else -bend))
+		# Six nodes on top, then the path turns right and returns along the second row.
+		var column := index if index < 6 else 11-index
+		var row_y := lane_y if index < 6 else lane_y+(48.0 if _short else (67.0 if _compact else 82.0))
+		return Vector2((float(column)+0.5)*trail.size.x/6.0, row_y + (bend if index % 2 == 1 else -bend))
 	return Vector2((float(index)+0.5)*trail.size.x/float(CHAPTER_COUNT), lane_y + (bend if index % 2 == 1 else -bend))
 
 func _layout_trail() -> void:
 	if buttons.is_empty():
 		return
-	var lane_width := trail.size.x / (5.0 if _two_rows else float(CHAPTER_COUNT))
+	var lane_width := trail.size.x / (6.0 if _two_rows else float(CHAPTER_COUNT))
 	var diameter := minf(38.0 if _short else (48.0 if _compact else 56.0), lane_width - 8.0)
 	diameter = maxf(24, diameter)
 	for index in range(buttons.size()):

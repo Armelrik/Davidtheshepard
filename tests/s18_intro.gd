@@ -1,7 +1,7 @@
 extends SceneTree
 ## Thematic opening cards are nonmodal, remain readable, and preserve the chapter contract.
 const Intro := preload("res://scripts/ui/chapter_intro.gd")
-const VIRTUES := ["Fidélité", "Humilité", "Service", "Compassion", "Courage", "Loyauté", "Miséricorde", "Responsabilité", "Bonté"]
+const VIRTUES := ["Fidélité", "Humilité", "Service", "Compassion", "Courage", "Loyauté", "Miséricorde", "Responsabilité", "Bonté", "Vérité", "Grâce", "Transmission"]
 var checks := 0
 var failures := 0
 
@@ -23,9 +23,9 @@ func controls_ignore(node: Node) -> bool:
 	return true
 
 func run() -> void:
-	check(Intro.REFLECTIONS.size() == 9, "Exactly nine thematic openings")
+	check(Intro.REFLECTIONS.size() == 12, "Exactly twelve thematic openings")
 	check(Intro.DURATION >= 6.0 and Intro.DURATION <= 8.0, "Reading duration remains brief")
-	for number in range(1, 10):
+	for number in range(1, 13):
 		var intro := Intro.new()
 		check(intro.configure(number), "Configure chapter %d" % number)
 		root.add_child(intro)
@@ -33,7 +33,7 @@ func run() -> void:
 		check(intro.virtue_label.text == "RÉFLEXION · " + VIRTUES[number - 1], "Explicit reflection label")
 		check("Dieu" in intro.reflection_label.text and intro.reflection_label.text.length() <= 100, "Concise God-centered reflection")
 		check(not "«" in intro.reflection_label.text and not "»" in intro.reflection_label.text, "No purported scripture quotation")
-		check(intro.reference_label.text == Intro.CHAPTERS[number][1] and ("1 Samuel" if number <= 7 else "2 Samuel") in intro.reference_label.text, "Story reference preserved")
+		check(intro.reference_label.text == Intro.CHAPTERS[number][1] and ("1 Samuel" if number <= 7 else ("2 Samuel" if number <= 10 else ("Psaume" if number == 11 else "Chroniques"))) in intro.reference_label.text, "Story reference preserved")
 		check(controls_ignore(intro) and not paused, "New content does not intercept controls")
 		intro._process(Intro.FADE_IN)
 		for res in [Vector2i(1280,720), Vector2i(640,360), Vector2i(568,320), Vector2i(375,667)]:

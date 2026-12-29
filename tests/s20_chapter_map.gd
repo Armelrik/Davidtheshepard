@@ -30,8 +30,8 @@ func run() -> void:
 	root.add_child(menu)
 	for frame in range(10): await process_frame
 	var map = menu.chapter_map
-	check(map.buttons.size() == 9 and map.status_labels.size() == 9, "Nine actual interactive journey nodes")
-	check(map.selected == 1 and map.unlocked == [true,false,false,false,false,false,false,false,false], "Fresh game begins at chapter one")
+	check(map.buttons.size() == 12 and map.status_labels.size() == 12, "Twelve actual interactive journey nodes")
+	check(map.selected == 1 and map.unlocked == [true,false,false,false,false,false,false,false,false,false,false,false], "Fresh game begins at chapter one")
 	check(menu.continue_button.disabled and menu.new_button.visible, "Legacy continue requires a checkpoint, new game is available")
 	check(not menu.select_level(2) and requested.is_empty(), "Locked chapter cannot launch")
 	map.preview(5)
@@ -52,7 +52,7 @@ func run() -> void:
 	check(map.selected == 5 and map.status_labels[4].text == "Prêt", "Goliath chapter is selected when unlocked")
 	check(progress.mark_five_complete(), "Seed Goliath completion")
 	menu.refresh_checkpoint()
-	check(map.selected == 6 and map.completed == [true,true,true,true,true,false,false,false,false], "Legacy five completed chapters unlock Jonathan")
+	check(map.selected == 6 and map.completed == [true,true,true,true,true,false,false,false,false,false,false,false], "Legacy five completed chapters unlock Jonathan")
 	check(not menu.level_six_button.disabled and menu.level_seven_button.disabled and not menu.select_level(7), "Only Jonathan unlocks after Goliath")
 	menu.level_six_button.pressed.emit()
 	check(requested == [menu.PATHS[5]], "Jonathan button uses original navigation")
@@ -65,20 +65,38 @@ func run() -> void:
 	requested.clear()
 	check(progress.mark_seven_complete(), "Seed mercy chapter completion")
 	menu.refresh_checkpoint()
-	check(map.selected == 8 and map.completed == [true,true,true,true,true,true,true,false,false], "Legacy seven chapters completed and only eight unlocked")
+	check(map.selected == 8 and map.completed == [true,true,true,true,true,true,true,false,false,false,false,false], "Legacy seven chapters completed and only eight unlocked")
 	check(not menu.level_eight_button.disabled and menu.level_nine_button.disabled and not menu.select_level(9), "Only chapter eight unlocked after mercy")
 	menu.level_eight_button.pressed.emit()
 	check(requested == [menu.PATHS[7]], "Royal chapter button navigates")
 	requested.clear()
 	check(progress.mark_eight_complete(), "Seed royal chapter completion")
 	menu.refresh_checkpoint()
-	check(map.selected == 9 and map.theme_label.text.contains("Bonté") and not menu.level_nine_button.disabled, "Mephibosheth unlocked last")
+	check(map.selected == 9 and map.theme_label.text.contains("Bonté") and not menu.level_nine_button.disabled, "Mephibosheth unlocked")
 	menu.level_nine_button.pressed.emit()
 	check(requested == [menu.PATHS[8]], "Mephibosheth button navigates")
 	requested.clear()
-	check(progress.mark_nine_complete(), "Seed finale completion")
+	check(progress.mark_nine_complete(), "Seed welcome completion")
 	menu.refresh_checkpoint()
-	check(map.selected == 9 and map.completed == [true,true,true,true,true,true,true,true,true] and menu.status.text.contains("neuf chapitres sont terminés"), "All nine chapters replayable after finale")
+	check(map.selected == 10 and not menu.level_ten_button.disabled and menu.level_eleven_button.disabled, "Nathan unlocked only")
+	menu.level_ten_button.pressed.emit()
+	check(requested == [menu.PATHS[9]], "Nathan navigation")
+	requested.clear()
+	check(progress.mark_ten_complete(), "Nathan completed")
+	menu.refresh_checkpoint()
+	check(map.selected == 11 and not menu.level_eleven_button.disabled and menu.level_twelve_button.disabled, "Psalm unlocked only")
+	menu.level_eleven_button.pressed.emit()
+	check(requested == [menu.PATHS[10]], "Psalm navigation")
+	requested.clear()
+	check(progress.mark_eleven_complete(), "Psalm completed")
+	menu.refresh_checkpoint()
+	check(map.selected == 12 and not menu.level_twelve_button.disabled, "Solomon unlocked")
+	menu.level_twelve_button.pressed.emit()
+	check(requested == [menu.PATHS[11]], "Solomon navigation")
+	requested.clear()
+	check(progress.mark_twelve_complete(), "Seed finale completion")
+	menu.refresh_checkpoint()
+	check(map.selected == 12 and map.completed == [true,true,true,true,true,true,true,true,true,true,true,true] and menu.status.text.contains("douze chapitres sont terminés"), "All chapters replayable after finale")
 	menu.level_three_button.grab_focus()
 	await process_frame
 	check(map.selected == 3 and map.title_label.text.contains("provisions"), "Keyboard focus reveals chapter title")
@@ -87,17 +105,17 @@ func run() -> void:
 	requested.clear()
 	for resolution in [Vector2i(1280,720), Vector2i(640,360), Vector2i(568,320), Vector2i(375,667)]:
 		root.size = resolution
-		map.preview(9)
+		map.preview(12)
 		for frame in range(8): await process_frame
 		var viewport_rect := Rect2(Vector2.ZERO,menu.size)
 		check(viewport_rect.encloses(menu._panel.get_global_rect()), "Complete journey fits resolution %s" % resolution)
-		for index in range(9):
+		for index in range(12):
 			var rect: Rect2 = map.buttons[index].get_global_rect()
 			check(map.trail.get_global_rect().encloses(rect), "Node %d fits route at %s" % [index+1,resolution])
 			check(map.trail.get_global_rect().encloses(map.status_labels[index].get_global_rect()), "State %d fits route at %s" % [index+1,resolution])
-			for other in range(index + 1, 9):
+			for other in range(index + 1, 12):
 				check(not rect.intersects(map.buttons[other].get_global_rect()) and not map.status_labels[index].get_global_rect().intersects(map.status_labels[other].get_global_rect()), "Nodes and status labels %d/%d do not overlap at %s" % [index+1,other+1,resolution])
-		check(map._two_rows == (resolution.x < 455) and map.buttons[8].size.x >= (44.0 if resolution.y >= 450 else 30.0), "Responsive chapter touch targets at %s" % resolution)
+		check(map._two_rows and map.buttons[11].size.x >= (44.0 if resolution.y >= 450 else 30.0), "Responsive chapter touch targets at %s" % resolution)
 		check(not map.title_label.get_global_rect().intersects(map.theme_label.get_global_rect()), "Selected title and theme are separate at %s" % resolution)
 		check(menu.new_button.size.y >= (44.0 if resolution.y >= 450 else 30.0), "New game still touch-accessible at %s" % resolution)
 	menu.request_new_game()
@@ -111,17 +129,17 @@ func run() -> void:
 	check(menu.confirm_new() and requested == [menu.PATHS[0]], "Confirmation starts chapter one")
 	check(not FileAccess.file_exists(CHECKPOINT) and not FileAccess.file_exists(LEVELS), "Original confirmed reset clears only isolated files")
 	menu.refresh_checkpoint()
-	check(map.completed == [false,false,false,false,false,false,false,false,false] and map.selected == 1, "Map reflects reset")
+	check(map.completed == [false,false,false,false,false,false,false,false,false,false,false,false] and map.selected == 1, "Map reflects reset")
 	# Longer "Bloqué" status labels must also fit a fresh game's route.
 	for resolution in [Vector2i(1280,720), Vector2i(568,320), Vector2i(375,667)]:
 		root.size = resolution
-		map.preview(9)
+		map.preview(12)
 		for frame in range(8): await process_frame
 		check(Rect2(Vector2.ZERO,menu.size).encloses(menu._panel.get_global_rect()), "New game with locked stages fits at %s" % resolution)
-		for index in range(9):
+		for index in range(12):
 			var status_rect: Rect2 = map.status_labels[index].get_global_rect()
 			check(map.trail.get_global_rect().encloses(status_rect), "Locked-state title fits journey at %s" % resolution)
-			for other in range(index+1, 9):
+			for other in range(index+1, 12):
 				check(not status_rect.intersects(map.status_labels[other].get_global_rect()), "Locked-stage status text never overlaps")
 	menu.free()
 	await process_frame

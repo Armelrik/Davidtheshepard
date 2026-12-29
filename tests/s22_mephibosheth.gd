@@ -95,7 +95,7 @@ func run() -> void:
 	check(game.complete and game.step == game.Stage.COMPLETE and not game.marker.visible,"Welcome completes chapter")
 	check(progress.chapter_nine_complete(),"Final chapter completion persisted")
 	var transition := game.get_node_or_null("ChapterTransition")
-	check(is_instance_valid(transition) and not transition.next_button.visible,"Final achievement has no next chapter")
+	check(is_instance_valid(transition) and transition.next_button.visible,"Welcome achievement opens chapter ten")
 	current_scene = null
 	game.free()
 	check(not paused,"Disposal releases modal pause")
