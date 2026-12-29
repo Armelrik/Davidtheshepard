@@ -43,6 +43,7 @@ func _ready() -> void:
 	Controls.install()
 	garden = $PsalmGarden
 	player = Player.instantiate()
+	player.life_stage = 1
 	player.position = Vector3(0,0.1,14)
 	add_child(player)
 	camera = CameraController.new()

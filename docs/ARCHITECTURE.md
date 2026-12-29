@@ -112,3 +112,10 @@ au chargement et migrer lors d'une réussite. Les scénarios 10–12 composent l
 systèmes existants (présentateur, interaction, caméra, pause, transition).
 La carte serpente en deux rangées de six ; les cartes d'ouverture et de
 transition restent des projections de l'état, sans autorité de sauvegarde.
+
+### Sprint 24 — Présentation des personnages
+Les scènes définissent `player.life_stage` avant la première insertion du
+personnage. Les variantes sont purement visuelles, indépendantes de la
+progression enregistrée ; le retour à un chapitre précédent rétablit son stade
+naturel. Les overrides de matériaux sont locaux à chaque instance. Les
+réactions de dialogue préservent l'autorité du présentateur et de la pause.

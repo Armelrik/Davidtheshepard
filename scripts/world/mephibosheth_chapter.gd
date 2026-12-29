@@ -41,6 +41,7 @@ func _ready() -> void:
 	Controls.install()
 	court = $HospitalityCourt
 	player = Player.instantiate()
+	player.life_stage = 1
 	player.position = Vector3(0,0.1,15)
 	add_child(player)
 	camera = CameraController.new()

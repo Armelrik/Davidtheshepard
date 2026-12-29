@@ -293,6 +293,8 @@ func _capture() -> void:
 	await _view("16_palace", Vector3(15,13,20), Vector3(0,1,-2), 60.0)
 	await _view("24_cour_palais", Vector3(11,5.5,16), Vector3(0,1.5,-5), 57.0)
 	await _view("22_objective_palace", Vector3(-1,4.4,14), Vector3(-5,1.8,9), 43.0)
+	var saul_pose: Vector3 = palace.targets[2].global_position
+	await _view("76_saul_portrait", saul_pose + Vector3(2.0,1.9,4.0), saul_pose + Vector3.UP*1.05, 29.0)
 	palace.player.global_position = palace.targets[0].global_position + Vector3(0,0.1,1)
 	if palace.targets[0].interact(palace.player):
 		while palace.presenter.is_active():
@@ -359,6 +361,8 @@ func _capture() -> void:
 	_camera = friendship.camera
 	friendship.set_physics_process(false)
 	await _view("49_cour_jonathan", Vector3(9,8,19), Vector3(0,0.8,7), 55.0)
+	var friend_pose: Vector3 = friendship.jonathan.global_position
+	await _view("74_jonathan_portrait", friend_pose + Vector3(2.2,1.8,4.0), friend_pose + Vector3.UP*1.1, 29.0)
 	friendship.player.global_position = friendship.jonathan.global_position + Vector3(0,0.1,1)
 	if friendship.jonathan.interact(friendship.player):
 		while friendship.presenter.is_active(): friendship.presenter.advance()
@@ -403,6 +407,9 @@ func _capture() -> void:
 	_camera = kingdom.camera
 	kingdom.set_physics_process(false)
 	await _view("53_cour_du_royaume", Vector3(-18,13,16), Vector3(0,0,-6), 55.0)
+	var king_pose: Vector3 = kingdom.player.global_position
+	kingdom.player.visual.rotation.y = 0.0
+	await _view("70_david_roi", king_pose + Vector3(2.6,1.9,-4.5), king_pose + Vector3.UP*0.9, 29.0)
 	kingdom.player.global_position = kingdom.elder.global_position + Vector3(0,0.1,1)
 	if kingdom.elder.interact(kingdom.player):
 		await create_timer(0.7, true).timeout
@@ -437,9 +444,13 @@ func _capture() -> void:
 	_camera = royal_guest.camera
 	royal_guest.set_physics_process(false)
 	await _view("55_jardin_accueil", Vector3(15,13,19), Vector3(0,0,-5), 55.0)
+	var guest_pose: Vector3 = royal_guest.guest.global_position
+	await _view("75_mephibosheth_portrait", guest_pose + Vector3(4.0,1.6,2.4), guest_pose + Vector3.UP*0.95, 29.0)
 	royal_guest.player.global_position = royal_guest.guest.global_position + Vector3(0,0.1,1)
 	if royal_guest.guest.interact(royal_guest.player):
-		await create_timer(0.7, true).timeout
+		await create_timer(0.35, true).timeout
+		await _capture_frame("78_mephibosheth_expression")
+		await create_timer(0.35, true).timeout
 		await _capture_frame("56_mephibosheth")
 		while royal_guest.presenter.is_active(): royal_guest.presenter.advance()
 		var welcome_ok := true
@@ -465,8 +476,12 @@ func _capture() -> void:
 	_camera = truth_scene.camera
 	truth_scene.set_physics_process(false)
 	await _view("60_cour_nathan", Vector3(13,14,18), Vector3(0,0.8,-2), 55.0)
+	var prophet_pose: Vector3 = truth_scene.nathan.global_position
+	await _view("72_nathan_portrait", prophet_pose + Vector3(2.0,1.9,4.0), prophet_pose + Vector3.UP*1.05, 29.0)
 	truth_scene.player.global_position = truth_scene.nathan.global_position + Vector3(0,0.1,1)
 	if truth_scene.nathan.interact(truth_scene.player):
+		await create_timer(0.35, true).timeout
+		await _capture_frame("77_nathan_expression")
 		while truth_scene.presenter.is_active(): truth_scene.presenter.advance()
 		var parable_panel: Node3D = truth_scene.panels[0]
 		truth_scene.player.global_position = parable_panel.global_position + Vector3(0,0.1,1.5)
@@ -543,6 +558,11 @@ func _capture() -> void:
 	_camera = legacy_scene.camera
 	legacy_scene.set_physics_process(false)
 	await _view("64_atelier_salomon", Vector3(-15,14,20), Vector3(0,1,-2), 55.0)
+	var elder_david_pose: Vector3 = legacy_scene.player.global_position
+	legacy_scene.player.visual.rotation.y = 0.0
+	await _view("71_david_age", elder_david_pose + Vector3(2.6,1.9,-4.5), elder_david_pose + Vector3.UP*0.9, 29.0)
+	var solomon_pose: Vector3 = legacy_scene.solomon.global_position
+	await _view("73_salomon_portrait", solomon_pose + Vector3(2.0,1.9,4.0), solomon_pose + Vector3.UP*1.05, 29.0)
 	legacy_scene.player.global_position = legacy_scene.solomon.global_position + Vector3(0,0.1,1.5)
 	_camera.global_position = legacy_scene.solomon.global_position + Vector3(5,4,7)
 	_camera.look_at(legacy_scene.solomon.global_position + Vector3.UP)
