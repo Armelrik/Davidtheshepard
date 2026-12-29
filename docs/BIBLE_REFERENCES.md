@@ -68,3 +68,8 @@ Relecture biblique et théologique par Armel avant fusion/publication.
 - **Chapitre 6, 1 Samuel 18:1–4 et 20:42 :** le texte relate l'attachement et l'alliance de Jonathan et David ; la mission coopérative de service est une fiction pédagogique. Elle illustre la fidélité, sans présenter les actions inventées comme des faits bibliques.
 - **Chapitre 7, 1 Samuel 24 :** David épargne Saül malgré la persécution. Une ellipse narrative relie les chapitres 6 et 7. Le refuge, le système de choix et les dialogues sont des adaptations ; la conclusion respecte la miséricorde rapportée par le texte. Aucun choix n'évalue la foi ou la valeur de l'enfant.
 - Application chrétienne facultative : rapprochement avec l'enseignement de Jésus concernant l'amour des ennemis (Matthieu 5:44), hors dialogue historique. Aucune parole de Jésus ni de Dieu inventée.
+
+## Sprint 22 — Responsabilité et bonté
+- **Chapitre 8, 2 Samuel 5:1–5 :** les tribus reconnaissent David comme roi. Une ellipse sépare les événements du chapitre 7 de cette accession. L'organisation de provisions et les habitants rencontrés sont une fiction pédagogique, non un récit biblique.
+- **Chapitre 9, 2 Samuel 9 :** David témoigne de la bonté envers Mephibosheth, fils de Jonathan, restitue les terres de sa famille et lui donne une place à sa table. L'aménagement de l'accueil et les conversations sont des adaptations, sans prétention de restituer un dialogue original. Le handicap n'est ni faute ni obstacle à la dignité.
+- Application chrétienne facultative : le service selon Marc 10:45 et l'accueil selon Luc 14:12–14, hors récit historique. Aucune mesure de foi, faveur divine ou mérite spirituel. Relecture humaine requise.

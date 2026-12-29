@@ -44,7 +44,7 @@ func run() -> void:
 	check(progress.mark_six_complete() and progress.unlocked(7), "Jonathan unlocks mercy")
 	check(progress._read().version == Progress.VERSION and progress.chapter_five_complete(), "Migration preserves older completions")
 	check(progress.mark_seven_complete() and progress.chapter_seven_complete(), "Mercy completion saved")
-	check(not progress.unlocked(8) and not progress.unlocked(0), "No nonexistent chapters")
+	check(progress.unlocked(8) and not progress.unlocked(9) and not progress.unlocked(0), "Mercy unlocks chapter eight only")
 	check(progress.mark_two_complete() and progress.chapter_seven_complete(), "Replay preserves newest flags")
 	seed_progress({"version":4,"chapter_two_complete":true,"chapter_three_complete":false,"chapter_four_complete":true,"chapter_five_complete":true,"chapter_six_complete":true,"chapter_seven_complete":true})
 	check(not progress.unlocked(6) and not progress.chapter_seven_complete(), "Nonsequential flags rejected")

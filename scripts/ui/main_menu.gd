@@ -5,7 +5,7 @@ const Progress := preload("res://scripts/core/level_progress.gd")
 const State := preload("res://scripts/core/chapter_state.gd")
 const MenuLandscape := preload("res://scripts/ui/menu_landscape.gd")
 const ChapterMap := preload("res://scripts/ui/chapter_map.gd")
-const PATHS := ["res://scenes/world/chapter_one.tscn", "res://scenes/world/chapter_two.tscn", "res://scenes/world/chapter_three.tscn", "res://scenes/world/chapter_four.tscn", "res://scenes/world/chapter_five.tscn", "res://scenes/world/chapter_six.tscn", "res://scenes/world/chapter_seven.tscn"]
+const PATHS := ["res://scenes/world/chapter_one.tscn", "res://scenes/world/chapter_two.tscn", "res://scenes/world/chapter_three.tscn", "res://scenes/world/chapter_four.tscn", "res://scenes/world/chapter_five.tscn", "res://scenes/world/chapter_six.tscn", "res://scenes/world/chapter_seven.tscn", "res://scenes/world/chapter_eight.tscn", "res://scenes/world/chapter_nine.tscn"]
 @export var checkpoint_path := Save.DEFAULT_PATH
 @export var progress_path := Progress.DEFAULT_PATH
 @export var navigate_on_selection := true
@@ -18,6 +18,8 @@ var level_four_button: Button
 var level_five_button: Button
 var level_six_button: Button
 var level_seven_button: Button
+var level_eight_button: Button
+var level_nine_button: Button
 var confirm_button: Button
 var cancel_button: Button
 var status: Label
@@ -71,7 +73,9 @@ func _ready() -> void:
 	level_five_button = _button("5", chapter_map.trail, func(): select_level(5))
 	level_six_button = _button("6", chapter_map.trail, func(): select_level(6))
 	level_seven_button = _button("7", chapter_map.trail, func(): select_level(7))
-	chapter_map.bind_nodes([continue_button, level_two_button, level_three_button, level_four_button, level_five_button, level_six_button, level_seven_button])
+	level_eight_button = _button("8", chapter_map.trail, func(): select_level(8))
+	level_nine_button = _button("9", chapter_map.trail, func(): select_level(9))
+	chapter_map.bind_nodes([continue_button, level_two_button, level_three_button, level_four_button, level_five_button, level_six_button, level_seven_button, level_eight_button, level_nine_button])
 	new_button = _button("Nouvelle partie · chapitre 1", rows, request_new_game)
 	status = _label("", 15, Color("#b9d1c9"))
 	rows.add_child(status)
@@ -155,14 +159,16 @@ func refresh_checkpoint() -> void:
 	level_five_button.disabled = not levels.unlocked(5)
 	level_six_button.disabled = not levels.unlocked(6)
 	level_seven_button.disabled = not levels.unlocked(7)
-	for b in [continue_button,new_button,level_two_button,level_three_button,level_four_button,level_five_button,level_six_button,level_seven_button]: b.show()
+	level_eight_button.disabled = not levels.unlocked(8)
+	level_nine_button.disabled = not levels.unlocked(9)
+	for b in chapter_map.buttons + [new_button]: b.show()
 	chapter_map.show()
 	chapter_map.set_progress(
-		[true, not level_two_button.disabled, not level_three_button.disabled, not level_four_button.disabled, not level_five_button.disabled, not level_six_button.disabled, not level_seven_button.disabled],
-		[not save.is_empty() and save.stage == State.Stage.COMPLETE, levels.chapter_two_complete(), levels.chapter_three_complete(), levels.chapter_four_complete(), levels.chapter_five_complete(), levels.chapter_six_complete(), levels.chapter_seven_complete()])
+		[true, not level_two_button.disabled, not level_three_button.disabled, not level_four_button.disabled, not level_five_button.disabled, not level_six_button.disabled, not level_seven_button.disabled, not level_eight_button.disabled, not level_nine_button.disabled],
+		[not save.is_empty() and save.stage == State.Stage.COMPLETE, levels.chapter_two_complete(), levels.chapter_three_complete(), levels.chapter_four_complete(), levels.chapter_five_complete(), levels.chapter_six_complete(), levels.chapter_seven_complete(), levels.chapter_eight_complete(), levels.chapter_nine_complete()])
 	confirm_button.hide()
 	cancel_button.hide()
-	status.text = "Termine les chapitres pour débloquer la suite." if not levels.unlocked(7) else ("Les sept chapitres sont accessibles." if not levels.chapter_seven_complete() else "Les sept chapitres sont terminés !")
+	status.text = "Termine les chapitres pour débloquer la suite." if not levels.unlocked(9) else ("Les neuf chapitres sont accessibles." if not levels.chapter_nine_complete() else "Les neuf chapitres sont terminés !")
 	if continue_button.disabled:
 		status.text = "Commence avec Nouvelle partie."
 		new_button.grab_focus()
@@ -179,7 +185,7 @@ func request_new_game() -> void:
 	if _confirming: return
 	if FileAccess.file_exists(checkpoint_path) or FileAccess.file_exists(progress_path):
 		_confirming = true
-		for b in [continue_button,new_button,level_two_button,level_three_button,level_four_button,level_five_button,level_six_button,level_seven_button]: b.hide()
+		for b in chapter_map.buttons + [new_button]: b.hide()
 		chapter_map.hide()
 		status.text = "Recommencer efface la progression locale des chapitres. Confirmer ?"
 		confirm_button.show()
