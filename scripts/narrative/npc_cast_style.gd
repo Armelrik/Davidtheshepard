@@ -62,21 +62,22 @@ static func model_path(role: StringName) -> String:
 	return MODELS + "Villager.glb"
 
 # Cloth multipliers (not skin/eye/hair). Later NPCs have deliberately
-# distinct, muted combinations. Values above 1 lift the already dark texture
-# where necessary, while original UV detail, normal and AO maps stay intact.
+# distinct, natural textile combinations. Restrained multipliers avoid
+# the vivid green/teal highlights seen in the Sprint 24 royal courts;
+# original UV detail, normal and AO maps stay intact.
 static func fabric_tint(role: StringName) -> Color:
 	match role:
-		&"saul": return Color(0.72, 1.06, 2.25)
-		&"jonathan": return Color(1.35, 0.88, 0.86)
-		&"nathan": return Color(0.78, 1.20, 1.02)
-		&"solomon": return Color(0.72, 1.36, 1.84)
-		&"elder": return Color(1.12, 1.42, 1.74)
-		&"grain_resident": return Color(1.22, 1.02, 0.72)
-		&"water_resident": return Color(0.76, 1.36, 1.60)
-		&"court_worker": return Color(1.16, 0.82, 0.79)
-		&"steward": return Color(0.94, 1.27, 1.38)
-		&"guide": return Color(1.06, 1.02, 1.36)
-		&"companion": return Color(0.88, 1.16, 0.77)
+		&"saul": return Color(0.73, 0.88, 1.28)
+		&"jonathan": return Color(1.16, 0.84, 0.78)
+		&"nathan": return Color(0.77, 0.92, 0.85)
+		&"solomon": return Color(0.83, 1.08, 1.17)
+		&"elder": return Color(1.08, 1.14, 1.23)
+		&"grain_resident": return Color(1.16, 1.00, 0.78)
+		&"water_resident": return Color(0.84, 1.10, 1.18)
+		&"court_worker": return Color(1.10, 0.84, 0.80)
+		&"steward": return Color(0.93, 1.10, 1.20)
+		&"guide": return Color(1.00, 0.98, 1.21)
+		&"companion": return Color(0.88, 1.08, 0.81)
 	return Color.WHITE
 
 static func fallback_fabric(role: StringName, original: Color) -> Color:
@@ -141,17 +142,17 @@ static func _add_clasp(model_root: Node3D, role: StringName) -> void:
 	var clasp := MeshInstance3D.new()
 	clasp.name = "BronzeClasp"
 	var shape := SphereMesh.new()
-	shape.radius = 0.068
-	shape.height = 0.136
+	shape.radius = 0.037
+	shape.height = 0.074
 	shape.radial_segments = 8
 	shape.rings = 4
 	clasp.mesh = shape
 	var finish := StandardMaterial3D.new()
-	finish.albedo_color = Color("#b49a67") if role == &"saul" else Color("#c1ac80")
-	finish.roughness = 0.78
+	finish.albedo_color = Color("#937a53") if role == &"saul" else Color("#a48a61")
+	finish.roughness = 0.92
 	finish.metallic = 0.0
 	clasp.material_override = finish
 	attachment.add_child(clasp)
 	var rest := skeleton.get_bone_global_rest(bone)
-	var chest := Transform3D(Basis.from_scale(Vector3(1.0, 0.85, 0.35)), Vector3(-0.10, 1.40, 0.168))
+	var chest := Transform3D(Basis.from_scale(Vector3(1.0, 0.85, 0.25)), Vector3(-0.10, 1.40, 0.168))
 	clasp.transform = rest.affine_inverse() * chest

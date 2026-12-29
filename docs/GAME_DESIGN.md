@@ -80,3 +80,11 @@ serviteur (1–7), roi (8–11), David vieillissant (12). Les stades sont des
 interprétations artistiques et non des âges historiques mesurés. Les personnages
 récurrents gardent une identité visuelle cohérente. Les expressions sont des
 gestes discrets qui accompagnent les dialogues, sans influencer les choix.
+
+### Sprint 25 — Immersion (préversion)
+La qualité de lecture des scènes prime sur l'ajout de niveaux. La palette
+adoucie et les détails de vie quotidienne restent des interprétations
+artistiques. La caméra et la présentation donnent davantage de place au
+cadre et aux personnages, sans changer l'ordre des événements ni leur sens.
+Les haltes du Psaume 51 et la transmission à Salomon restent des temps de
+réflexion, pas des points de foi, rites ou récompenses spirituelles.

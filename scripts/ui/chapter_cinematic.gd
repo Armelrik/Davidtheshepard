@@ -3,6 +3,7 @@ extends CanvasLayer
 ## No claim of historical geography, no quest flags and no changes to follow-camera state.
 signal finished
 
+const ChapterIntro := preload("res://scripts/ui/chapter_intro.gd")
 const DURATION := 5.8
 const PLAY_ACTIONS := ["move_left", "move_right", "move_forward", "move_back", "call_flock", "restart"]
 const SHOTS := {
@@ -16,8 +17,8 @@ const SHOTS := {
 	8: ["La cour du roi", Vector3(-18, 19, 22), Vector3(0, 22, 27), Vector3(0, 0, -6), Vector3(0, 0, -3)],
 	9: ["La cour d’accueil", Vector3(9, 12, 15), Vector3(0, 11, 8), Vector3(0, 0, -5), Vector3(0, 0, -9)],
 	10: ["La cour de Nathan", Vector3(13,14,18), Vector3(8,12,16), Vector3(0,0.8,-2), Vector3(0,0.8,-2)],
-	11: ["Le jardin", Vector3(12,13,16), Vector3(0,18,18), Vector3(0,0,-3), Vector3(0,0,-4)],
-	12: ["La cour de transmission", Vector3(-15,14,20), Vector3(0,11,15), Vector3(0,1,-2), Vector3(0,1,-3)],
+	11: ["Le jardin", Vector3(12,10,17), Vector3(5,6.8,11), Vector3(0,0.8,-3), Vector3(0,0.8,-5)],
+	12: ["La cour de transmission", Vector3(-15,12,20), Vector3(-6,8,12), Vector3(0,1,-2), Vector3(0,1,-3)],
 }
 
 var chapter: Node3D
@@ -27,6 +28,9 @@ var cinematic_camera: Camera3D
 var root_control: Control
 var skip_button: Button
 var _title: Label
+var _context_label: Label
+var _progress_track: ColorRect
+var _progress_fill: ColorRect
 var _top_bar: ColorRect
 var _bottom_bar: ColorRect
 var _elapsed := 0.0
@@ -54,10 +58,10 @@ func _ready() -> void:
 	root_control.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root_control.mouse_filter = Control.MOUSE_FILTER_STOP
 	_top_bar = ColorRect.new()
-	_top_bar.color = Color("#132724ed")
+	_top_bar.color = Color("#132724dd")
 	root_control.add_child(_top_bar)
 	_bottom_bar = ColorRect.new()
-	_bottom_bar.color = Color("#132724ed")
+	_bottom_bar.color = Color("#132724dd")
 	root_control.add_child(_bottom_bar)
 	_title = Label.new()
 	_title.text = "Découverte · " + SHOTS[chapter_number][0] if SHOTS.has(chapter_number) else "Découverte"
@@ -65,6 +69,23 @@ func _ready() -> void:
 	_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_title.add_theme_color_override("font_color", Color("#e1eddf"))
 	_top_bar.add_child(_title)
+	_context_label = Label.new()
+	# Reuse the already-authored, explicitly pedagogical reflection theme
+	# from the introduction. No added dialogue or theological claims.
+	_context_label.text = ChapterIntro.REFLECTIONS[chapter_number][0] if ChapterIntro.REFLECTIONS.has(chapter_number) else ""
+	_context_label.add_theme_color_override("font_color", Color("#dce8ce"))
+	_context_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_context_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_context_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_bottom_bar.add_child(_context_label)
+	_progress_track = ColorRect.new()
+	_progress_track.color = Color("#a6c3b93a")
+	_progress_track.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_bottom_bar.add_child(_progress_track)
+	_progress_fill = ColorRect.new()
+	_progress_fill.color = Color("#c7dbbd")
+	_progress_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_progress_track.add_child(_progress_fill)
 	skip_button = Button.new()
 	skip_button.text = "Passer  ·  Échap"
 	skip_button.focus_mode = Control.FOCUS_NONE
@@ -83,17 +104,25 @@ func _ready() -> void:
 func _layout() -> void:
 	var extent := root_control.size
 	var compact := extent.x < 800 or extent.y < 450
-	var bar_height := 44.0 if compact else 60.0
+	var top_height := 32.0 if compact else 42.0
+	# Preserve a >=44 px touch target even in compact landscape.
+	var bar_height := 52.0 if compact else 56.0
 	_top_bar.position = Vector2.ZERO
-	_top_bar.size = Vector2(extent.x, bar_height)
+	_top_bar.size = Vector2(extent.x, top_height)
 	_bottom_bar.position = Vector2(0, extent.y - bar_height)
 	_bottom_bar.size = Vector2(extent.x, bar_height)
 	_title.size = _top_bar.size
-	_title.add_theme_font_size_override("font_size", 16 if compact else 23)
-	var button_width := minf(160.0, extent.x - 16)
+	_title.add_theme_font_size_override("font_size", 15 if compact else 20)
+	var button_width := minf(160.0, maxf(1.0, extent.x - 16))
 	skip_button.size = Vector2(button_width, bar_height - 8)
 	skip_button.position = Vector2(extent.x - button_width - 8, 4)
 	skip_button.add_theme_font_size_override("font_size", 14 if compact else 17)
+	_context_label.position = Vector2(12, 4)
+	_context_label.size = Vector2(maxf(0.0, extent.x - button_width - 32), bar_height - 10)
+	_context_label.add_theme_font_size_override("font_size", 13 if compact else 16)
+	_progress_track.position = Vector2(0, bar_height - 3)
+	_progress_track.size = Vector2(extent.x, 3)
+	_update_progress()
 
 ## Called only by the explicit invitation on the live chapter's opening card.
 func start() -> bool:
@@ -107,6 +136,7 @@ func start() -> bool:
 	_owns_pause = true
 	tree.paused = true
 	_elapsed = 0.0
+	_update_progress()
 	_hide_layers(chapter)
 	cinematic_camera = Camera3D.new()
 	cinematic_camera.name = "EstablishingCamera"
@@ -137,11 +167,18 @@ func _apply_shot(progress: float) -> void:
 	var look_to: Vector3 = shot[4]
 	cinematic_camera.global_position = chapter.to_global(from.lerp(to, amount))
 	cinematic_camera.look_at(chapter.to_global(look_from.lerp(look_to, amount)))
+	# A very mild optical approach complements the existing camera travel.
+	cinematic_camera.fov = lerpf(58.0, 54.0, amount)
+
+func _update_progress() -> void:
+	if is_instance_valid(_progress_fill):
+		_progress_fill.size = Vector2(_progress_track.size.x * clampf(_elapsed / DURATION, 0.0, 1.0), _progress_track.size.y)
 
 func _process(delta: float) -> void:
 	if not _active:
 		return
 	_elapsed += maxf(0.0, delta)
+	_update_progress()
 	_apply_shot(clampf(_elapsed / DURATION, 0.0, 1.0))
 	if _elapsed >= DURATION:
 		finish()

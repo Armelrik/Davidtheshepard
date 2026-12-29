@@ -407,6 +407,7 @@ func _capture() -> void:
 	_camera = kingdom.camera
 	kingdom.set_physics_process(false)
 	await _view("53_cour_du_royaume", Vector3(-18,13,16), Vector3(0,0,-6), 55.0)
+	await _view("79_detail_place_royale", Vector3(9,4,-3), Vector3(0,1.2,-15), 48.0)
 	var king_pose: Vector3 = kingdom.player.global_position
 	kingdom.player.visual.rotation.y = 0.0
 	await _view("70_david_roi", king_pose + Vector3(2.6,1.9,-4.5), king_pose + Vector3.UP*0.9, 29.0)
@@ -520,6 +521,8 @@ func _capture() -> void:
 	_camera = psalm_scene.camera
 	psalm_scene.set_physics_process(false)
 	await _view("62_jardin_psaume", Vector3(12,13,16), Vector3(0,0,-3), 55.0)
+	await _view("80_detail_jardin", Vector3(8,3,-7), Vector3(0,0.9,-14), 46.0)
+	await _cinematic_view(psalm_scene, 11, "81_cinematique_psaume")
 	var reflection_station: Node3D = psalm_scene.stations[0]
 	psalm_scene.player.global_position = reflection_station.global_position + Vector3(0,0.1,1.5)
 	_camera.global_position = reflection_station.global_position + Vector3(5,4,7)
@@ -558,6 +561,7 @@ func _capture() -> void:
 	_camera = legacy_scene.camera
 	legacy_scene.set_physics_process(false)
 	await _view("64_atelier_salomon", Vector3(-15,14,20), Vector3(0,1,-2), 55.0)
+	await _cinematic_view(legacy_scene, 12, "82_cinematique_transmission")
 	var elder_david_pose: Vector3 = legacy_scene.player.global_position
 	legacy_scene.player.visual.rotation.y = 0.0
 	await _view("71_david_age", elder_david_pose + Vector3(2.6,1.9,-4.5), elder_david_pose + Vector3.UP*0.9, 29.0)
@@ -591,6 +595,27 @@ func _capture() -> void:
 	legacy_scene.free()
 	paused = false
 	quit(1 if _capture_failed else 0)
+
+func _cinematic_view(scene: Node3D, number: int, label: String) -> void:
+	var cinema := Cinematic.new()
+	if not cinema.configure(scene, _camera, number):
+		cinema.free()
+		push_error("Cannot configure cinematic: " + label)
+		_capture_failed = true
+		return
+	scene.add_child(cinema)
+	current_scene = scene
+	_camera.make_current()
+	if cinema.start():
+		cinema.set_process(false)
+		cinema._process(Cinematic.DURATION * 0.45)
+		await _capture_frame(label)
+		cinema.finish()
+	else:
+		push_error("Cannot start cinematic: " + label)
+		_capture_failed = true
+	current_scene = null
+	cinema.free()
 
 func _view(label: String, from: Vector3, to: Vector3, fov: float) -> void:
 	_camera.global_position = from

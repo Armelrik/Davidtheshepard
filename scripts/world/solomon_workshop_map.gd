@@ -75,6 +75,7 @@ func _ready() -> void:
 	for i in range(8):
 		var x: float = -36.0 + i*10.0
 		G.sph(self,Vector3(x,-1.9,-28),Vector3(16,6+float(i%3),13),GREEN.darkened(0.12))
+	preload("res://scripts/world/court_craft_detail.gd").install(self, "solomon")
 
 func _shelter(pos: Vector3, side: int) -> void:
 	G.box(self,pos+Vector3(2.7*side,1.4,0),Vector3(0.6,2.8,5.8),PLASTER,true)

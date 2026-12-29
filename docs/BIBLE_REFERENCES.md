@@ -84,3 +84,11 @@ Les chapitres suivent des ellipses narratives ; le design visuel n'est pas une
 reconstitution de l'apparence ou de l'âge précis des personnages. Les couleurs,
 vêtements et accessoires sont des choix artistiques. Le vieillissement ne
 modifie pas la valeur, la capacité spirituelle ou le fonctionnement du personnage.
+
+### Sprint 25 — Direction artistique et mise en scène
+Les matériaux, objets du quotidien, textiles, couleurs et décors
+sont des choix stylisés et non des reconstitutions archéologiques.
+Le Psaume 51 et 1 Chroniques 28–29 sont toujours abordés par les mêmes
+références, paraphrases et adaptations pédagogiques. Aucune nouvelle parole
+n'est attribuée à Dieu, ni aucun nouveau récit présenté comme biblique.
+La validation théologique finale demeure humaine.

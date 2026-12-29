@@ -179,3 +179,9 @@ Les douze chapitres utilisent désormais une direction visuelle adaptée aux
 stades de vie de David, avec un casting différencié et des réactions de dialogue.
 Voir [préversion Sprint 24](docs/SPRINT24_PREVIEW.md). Les modèles CC0 existants
 sont conservés ; la progression et le moteur de jeu restent inchangés.
+
+### Sprint 25 — Immersion et direction artistique
+La branche empilée `preview/sprint-25-immersion` retravaille la lumière,
+les détails des décors, les textiles et la présentation des conversations.
+Voir [préversion Sprint 25](docs/SPRINT25_PREVIEW.md). Les douze chapitres et
+les sauvegardes restent inchangés. Validation humaine avant fusion/publication.
