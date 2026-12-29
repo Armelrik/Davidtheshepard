@@ -64,8 +64,15 @@ func run() -> void:
 	check(game.complete and not game.has_lyre and not game.performance_active, "Service complete")
 	check(progress.chapter_four_complete(), "Completion persisted")
 	check(progress.mark_two_complete() and progress.chapter_four_complete(), "Replay preserves later completion")
+	await process_frame
+	await process_frame
+	var card := game.get_node_or_null("ChapterTransition")
+	check(is_instance_valid(card) and paused, "Chapter four opens completion modal")
+	if is_instance_valid(card):
+		check(card.can_continue and card.next_scene_path.ends_with("chapter_five.tscn"), "Palace offers valley chapter")
 	current_scene = null
 	game.free()
+	check(not paused, "Completion modal releases pause on disposal")
 	check(progress.clear() and not progress.unlocked(3), "Reset clears progression")
 	save.clear()
 	print("SAUL CHAPTER: ",checks," checks, ",failures," failures")

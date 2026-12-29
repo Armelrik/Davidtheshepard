@@ -7,11 +7,15 @@ const SFX_BUS := &"SFX"
 const MUSIC_BUS := &"Music"
 const MASTER_BUS := &"Master"
 const WIND_PLAYER_DB := -17.0
-const STEP_PLAYER_DB := -12.0
+const STEP_PLAYER_DB := -17.0
 const INTERACTION_PLAYER_DB := -17.0
 const BLEAT_PLAYER_DB := -19.0
 const STEP_DISTANCE := 1.65
 const MIN_STEP_SPEED := 0.28
+const MAX_STEP_FRAME_DISTANCE := 0.65
+const STEP_DISPLACEMENT_TOLERANCE := 0.08
+const STEP_PITCHES := [1.0, 0.985, 1.015, 0.995]
+const STEP_GAINS := [0.0, -0.8, -0.4, -1.0]
 const FLOCK_CUE_DISTANCE := 12.0
 const FLOCK_GROUP := &"shepherd_flock"
 const SILENT_DB := -80.0
@@ -23,6 +27,9 @@ var _flock_enabled := false
 var _unlocked := false
 var _step_distance := 0.0
 var _step_alternate := false
+var _step_variant := -1
+var _step_previous_position := Vector3.ZERO
+var _step_has_previous_position := false
 var _wind: AudioStreamPlayer
 var _step: AudioStreamPlayer
 var _feedback: AudioStreamPlayer
@@ -34,7 +41,7 @@ func configure(actor: CharacterBody3D, ambience_gain: float = 1.0, flock_enabled
 	_actor = actor
 	_ambience_gain = clampf(ambience_gain, 0.0, 1.0) if is_finite(ambience_gain) else 0.0
 	_flock_enabled = flock_enabled
-	_step_distance = 0.0
+	_reset_steps()
 	if is_node_ready():
 		_bind_actor()
 		_apply_wind_gain()
@@ -144,7 +151,11 @@ func unlock_audio() -> void:
 		return
 	_unlocked = true
 	_wind.stream = Sounds.stream(&"wind")
-	_step.stream = Sounds.stream(&"step")
+	# Precompute the small set once on user unlock, not on the first step.
+	for i in Sounds.STEP_KINDS.size():
+		Sounds.step_stream(i)
+	_step.stream = Sounds.step_stream(0)
+	_reset_steps()
 	_feedback.stream = Sounds.stream(&"interaction")
 	_flock.stream = Sounds.stream(&"bleat")
 	_apply_wind_gain()
@@ -155,22 +166,38 @@ func is_unlocked() -> bool:
 func _audible() -> bool:
 	return _unlocked and is_inside_tree() and not get_tree().paused and not is_muted()
 
+func _reset_steps() -> void:
+	_step_distance = 0.0
+	_step_has_previous_position = false
+
 func _physics_process(delta: float) -> void:
 	_bleat_cooldown = maxf(0.0, _bleat_cooldown - delta)
 	if not _audible() or not is_instance_valid(_actor) or not _actor.is_on_floor():
+		_reset_steps()
+		return
+	# Measure horizontal distance actually travelled. Input/desired velocity
+	# alone can fire at a wall, and a scripted teleport is not a footfall.
+	var position := _actor.global_position
+	if not _step_has_previous_position:
+		_step_previous_position = position
+		_step_has_previous_position = true
+		return
+	var motion := position - _step_previous_position
+	_step_previous_position = position
+	var travelled := Vector2(motion.x, motion.z).length()
+	var slide := _actor.get_position_delta()
+	var slide_distance := Vector2(slide.x, slide.z).length()
+	if not is_finite(travelled) or not is_finite(slide_distance) or travelled < MIN_STEP_SPEED * delta or travelled > MAX_STEP_FRAME_DISTANCE or absf(travelled - slide_distance) > STEP_DISPLACEMENT_TOLERANCE:
 		_step_distance = 0.0
 		return
-	# Actual velocity after move_and_slide, not input.
-	var velocity := _actor.get_real_velocity()
-	var speed := Vector2(velocity.x, velocity.z).length()
-	if not is_finite(speed) or speed < MIN_STEP_SPEED:
-		_step_distance = 0.0
-		return
-	_step_distance += speed * delta
+	_step_distance += travelled
 	if _step_distance >= STEP_DISTANCE:
 		_step_distance = fmod(_step_distance, STEP_DISTANCE)
 		_step_alternate = not _step_alternate
-		_step.pitch_scale = 1.03 if _step_alternate else 0.96
+		_step_variant = posmod(_step_variant + 1, Sounds.STEP_KINDS.size())
+		_step.stream = Sounds.step_stream(_step_variant)
+		_step.pitch_scale = STEP_PITCHES[_step_variant]
+		_step.volume_db = STEP_PLAYER_DB + STEP_GAINS[_step_variant]
 		_step.play()
 
 func _on_target_interacted(_target: Node3D) -> void:
@@ -190,7 +217,7 @@ func _on_flock_called(origin: Vector3) -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_PAUSED and is_node_ready():
-		_step_distance = 0.0
+		_reset_steps()
 		_wind.stream_paused = true
 		_step.stop()
 		_feedback.stop()

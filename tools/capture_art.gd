@@ -3,6 +3,7 @@ extends SceneTree
 ## Usage: godot --path . --script res://tools/capture_art.gd -- /absolute/output
 
 const Chapter = preload("res://scenes/world/chapter_one.tscn")
+const Transition := preload("res://scripts/ui/chapter_transition.gd")
 
 var _output_directory: String
 var _chapter: Node3D
@@ -256,13 +257,41 @@ func _capture() -> void:
 	await _view("18_elah", Vector3(20,19,29),Vector3(0,0,-8),61.0)
 	await _view("25_ruisseau_elah", Vector3(13,5.5,8),Vector3(-6,0.5,-3),56.0)
 	await _view("19_goliath",Vector3(5,4,-8),Vector3(0,2.1,-17),48.0)
+	# Pose the actor near the duel guide; no gameplay progress is persisted.
+	elah.player.global_position = Vector3(0, 0.1, -9)
 	if elah.challenge.open_challenge():
+		elah.duel.begin()
 		await _capture_frame("20_challenge")
+		elah.challenge.phase = 0.5
+		if elah.challenge.attempt():
+			# Freeze the authored vignette at deterministic moments, independent
+			# of the software renderer's frame time.
+			elah.duel.set_process(false)
+			elah.duel._process(0.42)
+			await _capture_frame("42_preparation_fronde")
+			elah.duel._process(0.58)
+			await _capture_frame("43_pierre_en_vol")
+			elah.duel._process(1.05)
+			await _capture_frame("44_chute_goliath")
+		else:
+			push_error("Cannot begin duel capture")
+			_capture_failed = true
 		elah.challenge.cancel()
 	else:
 		push_error("Cannot open challenge")
 		_capture_failed = true
+	# Presentation-only capture; the scene is designated current after setup
+	# and no completion/save routine is called.
+	current_scene = elah
+	if Transition.present(elah, 5, "", false):
+		await create_timer(1.0, true).timeout
+		await _capture_frame("41_chapitre_termine")
+	else:
+		push_error("Cannot show chapter transition")
+		_capture_failed = true
+	current_scene = null
 	elah.free()
+	paused = false
 	quit(1 if _capture_failed else 0)
 
 func _view(label: String, from: Vector3, to: Vector3, fov: float) -> void:

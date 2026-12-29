@@ -1,8 +1,9 @@
 extends CanvasLayer
-## Abstract arcade timing challenge. No projectile physics, body targeting or faith score.
+## Fictional arcade strength meter. No projectile physics, body targeting or faith score.
 ## Owns its modal pause only; chapter controller handles narrative progression.
 signal completed(success: bool)
 signal cancelled
+signal throw_requested(success: bool, strength: float)
 
 const MAX_ATTEMPTS := 3
 const WINDOW_START := 0.30
@@ -25,6 +26,11 @@ class TimingGauge extends Control:
 		draw_circle(Vector2(cursor_x, area.position.y - 4), 4, Color("#fff2c2"))
 
 var active := false
+## Chapter can supply a visual presentation; standalone challenge stays immediate.
+var playback_enabled := false
+var playing_throw := false
+var _pending_success := false
+var _last_feedback := ""
 var attempts_used := 0
 var phase := 0.0
 var _owns_pause := false
@@ -52,13 +58,17 @@ func _ready() -> void:
 	root_control.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root_control.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	overlay = ColorRect.new()
-	overlay.color = Color("#071811d7")
+	overlay.color = Color("#07181160")
 	root_control.add_child(overlay)
 	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	var bottom := VBoxContainer.new()
+	overlay.add_child(bottom)
+	bottom.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bottom.offset_bottom = -8
+	bottom.alignment = BoxContainer.ALIGNMENT_END
 	var center := CenterContainer.new()
-	overlay.add_child(center)
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bottom.add_child(center)
 	panel = PanelContainer.new()
 	center.add_child(panel)
 	var style := StyleBoxFlat.new()
@@ -72,9 +82,9 @@ func _ready() -> void:
 	var rows := VBoxContainer.new()
 	rows.add_theme_constant_override("separation", 6)
 	panel.add_child(rows)
-	title_label = _label("Le défi de courage", 24)
+	title_label = _label("Le défi de la fronde", 24)
 	rows.add_child(title_label)
-	hint_label = _label("Arrête le repère dans la zone claire.
+	hint_label = _label("Jauge de force · Choisis la zone claire.
 Espace, Entrée ou touche le bouton.", 17)
 	rows.add_child(hint_label)
 	status_label = _label("", 16)
@@ -84,7 +94,7 @@ Espace, Entrée ou touche le bouton.", 17)
 	gauge.custom_minimum_size.y = 40
 	gauge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	rows.add_child(gauge)
-	attempt_button = _make_button("Choisir ce moment")
+	attempt_button = _make_button("Lancer la pierre")
 	rows.add_child(attempt_button)
 	var actions := HBoxContainer.new()
 	actions.add_theme_constant_override("separation", 8)
@@ -148,6 +158,8 @@ func open_challenge() -> bool:
 		return false
 	_clear_play_input()
 	attempts_used = 0
+	playing_throw = false
+	_last_feedback = ""
 	_elapsed = 0.0
 	phase = 0.0
 	_guard = OPEN_GUARD
@@ -164,16 +176,38 @@ func open_challenge() -> bool:
 
 ## Returns whether the attempt was accepted (not whether it was successful).
 func attempt() -> bool:
-	if not active:
+	if not active or playing_throw:
 		return false
 	attempts_used += 1
-	var success := phase >= WINDOW_START and phase <= WINDOW_END
-	if success or attempts_used >= MAX_ATTEMPTS:
-		_close()
-		completed.emit(success)
+	_pending_success = phase >= WINDOW_START and phase <= WINDOW_END
+	_last_feedback = "" if _pending_success else ("Trop faible · " if phase < WINDOW_START else "Trop forte · ")
+	if playback_enabled:
+		playing_throw = true
+		_touch_button = null
+		_touch_index = -1
+		attempt_button.release_focus()
+		overlay.hide()
+		throw_requested.emit(_pending_success, phase)
 	else:
-		_update_status(true)
+		_finish_attempt()
 	return true
+
+## Called by the chapter after the authored visual sequence, not by player input.
+func finish_throw() -> void:
+	if active and playing_throw:
+		playing_throw = false
+		_finish_attempt()
+
+func _finish_attempt() -> void:
+	if _pending_success or attempts_used >= MAX_ATTEMPTS:
+		var result := _pending_success
+		_close()
+		completed.emit(result)
+	else:
+		_guard = OPEN_GUARD
+		_update_status(true)
+		overlay.show()
+		attempt_button.grab_focus()
 
 func cancel() -> void:
 	if not active:
@@ -193,21 +227,22 @@ func _toggle_slow() -> void:
 	attempt_button.grab_focus()
 
 func _update_status(missed: bool) -> void:
-	var prefix := "Réessaie tranquillement. " if missed else ""
-	status_label.text = prefix + "Essais restants : %d / %d" % [MAX_ATTEMPTS - attempts_used, MAX_ATTEMPTS]
+	var prefix := _last_feedback if missed or not _last_feedback.is_empty() else ""
+	status_label.text = prefix + "Force : %d%% · Essais : %d/%d" % [roundi(phase * 100), MAX_ATTEMPTS - attempts_used, MAX_ATTEMPTS]
 
 func _update_meter() -> void:
 	gauge.phase = phase
 	gauge.queue_redraw()
 
 func _process(delta: float) -> void:
-	if not active:
+	if not active or playing_throw:
 		return
 	_guard = maxf(0.0, _guard - delta)
 	_elapsed += delta * (0.32 if slow_mode else 0.64)
 	# Oscillatory purely visual meter, independent of world geometry.
 	phase = 1.0 - absf(fposmod(_elapsed, 2.0) - 1.0)
 	_update_meter()
+	_update_status(false)
 
 func _clear_play_input() -> void:
 	if not is_inside_tree():
@@ -226,12 +261,18 @@ func _close() -> void:
 	_touch_index = -1
 	_touch_button = null
 	active = false
+	playing_throw = false
 	if _owns_pause:
 		_owns_pause = false
 		get_tree().paused = false
 
 func _input(event: InputEvent) -> void:
 	if not active:
+		return
+	if playing_throw:
+		# No input can skip the authored result or spend multiple attempts.
+		if event is InputEventKey or event is InputEventScreenTouch or event is InputEventScreenDrag or event is InputEventMouseButton:
+			get_viewport().set_input_as_handled()
 		return
 	if event is InputEventKey:
 		if event.keycode in [KEY_ESCAPE, KEY_P, KEY_R, KEY_ENTER, KEY_KP_ENTER, KEY_E, KEY_SPACE]:

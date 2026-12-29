@@ -2,6 +2,7 @@ extends Node3D
 ## Chapter 4 is a narrative retrospective to 1 Samuel 16:14–23.
 ## Dialogues and level layout are pedagogical fiction; no score or healing simulation.
 const ChapterPresentation := preload("res://scripts/core/chapter_presentation.gd")
+const Transition := preload("res://scripts/ui/chapter_transition.gd")
 const Controls := preload("res://scripts/core/controls.gd")
 const Player := preload("res://scenes/player/player.tscn")
 const CameraController := preload("res://scripts/player/camera_controller.gd")
@@ -216,8 +217,11 @@ func _refresh() -> void:
 		objective.text = "Chapitre 4 · Retour en arrière (1 Samuel 16:14–23) · %d/%d — %s" % [step + 1,targets.size(),OBJECTIVES[step]]
 	else:
 		objective.text = "Chapitre 5 débloqué ! · Servir avec douceur · Pause → Menu principal"
-		if get_tree().current_scene == self and not Progress.new(checkpoint_path,progress_path).mark_four_complete():
-			objective.text = "Service accompli · Sauvegarde impossible, réessaie ce chapitre."
+		if get_tree().current_scene == self:
+			if Progress.new(checkpoint_path,progress_path).mark_four_complete():
+				_show_transition.call_deferred(4, "res://scenes/world/chapter_five.tscn", true)
+			else:
+				objective.text = "Service accompli · Sauvegarde impossible, réessaie ce chapitre."
 
 func _physics_process(delta: float) -> void:
 	camera.update_follow(delta)
@@ -238,3 +242,6 @@ func return_to_main_menu() -> bool:
 	if performance_active: _stop_performance()
 	get_tree().paused = false
 	return get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn") == OK
+
+func _show_transition(chapter_number: int, next_scene_path: String, can_continue: bool) -> void:
+	Transition.present(self, chapter_number, next_scene_path, can_continue)
