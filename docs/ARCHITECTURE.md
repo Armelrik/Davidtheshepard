@@ -97,3 +97,11 @@ confirmée ; la prise de pain masque l'objet à son emplacement. La session
 ne modifie ni sauvegarde, ni état des objectifs ou des deux autres services.
 Aucune nouvelle collision ; la géométrie du voyageur réutilise le modèle
 CC0 du village et dispose d'une représentation originale de secours.
+
+### Sprint 22 — Progression du royaume
+Le service de progression passe au schéma v5, neuf chapitres. Les empreintes
+v1/v2/v3/v4 restent lisibles avec respectivement 1/3/4/6 drapeaux et sont
+complétées uniquement en mémoire jusqu'à une réussite validée. Les drapeaux
+sont strictement séquentiels. Les deux nouvelles scènes conservent le routeur
+d'interaction, les dialogues, la pause et la présentation commune ; leur
+inventaire et leurs tâches restent liés à la session.

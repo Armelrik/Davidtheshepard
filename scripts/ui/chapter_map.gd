@@ -1,8 +1,8 @@
 extends VBoxContainer
 ## Menu-only journey selector. Button callbacks and saved-level authority stay in MainMenu.
 
-const CHAPTER_COUNT := 7
-const TITLES := ["Le troupeau", "L’appel de David", "Les provisions", "Auprès de Saül", "David et Goliath", "L’amitié avec Jonathan", "David épargne Saül"]
+const CHAPTER_COUNT := 9
+const TITLES := ["Le troupeau", "L’appel de David", "Les provisions", "Auprès de Saül", "David et Goliath", "L’amitié avec Jonathan", "David épargne Saül", "David devient roi", "L’accueil de Mephibosheth"]
 const THEMES := [
 	"Fidélité · Prendre soin de chacun.",
 	"Humilité · Accueillir un appel sans chercher les honneurs.",
@@ -11,6 +11,8 @@ const THEMES := [
 	"Courage · Choisir la confiance plutôt que sa seule force.",
 	"Loyauté · Faire grandir une amitié fidèle.",
 	"Miséricorde · Refuser la vengeance et choisir la paix.",
+	"Responsabilité · Rendre service à ceux qui nous sont confiés.",
+	"Bonté · Garder sa parole et accueillir avec dignité.",
 ]
 
 var trail: Control
@@ -18,8 +20,8 @@ var title_label: Label
 var theme_label: Label
 var buttons: Array[Button] = []
 var status_labels: Array[Label] = []
-var unlocked: Array[bool] = [true, false, false, false, false, false, false]
-var completed: Array[bool] = [false, false, false, false, false, false, false]
+var unlocked: Array[bool] = [true, false, false, false, false, false, false, false, false]
+var completed: Array[bool] = [false, false, false, false, false, false, false, false, false]
 var selected := 1
 var _compact := false
 var _short := false
@@ -159,16 +161,16 @@ func _node_center(index: int) -> Vector2:
 	var lane_y := 23.0 if _short else (31.0 if _compact else 36.0)
 	var bend := 2.0 if _short else 6.0
 	if _two_rows:
-		# Four nodes on top, then the path turns right and returns along the second row.
-		var column := index if index < 4 else 7-index
-		var row_y := lane_y if index < 4 else lane_y+80.0
-		return Vector2((float(column)+0.5)*trail.size.x/4.0, row_y + (bend if index % 2 == 1 else -bend))
+		# Five nodes on top, then the path turns right and returns along the second row.
+		var column := index if index < 5 else 9-index
+		var row_y := lane_y if index < 5 else lane_y+80.0
+		return Vector2((float(column)+0.5)*trail.size.x/5.0, row_y + (bend if index % 2 == 1 else -bend))
 	return Vector2((float(index)+0.5)*trail.size.x/float(CHAPTER_COUNT), lane_y + (bend if index % 2 == 1 else -bend))
 
 func _layout_trail() -> void:
 	if buttons.is_empty():
 		return
-	var lane_width := trail.size.x / (4.0 if _two_rows else float(CHAPTER_COUNT))
+	var lane_width := trail.size.x / (5.0 if _two_rows else float(CHAPTER_COUNT))
 	var diameter := minf(38.0 if _short else (48.0 if _compact else 56.0), lane_width - 8.0)
 	diameter = maxf(24, diameter)
 	for index in range(buttons.size()):
@@ -180,7 +182,7 @@ func _layout_trail() -> void:
 		button.add_theme_font_size_override("font_size", 17 if _short else 20)
 		var label := status_labels[index]
 		label.add_theme_font_size_override("font_size", 10 if _short or lane_width < 48.0 else 12)
-		label.size = Vector2(lane_width, 15)
+		label.size = Vector2(maxf(1.0, lane_width - 4.0), 15)
 		label.position = Vector2(center.x - label.size.x * 0.5, center.y + diameter*0.5 + 2.0)
 	trail.queue_redraw()
 

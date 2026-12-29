@@ -13,6 +13,8 @@ const CHAPTERS := {
 	5: ["David et Goliath", "1 Samuel 17 · Adaptation pédagogique"],
 	6: ["L’amitié avec Jonathan", "1 Samuel 18:1–4 ; 20:42 · Adaptation pédagogique"],
 	7: ["David épargne Saül", "1 Samuel 24 · Plus tard (adaptation pédagogique)"],
+	8: ["David devient roi", "2 Samuel 5:1–5 · Des années plus tard (adaptation)"],
+	9: ["L’accueil de Mephibosheth", "2 Samuel 9 · Adaptation pédagogique"],
 }
 
 # Pedagogical reflections for the player, never presented as dialogue or verses.
@@ -24,6 +26,8 @@ const REFLECTIONS := {
 	5: ["Courage", "Dieu est digne de confiance. Avance avec courage, sans te fier à ta seule force."],
 	6: ["Loyauté", "Dieu est fidèle. Reste loyal envers ton ami, même dans l’épreuve."],
 	7: ["Miséricorde", "Dieu est miséricordieux. Choisis la paix plutôt que la vengeance."],
+	8: ["Responsabilité", "Dieu prend soin de son peuple. Mets ta responsabilité au service des autres."],
+	9: ["Bonté", "Dieu est bon et fidèle. Garde ta parole et accueille chacun avec dignité."],
 }
 
 var root: Control

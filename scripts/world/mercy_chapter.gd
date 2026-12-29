@@ -199,7 +199,7 @@ func _finish() -> void:
 		objective.text = "Chapitre terminé · Sauvegarde impossible, réessaie."
 
 func _show_final_transition() -> void:
-	Transition.present(self,7,"",false)
+	Transition.present(self,7,"res://scenes/world/chapter_eight.tscn",true)
 
 func _physics_process(delta: float) -> void:
 	camera.update_follow(delta)

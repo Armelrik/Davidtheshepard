@@ -64,3 +64,7 @@ Les références néotestamentaires ne sont pas mises dans la bouche de David.
 ### Sprint 21 — Suite après Goliath (préversion)
 6. **L'amitié avec Jonathan** : entraide concrète, coopération avec un compagnon contrôlé par le jeu, mission de service fictive (1 Samuel 18:1–4 ; 20:42).
 7. **David épargne Saül** : exploration, choix narratif non violent et réflexion sur la miséricorde (1 Samuel 24). Ellipse narrative entre les deux chapitres. Une erreur permet de réfléchir et de réessayer, sans punition ni points de foi.
+
+### Sprint 22 — Le règne et la bonté (préversion)
+8. **David devient roi** : reconnaître la responsabilité, entendre les besoins et organiser des ressources limitées pour servir concrètement les habitants. 2 Samuel 5:1–5 ; les tâches de gestion constituent une adaptation pédagogique.
+9. **La bonté envers Mephibosheth** : accueillir et honorer le fils de Jonathan, préparer sa place à table. 2 Samuel 9 ; l'hospitalité interactive est une adaptation respectueuse de sa dignité. Le parcours se termine par une réflexion, sans score religieux.

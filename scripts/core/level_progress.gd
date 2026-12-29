@@ -1,11 +1,11 @@
 extends RefCounted
-## Versioned, sequential completion flags. Read legacy v1–v3 without touching disk.
+## Versioned, sequential completion flags. Read legacy v1–v4 without touching disk.
 const Save := preload("res://scripts/core/save_service.gd")
 const State := preload("res://scripts/core/chapter_state.gd")
 const DEFAULT_PATH := "user://levels_v1.json"
-const VERSION := 4
-const MAX_CHAPTER := 7
-const FLAGS := ["chapter_two_complete", "chapter_three_complete", "chapter_four_complete", "chapter_five_complete", "chapter_six_complete", "chapter_seven_complete"]
+const VERSION := 5
+const MAX_CHAPTER := 9
+const FLAGS := ["chapter_two_complete", "chapter_three_complete", "chapter_four_complete", "chapter_five_complete", "chapter_six_complete", "chapter_seven_complete", "chapter_eight_complete", "chapter_nine_complete"]
 var checkpoint_path: String
 var path: String
 
@@ -44,7 +44,8 @@ func _read() -> Dictionary:
 		1: flag_count = 1
 		2: flag_count = 3
 		3: flag_count = 4
-		4: flag_count = FLAGS.size()
+		4: flag_count = 6
+		5: flag_count = FLAGS.size()
 		_: return {}
 	if raw.size() != flag_count + 1: return {}
 	var data := _empty_progress()
@@ -75,6 +76,12 @@ func chapter_six_complete() -> bool:
 func chapter_seven_complete() -> bool:
 	return bool(_read().get(FLAGS[5], false))
 
+func chapter_eight_complete() -> bool:
+	return bool(_read().get(FLAGS[6], false))
+
+func chapter_nine_complete() -> bool:
+	return bool(_read().get(FLAGS[7], false))
+
 func mark_two_complete() -> bool:
 	return _mark(2)
 
@@ -92,6 +99,12 @@ func mark_six_complete() -> bool:
 
 func mark_seven_complete() -> bool:
 	return _mark(7)
+
+func mark_eight_complete() -> bool:
+	return _mark(8)
+
+func mark_nine_complete() -> bool:
+	return _mark(9)
 
 func _mark(level: int) -> bool:
 	if not _valid_path() or level < 2 or level > MAX_CHAPTER or not unlocked(level): return false

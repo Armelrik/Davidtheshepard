@@ -1,5 +1,5 @@
 # David le Berger — Melrik Studio
-**Préversion 0.2.0 · sept chapitres · 3D originale · Godot 4.8 · GDScript**
+**Préversion 0.2.0 · neuf chapitres · 3D originale · Godot 4.8 · GDScript**
 
 Un jeu d'aventure biblique familial : apprendre la fidélité à travers le soin d'un troupeau. Le premier chapitre est une fiction pédagogique inspirée de 1 Samuel 16–17 ; il ne prétend pas reconstituer des événements bibliques précis.
 
@@ -160,3 +160,9 @@ Progression à sept chapitres, migration des sauvegardes de progression
 historiques vers v4 à la prochaine réussite. Voir [préversion Sprint 21](docs/SPRINT21_PREVIEW.md).
 La branche empilée `preview/sprint-21-character` prépare Windows, Web et captures,
 sans publication automatique.
+
+### Sprint 22 — Le roi au service des autres
+Deux nouveaux chapitres : responsabilité de David et bonté envers Mephibosheth.
+La progression et la carte passent à neuf chapitres ; les sauvegardes v1–v4
+restent lisibles (écriture v5). Voir [préversion Sprint 22](docs/SPRINT22_PREVIEW.md).
+Les exports et captures sont préparés sur `preview/sprint-22-kingdom` pour validation humaine.

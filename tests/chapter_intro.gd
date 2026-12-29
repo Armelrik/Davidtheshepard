@@ -23,11 +23,11 @@ func controls_ignore(node: Node) -> bool:
 
 func run() -> void:
 	var invalid := Intro.new()
-	check(not invalid.configure(0) and not invalid.configure(8), "Invalid chapter numbers rejected")
+	check(not invalid.configure(0) and not invalid.configure(10), "Invalid chapter numbers rejected")
 	root.add_child(invalid)
 	check(not invalid.is_showing(), "Invalid chapter has no card")
 	await process_frame
-	for number in range(1, 8):
+	for number in range(1, 10):
 		var intro := Intro.new()
 		check(intro.configure(number), "Configure chapter %d" % number)
 		root.add_child(intro)
@@ -35,7 +35,7 @@ func run() -> void:
 		check(intro.is_showing() and intro.layer == 1, "Visible nonmodal title at layer one")
 		check(intro.chapter_label.text == "CHAPITRE %d" % number, "Correct chapter label")
 		check(intro.title_label.text == Intro.CHAPTERS[number][0], "Correct title")
-		check(intro.reference_label.text == Intro.CHAPTERS[number][1] and "1 Samuel" in intro.reference_label.text, "Correct Bible reference")
+		check(intro.reference_label.text == Intro.CHAPTERS[number][1] and ("1 Samuel" if number <= 7 else "2 Samuel") in intro.reference_label.text, "Correct Bible reference")
 		check(controls_ignore(intro) and not paused, "No GUI input interception or pause")
 		check(not intro.configure(number), "Configuration cannot change after insertion")
 		intro._process(Intro.FADE_IN)
@@ -62,7 +62,7 @@ func run() -> void:
 	expiry.finished.connect(func(): finished_count += 1)
 	paused = true
 	expiry._process(Intro.DURATION)
-	check(not expiry.is_showing() and finished_count == 8 and paused, "Expiry preserves external pause ownership")
+	check(not expiry.is_showing() and finished_count == 10 and paused, "Expiry preserves external pause ownership")
 	await process_frame
 	check(not is_instance_valid(expiry), "Expired card freed")
 	paused = false

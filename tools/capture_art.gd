@@ -247,6 +247,13 @@ func _capture() -> void:
 		menu.refresh_checkpoint()
 		await create_timer(0.8, true).timeout
 		await _capture_frame("47_carte_progression")
+		if capture_levels.mark_three_complete() and capture_levels.mark_four_complete() and capture_levels.mark_five_complete() and capture_levels.mark_six_complete() and capture_levels.mark_seven_complete() and capture_levels.mark_eight_complete():
+			menu.refresh_checkpoint()
+			await create_timer(0.8, true).timeout
+			await _capture_frame("57_carte_neuf_chapitres")
+		else:
+			push_error("Cannot seed kingdom journey fixture")
+			_capture_failed = true
 	else:
 		push_error("Cannot create isolated journey fixture")
 		_capture_failed = true
@@ -382,6 +389,68 @@ func _capture() -> void:
 		push_error("Cannot open refuge guide")
 		_capture_failed = true
 	mercy.free()
+	paused = false
+	var kingdom := preload("res://scenes/world/chapter_eight.tscn").instantiate()
+	root.add_child(kingdom)
+	await physics_frame
+	_camera = kingdom.camera
+	kingdom.set_physics_process(false)
+	await _view("53_cour_du_royaume", Vector3(-18,13,16), Vector3(0,0,-6), 55.0)
+	kingdom.player.global_position = kingdom.elder.global_position + Vector3(0,0.1,1)
+	if kingdom.elder.interact(kingdom.player):
+		await create_timer(0.7, true).timeout
+		await _capture_frame("54_responsabilite")
+		while kingdom.presenter.is_active(): kingdom.presenter.advance()
+		var kingdom_ok := true
+		for resident in [kingdom.grain_resident, kingdom.water_resident]:
+			kingdom.player.global_position = resident.global_position + Vector3(0,0.1,1)
+			if not resident.interact(kingdom.player):
+				kingdom_ok = false
+				break
+			while kingdom.presenter.is_active(): kingdom.presenter.advance()
+		if kingdom_ok:
+			for station in [kingdom.grain_stock, kingdom.grain_stock, kingdom.grain_site, kingdom.grain_site, kingdom.water_stock, kingdom.water_stock, kingdom.water_site, kingdom.water_site]:
+				kingdom.player.global_position = station.global_position + Vector3(0,0.1,1)
+				if not station.interact(kingdom.player):
+					kingdom_ok = false
+					break
+		if kingdom_ok and kingdom.delivered == [2,2]:
+			await _view("58_table_et_bassin", Vector3(0,12,10), Vector3(0,0,-6), 58.0)
+		else:
+			push_error("Cannot demonstrate restored kingdom stations")
+			_capture_failed = true
+	else:
+		push_error("Cannot open kingdom fixture")
+		_capture_failed = true
+	kingdom.free()
+	paused = false
+	var royal_guest := preload("res://scenes/world/chapter_nine.tscn").instantiate()
+	root.add_child(royal_guest)
+	await physics_frame
+	_camera = royal_guest.camera
+	royal_guest.set_physics_process(false)
+	await _view("55_jardin_accueil", Vector3(15,13,19), Vector3(0,0,-5), 55.0)
+	royal_guest.player.global_position = royal_guest.guest.global_position + Vector3(0,0.1,1)
+	if royal_guest.guest.interact(royal_guest.player):
+		await create_timer(0.7, true).timeout
+		await _capture_frame("56_mephibosheth")
+		while royal_guest.presenter.is_active(): royal_guest.presenter.advance()
+		var welcome_ok := true
+		for station in [royal_guest.path_target, royal_guest.food_target, royal_guest.water_target, royal_guest.table_target]:
+			royal_guest.player.global_position = station.global_position + Vector3(0,0.1,1)
+			if not station.interact(royal_guest.player):
+				welcome_ok = false
+				break
+		if welcome_ok and royal_guest.court.meal.visible:
+			await physics_frame
+			await _view("59_table_preparee", Vector3(5,5,-3), Vector3(-1,0.8,-10), 50.0)
+		else:
+			push_error("Cannot demonstrate prepared meal")
+			_capture_failed = true
+	else:
+		push_error("Cannot open welcome fixture")
+		_capture_failed = true
+	royal_guest.free()
 	paused = false
 	quit(1 if _capture_failed else 0)
 

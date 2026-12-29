@@ -82,7 +82,7 @@ func run() -> void:
 	check(game.step == 5 and game.complete and not game.marker.visible,"Biblical ending reached")
 	check(progress.chapter_seven_complete(),"Completed chapter persisted")
 	var transition := game.get_node_or_null("ChapterTransition")
-	check(is_instance_valid(transition) and not transition.next_button.visible,"Final achievement card has no nonexistent next chapter")
+	check(is_instance_valid(transition) and transition.next_button.visible,"Mercy achievement opens chapter eight")
 	current_scene = null
 	game.free()
 	check(not paused,"Disposal releases modal pause")
