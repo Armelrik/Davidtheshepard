@@ -237,4 +237,4 @@ func return_to_main_menu() -> bool:
 	return get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn") == OK
 
 func _show_final_transition() -> void:
-	Transition.present(self, 5, "", false)
+	Transition.present(self, 5, "res://scenes/world/chapter_six.tscn", true)

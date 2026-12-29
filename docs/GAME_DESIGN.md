@@ -60,3 +60,7 @@ de pain sur le chemin, revenir la partager. Le besoin est exprimé par la
 personne ; le joueur peut poursuivre sa route ou revenir plus tard. Ni
 récompense chiffrée, ni coût, ni impact sur le troupeau ou les chapitres.
 Les références néotestamentaires ne sont pas mises dans la bouche de David.
+
+### Sprint 21 — Suite après Goliath (préversion)
+6. **L'amitié avec Jonathan** : entraide concrète, coopération avec un compagnon contrôlé par le jeu, mission de service fictive (1 Samuel 18:1–4 ; 20:42).
+7. **David épargne Saül** : exploration, choix narratif non violent et réflexion sur la miséricorde (1 Samuel 24). Ellipse narrative entre les deux chapitres. Une erreur permet de réfléchir et de réessayer, sans punition ni points de foi.

@@ -6,6 +6,7 @@ signal navigation_requested(path: String)
 const MENU_PATH := "res://scenes/ui/main_menu.tscn"
 const Intro := preload("res://scripts/ui/chapter_intro.gd")
 const NAME := "ChapterTransition"
+const CHAPTER_COUNT := 7
 const OPEN_DELAY := 0.35
 const PLAY_ACTIONS := ["move_left", "move_right", "move_forward", "move_back", "call_flock", "restart"]
 const SUMMARIES := {
@@ -14,6 +15,8 @@ const SUMMARIES := {
 	3: "Tu as apporté les provisions.",
 	4: "Tu as servi Saül avec douceur.",
 	5: "Tu as affronté Goliath avec courage.",
+	6: "Tu as cultivé une amitié fidèle avec Jonathan.",
+	7: "Tu as choisi la miséricorde envers Saül.",
 }
 
 class Medal extends Control:
@@ -85,7 +88,7 @@ func configure(number: int, scene_path: String, allowed: bool) -> bool:
 		return false
 	chapter_number = number
 	next_scene_path = scene_path
-	can_continue = allowed and chapter_number < 5 and not next_scene_path.is_empty() and ResourceLoader.exists(next_scene_path, "PackedScene")
+	can_continue = allowed and chapter_number < CHAPTER_COUNT and not next_scene_path.is_empty() and ResourceLoader.exists(next_scene_path, "PackedScene")
 	return true
 
 func _ready() -> void:
@@ -126,17 +129,17 @@ func _ready() -> void:
 	_medal.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_medal.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_rows.add_child(_medal)
-	_chapter_label = _label("AVENTURE TERMINÉE" if chapter_number == 5 else "CHAPITRE TERMINÉ", Color("#c7dbb3"))
+	_chapter_label = _label("AVENTURE TERMINÉE" if chapter_number == CHAPTER_COUNT else "CHAPITRE TERMINÉ", Color("#c7dbb3"))
 	title_label = _label(Intro.CHAPTERS[chapter_number][0], Color("#f1f5f2"))
 	summary_label = _label(SUMMARIES[chapter_number], Color("#e0eae4"))
-	progress_label = _label("Chapitre %d sur 5" % chapter_number, Color("#c5dad2"))
+	progress_label = _label("Chapitre %d sur %d" % [chapter_number, CHAPTER_COUNT], Color("#c5dad2"))
 	for item in [_chapter_label, title_label, summary_label, progress_label]:
 		_rows.add_child(item)
 	_progress_steps = HBoxContainer.new()
 	_progress_steps.add_theme_constant_override("separation", 6)
 	_progress_steps.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_rows.add_child(_progress_steps)
-	for i in range(1, 6):
+	for i in range(1, CHAPTER_COUNT + 1):
 		var step := ColorRect.new()
 		step.color = Color("#b5d1a3") if i <= chapter_number else Color("#54716b")
 		step.custom_minimum_size = Vector2(32, 4)
@@ -146,7 +149,7 @@ func _ready() -> void:
 	reflection_label = _label(Intro.REFLECTIONS[chapter_number][1], Color("#f1f5f2"))
 	_rows.add_child(_virtue_label)
 	_rows.add_child(reflection_label)
-	if chapter_number < 5 and not can_continue:
+	if chapter_number < CHAPTER_COUNT and not can_continue:
 		var notice := _label("Le chapitre suivant n’est pas encore accessible.", Color("#c6d6c6"))
 		notice.add_theme_font_size_override("font_size", 13)
 		_rows.add_child(notice)
@@ -200,7 +203,7 @@ func _layout() -> void:
 	for side in [SIDE_LEFT, SIDE_RIGHT]:
 		_style.set_content_margin(side, 10.0 if compact else 24.0)
 	for side in [SIDE_TOP, SIDE_BOTTOM]:
-		_style.set_content_margin(side, 8.0 if short else (14.0 if compact else 22.0))
+		_style.set_content_margin(side, 7.0 if short else (14.0 if compact else 22.0))
 	_medal.custom_minimum_size = Vector2.ONE * (42.0 if short else (60.0 if compact else 90.0))
 	_chapter_label.add_theme_font_size_override("font_size", 11 if short else 15)
 	title_label.add_theme_font_size_override("font_size", 19 if short else (24 if compact else 32))

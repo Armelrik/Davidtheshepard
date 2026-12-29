@@ -30,8 +30,8 @@ func run() -> void:
 	root.add_child(menu)
 	for frame in range(10): await process_frame
 	var map = menu.chapter_map
-	check(map.buttons.size() == 5 and map.status_labels.size() == 5, "Five actual interactive journey nodes")
-	check(map.selected == 1 and map.unlocked == [true,false,false,false,false], "Fresh game begins at chapter one")
+	check(map.buttons.size() == 7 and map.status_labels.size() == 7, "Seven actual interactive journey nodes")
+	check(map.selected == 1 and map.unlocked == [true,false,false,false,false,false,false], "Fresh game begins at chapter one")
 	check(menu.continue_button.disabled and menu.new_button.visible, "Legacy continue requires a checkpoint, new game is available")
 	check(not menu.select_level(2) and requested.is_empty(), "Locked chapter cannot launch")
 	map.preview(5)
@@ -49,10 +49,23 @@ func run() -> void:
 	requested.clear()
 	check(progress.mark_two_complete() and progress.mark_three_complete() and progress.mark_four_complete(), "Seed previous chapters")
 	menu.refresh_checkpoint()
-	check(map.selected == 5 and map.status_labels[4].text == "Prêt", "Finale is selected when unlocked")
-	check(progress.mark_five_complete(), "Seed finale completion")
+	check(map.selected == 5 and map.status_labels[4].text == "Prêt", "Goliath chapter is selected when unlocked")
+	check(progress.mark_five_complete(), "Seed Goliath completion")
 	menu.refresh_checkpoint()
-	check(map.selected == 5 and map.completed == [true,true,true,true,true], "All completed chapters remain replayable")
+	check(map.selected == 6 and map.completed == [true,true,true,true,true,false,false], "Legacy five completed chapters unlock Jonathan")
+	check(not menu.level_six_button.disabled and menu.level_seven_button.disabled and not menu.select_level(7), "Only Jonathan unlocks after Goliath")
+	menu.level_six_button.pressed.emit()
+	check(requested == [menu.PATHS[5]], "Jonathan button uses original navigation")
+	requested.clear()
+	check(progress.mark_six_complete(), "Seed Jonathan completion")
+	menu.refresh_checkpoint()
+	check(map.selected == 7 and not menu.level_seven_button.disabled, "Saül chapter unlocked after Jonathan")
+	menu.level_seven_button.pressed.emit()
+	check(requested == [menu.PATHS[6]], "Saül button uses original navigation")
+	requested.clear()
+	check(progress.mark_seven_complete(), "Seed finale completion")
+	menu.refresh_checkpoint()
+	check(map.selected == 7 and map.completed == [true,true,true,true,true,true,true], "All completed chapters remain replayable")
 	menu.level_three_button.grab_focus()
 	await process_frame
 	check(map.selected == 3 and map.title_label.text.contains("provisions"), "Keyboard focus reveals chapter title")
@@ -61,16 +74,17 @@ func run() -> void:
 	requested.clear()
 	for resolution in [Vector2i(1280,720), Vector2i(640,360), Vector2i(568,320), Vector2i(375,667)]:
 		root.size = resolution
-		map.preview(5)
+		map.preview(6)
 		for frame in range(8): await process_frame
 		var viewport_rect := Rect2(Vector2.ZERO,menu.size)
 		check(viewport_rect.encloses(menu._panel.get_global_rect()), "Complete journey fits resolution %s" % resolution)
-		for index in range(5):
+		for index in range(7):
 			var rect: Rect2 = map.buttons[index].get_global_rect()
 			check(map.trail.get_global_rect().encloses(rect), "Node %d fits route at %s" % [index+1,resolution])
 			check(map.trail.get_global_rect().encloses(map.status_labels[index].get_global_rect()), "State %d fits route at %s" % [index+1,resolution])
-			if index < 4:
+			if index < 6:
 				check(not rect.intersects(map.buttons[index+1].get_global_rect()), "Adjacent route nodes don't overlap at %s" % resolution)
+		check(map._two_rows == (resolution.x < 455) and map.buttons[6].size.x >= (44.0 if resolution.y >= 450 else 30.0), "Responsive chapter touch targets at %s" % resolution)
 		check(not map.title_label.get_global_rect().intersects(map.theme_label.get_global_rect()), "Selected title and theme are separate at %s" % resolution)
 		check(menu.new_button.size.y >= (44.0 if resolution.y >= 450 else 30.0), "New game still touch-accessible at %s" % resolution)
 	menu.request_new_game()
@@ -84,7 +98,7 @@ func run() -> void:
 	check(menu.confirm_new() and requested == [menu.PATHS[0]], "Confirmation starts chapter one")
 	check(not FileAccess.file_exists(CHECKPOINT) and not FileAccess.file_exists(LEVELS), "Original confirmed reset clears only isolated files")
 	menu.refresh_checkpoint()
-	check(map.completed == [false,false,false,false,false] and map.selected == 1, "Map reflects reset")
+	check(map.completed == [false,false,false,false,false,false,false] and map.selected == 1, "Map reflects reset")
 	menu.free()
 	await process_frame
 	save.clear()

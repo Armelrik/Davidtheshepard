@@ -329,7 +329,7 @@ func _capture() -> void:
 	elah.goliath.defeat()
 	elah._refresh()
 	current_scene = elah
-	if Transition.present(elah, 5, "", false):
+	if Transition.present(elah, 5, "res://scenes/world/chapter_six.tscn", true):
 		await create_timer(1.0, true).timeout
 		await _capture_frame("41_chapitre_termine")
 	else:
@@ -337,6 +337,51 @@ func _capture() -> void:
 		_capture_failed = true
 	current_scene = null
 	elah.free()
+	paused = false
+	# New narrative chapters: non-current fixtures, no real save writes.
+	var friendship := preload("res://scenes/world/chapter_six.tscn").instantiate()
+	root.add_child(friendship)
+	await physics_frame
+	_camera = friendship.camera
+	friendship.set_physics_process(false)
+	await _view("49_cour_jonathan", Vector3(9,8,19), Vector3(0,0.8,7), 55.0)
+	friendship.player.global_position = friendship.jonathan.global_position + Vector3(0,0.1,1)
+	if friendship.jonathan.interact(friendship.player):
+		while friendship.presenter.is_active(): friendship.presenter.advance()
+		friendship.player.global_position = friendship.supply.global_position + Vector3(0,0.1,1)
+		if friendship.supply.interact(friendship.player):
+			await create_timer(2.5).timeout
+			await _view("50_entraide_jonathan", Vector3(9,5,12), Vector3(0,1.0,6), 48.0)
+		else:
+			push_error("Cannot pick up friendship fixture")
+			_capture_failed = true
+	else:
+		push_error("Cannot open friendship fixture")
+		_capture_failed = true
+	friendship.free()
+	var mercy := preload("res://scenes/world/chapter_seven.tscn").instantiate()
+	root.add_child(mercy)
+	await physics_frame
+	_camera = mercy.camera
+	mercy.set_physics_process(false)
+	await _view("51_refuge", Vector3(14,17,25), Vector3(0,1,-7), 55.0)
+	mercy.player.global_position = mercy.guide.global_position + Vector3(0,0.1,1)
+	if mercy.guide.interact(mercy.player):
+		while mercy.presenter.is_active(): mercy.presenter.advance()
+		mercy.player.global_position = mercy.REFUGE + Vector3.UP*0.1
+		mercy._physics_process(0.016)
+		mercy.player.global_position = mercy.companion.global_position + Vector3(0,0.1,1)
+		if mercy.companion.interact(mercy.player):
+			while mercy.presenter.is_active(): mercy.presenter.advance()
+			mercy.player.global_position = Vector3(0,0.1,-6)
+			await _view("52_choix_misericorde", Vector3(0,7,5), Vector3(0,0.7,-8), 50.0)
+		else:
+			push_error("Cannot open refuge companion")
+			_capture_failed = true
+	else:
+		push_error("Cannot open refuge guide")
+		_capture_failed = true
+	mercy.free()
 	paused = false
 	quit(1 if _capture_failed else 0)
 

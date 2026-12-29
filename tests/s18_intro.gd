@@ -1,7 +1,7 @@
 extends SceneTree
 ## Thematic opening cards are nonmodal, remain readable, and preserve the chapter contract.
 const Intro := preload("res://scripts/ui/chapter_intro.gd")
-const VIRTUES := ["Fidélité", "Humilité", "Service", "Compassion", "Courage"]
+const VIRTUES := ["Fidélité", "Humilité", "Service", "Compassion", "Courage", "Loyauté", "Miséricorde"]
 var checks := 0
 var failures := 0
 
@@ -23,9 +23,9 @@ func controls_ignore(node: Node) -> bool:
 	return true
 
 func run() -> void:
-	check(Intro.REFLECTIONS.size() == 5, "Exactly five thematic openings")
+	check(Intro.REFLECTIONS.size() == 7, "Exactly seven thematic openings")
 	check(Intro.DURATION >= 6.0 and Intro.DURATION <= 8.0, "Reading duration remains brief")
-	for number in range(1, 6):
+	for number in range(1, 8):
 		var intro := Intro.new()
 		check(intro.configure(number), "Configure chapter %d" % number)
 		root.add_child(intro)

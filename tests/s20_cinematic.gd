@@ -18,7 +18,7 @@ func check(ok: bool, label: String) -> void:
 
 func run() -> void:
 	Controls.install()
-	for number in range(1, 6):
+	for number in range(1, 8):
 		var world := Node3D.new()
 		root.add_child(world)
 		var actor := Player.instantiate() as CharacterBody3D
@@ -102,7 +102,7 @@ func run() -> void:
 		check(hud.visible and not hidden_hud.visible and not Input.is_action_pressed("move_forward"), "Previous HUD visibility and safe input restored")
 		cinema.finish()
 		check(not paused, "Double finish idempotent")
-		if number == 5:
+		if number == 7:
 			check(cinema.start(), "Scene-removal ownership fixture active")
 			current_scene = null
 			world.free()

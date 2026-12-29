@@ -63,3 +63,8 @@ sont des réflexions pédagogiques, les dialogues restent imaginés, les
 références hors dialogues et paraphrases sont distinctes. Les invitations
 « Et aujourd'hui ? » du carnet sont facultatives, sans réponse enregistrée.
 Relecture biblique et théologique par Armel avant fusion/publication.
+
+## Sprint 21 — Amitié et miséricorde, relecture humaine requise
+- **Chapitre 6, 1 Samuel 18:1–4 et 20:42 :** le texte relate l'attachement et l'alliance de Jonathan et David ; la mission coopérative de service est une fiction pédagogique. Elle illustre la fidélité, sans présenter les actions inventées comme des faits bibliques.
+- **Chapitre 7, 1 Samuel 24 :** David épargne Saül malgré la persécution. Une ellipse narrative relie les chapitres 6 et 7. Le refuge, le système de choix et les dialogues sont des adaptations ; la conclusion respecte la miséricorde rapportée par le texte. Aucun choix n'évalue la foi ou la valeur de l'enfant.
+- Application chrétienne facultative : rapprochement avec l'enseignement de Jésus concernant l'amour des ennemis (Matthieu 5:44), hors dialogue historique. Aucune parole de Jésus ni de Dieu inventée.

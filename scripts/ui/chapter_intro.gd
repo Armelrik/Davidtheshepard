@@ -11,6 +11,8 @@ const CHAPTERS := {
 	3: ["Les provisions", "1 Samuel 17:17–18 · Adaptation pédagogique"],
 	4: ["Auprès de Saül", "1 Samuel 16:14–23 · Retour en arrière (adaptation)"],
 	5: ["David et Goliath", "1 Samuel 17 · Adaptation pédagogique"],
+	6: ["L’amitié avec Jonathan", "1 Samuel 18:1–4 ; 20:42 · Adaptation pédagogique"],
+	7: ["David épargne Saül", "1 Samuel 24 · Plus tard (adaptation pédagogique)"],
 }
 
 # Pedagogical reflections for the player, never presented as dialogue or verses.
@@ -20,6 +22,8 @@ const REFLECTIONS := {
 	3: ["Service", "L’amour de Dieu se reflète dans les gestes simples. Porte les provisions."],
 	4: ["Compassion", "Dieu est compatissant. Sers Saül avec douceur, sans chercher les honneurs."],
 	5: ["Courage", "Dieu est digne de confiance. Avance avec courage, sans te fier à ta seule force."],
+	6: ["Loyauté", "Dieu est fidèle. Reste loyal envers ton ami, même dans l’épreuve."],
+	7: ["Miséricorde", "Dieu est miséricordieux. Choisis la paix plutôt que la vengeance."],
 }
 
 var root: Control
