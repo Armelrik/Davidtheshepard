@@ -71,10 +71,12 @@ func run() -> void:
 	finish_dialogue(game)
 	check(game.challenge.active and paused, "Challenge pauses movement")
 	check(game.duel._shot_camera.current and not game.camera.current, "Duel frames both characters with an independent camera")
+	check(not game.guide.visible and not game.objective.get_parent().visible and not game.pause_menu.visible, "Duel hides guide and exploration HUD")
 	check(is_instance_valid(game.duel._skeleton) or is_instance_valid(game.duel._fallback_arm), "A poseable arm is available for the gesture")
 	game.challenge.cancel()
 	check(not paused and game.step == 3 and game.stone_count == 5 and not game.complete, "Cancel retry")
 	check(game.camera.current and not game.duel._shot_camera.current, "Cancel restores exploration camera")
+	check(game.guide.visible and game.objective.get_parent().visible and game.pause_menu.visible, "Cancel restores guide and HUD")
 	interact(game,game.guide)
 	finish_dialogue(game)
 	for i in range(3):
@@ -94,12 +96,19 @@ func run() -> void:
 	check(not progress.chapter_five_complete(), "Save not advanced at throw selection")
 	var observed_flight := false
 	var observed_fall := false
+	var observed_hold := false
+	var hold_unsaved := true
 	for frame in range(300):
 		if not game.challenge.playing_throw: break
 		await process_frame
 		observed_flight = observed_flight or game.duel.visible_flight
 		observed_fall = observed_fall or (absf(game.goliath.get_node("Warrior").rotation.z) > 0.1 and not game.goliath.defeated)
+		if game.duel.victory_hold:
+			observed_hold = true
+			hold_unsaved = hold_unsaved and not progress.chapter_five_complete() and not game.complete and paused
 	check(observed_flight and observed_fall, "3D stone flight and intermediate fall displayed")
+	check(observed_hold and hold_unsaved, "Victory tableau precedes save and retains input lock")
+	check(game.camera.current and is_equal_approx(game.duel._shot_camera.fov, game.duel.WIDE_FOV), "Exploration camera and duel framing are restored")
 	check(game.complete and game.goliath.defeated, "Symbolic defeat")
 	check(progress.chapter_five_complete(), "Completion persisted")
 	check(progress.mark_four_complete() and progress.chapter_five_complete(), "Replay preserves completion")

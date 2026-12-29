@@ -34,6 +34,7 @@ var stone_count := 0
 var marker: Node3D
 var objective: Label
 var touch: Control
+var pause_menu: CanvasLayer
 var retry := false
 
 func _ready() -> void:
@@ -134,7 +135,7 @@ func _build_hud() -> void:
 		touch = Mobile.new()
 		touch.camera = camera
 		touch_layer.add_child(touch)
-	var pause_menu := Pause.new()
+	pause_menu = Pause.new()
 	pause_menu.chapter = self
 	add_child(pause_menu)
 
@@ -144,9 +145,24 @@ func _dialogue_closed(id: StringName, completed: bool) -> void:
 	elif step == 1 and id == &"saul_elah": step = 2
 	elif step == 3 and id == &"elah_duel":
 		if challenge.open_challenge():
-			duel.begin()
-			if is_instance_valid(touch): touch.hide()
+			begin_duel_presentation()
 	_refresh()
+
+## Presentation-only: keep the guide and exploration overlays outside the shot.
+func begin_duel_presentation() -> void:
+	duel.begin()
+	guide.hide()
+	objective.get_parent().hide()
+	pause_menu.hide()
+	marker.hide()
+	if is_instance_valid(touch): touch.hide()
+
+func end_duel_presentation() -> void:
+	duel.end()
+	guide.show()
+	objective.get_parent().show()
+	pause_menu.show()
+	if is_instance_valid(touch): touch.show()
 
 func _stone_collected() -> void:
 	if step != 2 or complete: return
@@ -155,8 +171,7 @@ func _stone_collected() -> void:
 	_refresh()
 
 func _challenge_completed(success: bool) -> void:
-	duel.end()
-	if is_instance_valid(touch): touch.show()
+	end_duel_presentation()
 	if step != 3 or complete: return
 	if success:
 		step = 4
@@ -166,8 +181,7 @@ func _challenge_completed(success: bool) -> void:
 	_refresh()
 
 func _challenge_cancelled() -> void:
-	duel.end()
-	if is_instance_valid(touch): touch.show()
+	end_duel_presentation()
 	if step == 3:
 		retry = true
 		_refresh()

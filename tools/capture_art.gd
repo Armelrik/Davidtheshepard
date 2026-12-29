@@ -4,6 +4,10 @@ extends SceneTree
 
 const Chapter = preload("res://scenes/world/chapter_one.tscn")
 const Transition := preload("res://scripts/ui/chapter_transition.gd")
+const Cinematic := preload("res://scripts/ui/chapter_cinematic.gd")
+const Save := preload("res://scripts/core/save_service.gd")
+const Progress := preload("res://scripts/core/level_progress.gd")
+const State := preload("res://scripts/core/chapter_state.gd")
 
 var _output_directory: String
 var _chapter: Node3D
@@ -47,6 +51,24 @@ func _capture() -> void:
 	_chapter.hud.pause_menu.request_pause()
 	await _capture_frame("27_pause_son")
 	_chapter.hud.pause_menu.resume()
+	# Preview only, set current after the initial deferred chapter setup.
+	var cinema := Cinematic.new()
+	if cinema.configure(_chapter, _camera, 1):
+		_chapter.add_child(cinema)
+		current_scene = _chapter
+		if cinema.start():
+			cinema.set_process(false)
+			cinema._process(2.5)
+			await _capture_frame("46_panorama_chapitre")
+			cinema.finish()
+		else:
+			push_error("Cannot begin chapter cinematic")
+			_capture_failed = true
+		current_scene = null
+		cinema.free()
+	else:
+		cinema.free()
+		_capture_failed = true
 	# Show the compact objective in the first chapter. Snapshot has no persistence.
 	var initial_position := player.global_position
 	_chapter.state.restore_stage(1)
@@ -95,6 +117,9 @@ func _capture() -> void:
 		_capture_failed = true
 	else:
 		await _view("06_dialogue", Vector3(16, 5, 24), Vector3(21, 1.0, 19), 48.0)
+		_chapter.dialogue_presenter.advance()
+		await create_timer(0.25, true).timeout
+		await _view("48_dialogue_expressif", jesse.global_position + Vector3(-2.6, 2.1, 3.2), jesse.global_position + Vector3.UP * 1.05, 44.0)
 		_chapter.dialogue_presenter.close_dialogue(false)
 	_chapter.journal.show()
 	_chapter.journal.update_stage(3)
@@ -212,6 +237,21 @@ func _capture() -> void:
 	menu.navigate_on_selection = false
 	root.add_child(menu)
 	await _capture_frame("13_menu")
+	# Show the journey mid-adventure using only isolated temporary save fixtures.
+	var capture_key := str(Time.get_ticks_usec())
+	var capture_save := Save.new("user://capture_s20_" + capture_key + ".json")
+	var capture_levels := Progress.new("user://capture_s20_" + capture_key + ".json", "user://capture_s20_levels_" + capture_key + ".json")
+	if capture_save.save_checkpoint(State.Stage.COMPLETE, range(10)) and capture_levels.mark_two_complete():
+		menu.checkpoint_path = capture_levels.checkpoint_path
+		menu.progress_path = capture_levels.path
+		menu.refresh_checkpoint()
+		await create_timer(0.8, true).timeout
+		await _capture_frame("47_carte_progression")
+	else:
+		push_error("Cannot create isolated journey fixture")
+		_capture_failed = true
+	capture_save.clear()
+	capture_levels.clear()
 	menu.free()
 	for scene in [preload("res://scenes/world/chapter_two.tscn"), preload("res://scenes/world/chapter_three.tscn")]:
 		var story: Node3D = scene.instantiate()
@@ -260,7 +300,7 @@ func _capture() -> void:
 	# Pose the actor near the duel guide; no gameplay progress is persisted.
 	elah.player.global_position = Vector3(0, 0.1, -9)
 	if elah.challenge.open_challenge():
-		elah.duel.begin()
+		elah.begin_duel_presentation()
 		await _capture_frame("20_challenge")
 		elah.challenge.phase = 0.5
 		if elah.challenge.attempt():
@@ -273,6 +313,8 @@ func _capture() -> void:
 			await _capture_frame("43_pierre_en_vol")
 			elah.duel._process(1.05)
 			await _capture_frame("44_chute_goliath")
+			elah.duel._process(0.95)
+			await _capture_frame("45_tableau_victoire")
 		else:
 			push_error("Cannot begin duel capture")
 			_capture_failed = true
@@ -280,8 +322,12 @@ func _capture() -> void:
 	else:
 		push_error("Cannot open challenge")
 		_capture_failed = true
-	# Presentation-only capture; the scene is designated current after setup
-	# and no completion/save routine is called.
+	# Presentation-only fixture while not current: mark the world visually
+	# complete without writing any save, then present the overlay.
+	elah.step = 4
+	elah.complete = true
+	elah.goliath.defeat()
+	elah._refresh()
 	current_scene = elah
 	if Transition.present(elah, 5, "", false):
 		await create_timer(1.0, true).timeout
