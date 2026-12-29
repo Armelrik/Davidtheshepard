@@ -1,6 +1,7 @@
 extends Node3D
 ## Family-friendly fictional staging inspired by 1 Samuel 17.
 const ChapterPresentation := preload("res://scripts/core/chapter_presentation.gd")
+const Transition := preload("res://scripts/ui/chapter_transition.gd")
 const Controls := preload("res://scripts/core/controls.gd")
 const Player := preload("res://scenes/player/player.tscn")
 const CameraController := preload("res://scripts/player/camera_controller.gd")
@@ -10,6 +11,7 @@ const Villager := preload("res://scenes/npc/villager.tscn")
 const Stone := preload("res://scripts/world/stone_target.gd")
 const Giant := preload("res://scenes/npc/goliath.tscn")
 const Challenge := preload("res://scripts/ui/sling_challenge.gd")
+const Duel := preload("res://scripts/world/elah_duel_presentation.gd")
 const ObjectiveMarker := preload("res://scripts/world/objective_marker.gd")
 const Mobile := preload("res://scripts/ui/mobile_controls.gd")
 const Pause := preload("res://scripts/ui/pause_menu.gd")
@@ -22,6 +24,7 @@ var player: CharacterBody3D
 var camera: Camera3D
 var presenter: Presenter
 var challenge: Challenge
+var duel: Duel
 var brother: Node3D
 var king: Node3D
 var guide: Node3D
@@ -49,7 +52,7 @@ func _ready() -> void:
 	presenter.dialogue_closed.connect(_dialogue_closed)
 	brother = _npc(&"brother_elah", "Un frère", Vector3(-7,0,12), ["David, pourquoi es-tu venu ici ? Que fais-tu loin de tes brebis ?", "[Réflexion] Face à des paroles dures, David poursuit son chemin sans querelle."], "1 Samuel 17:28–30 — un frère reprend David, qui s’adresse ensuite à d’autres (paraphrase).")
 	king = _npc(&"saul_elah", "Saül", Vector3(7,0,8), ["Tu veux affronter Goliath ? Souviens-toi de Celui en qui tu te confies.", "[Réflexion] David compte sur Dieu plutôt que sur l’armure. Il part avec ce qu’il connaît."], "1 Samuel 17:32–40 — David se confie en Dieu et refuse l’armure (paraphrase).")
-	guide = _npc(&"elah_duel", "Soldat", Vector3(0,0,-10), ["Garde courage. Que ton courage serve les autres, pas ta propre gloire.", "Le défi de jeu est symbolique : appuie quand le repère atteint la zone indiquée."], "1 Samuel 17:45–50 — David affirme sa confiance en Dieu (paraphrase).")
+	guide = _npc(&"elah_duel", "Soldat", Vector3(0,0,-10), ["Garde courage. Que ton courage serve les autres, pas ta propre gloire.", "Le défi de jeu est une adaptation : choisis la force dans la zone claire. Ce n’est pas une reconstitution des gestes de David."], "1 Samuel 17:45–50 — David affirme sa confiance en Dieu (paraphrase).")
 	for x in [-8,-4,0,4,8]:
 		var stone := Stone.new()
 		stone.actor = player
@@ -60,8 +63,16 @@ func _ready() -> void:
 	goliath = Giant.instantiate()
 	goliath.position = Vector3(0,0,-17)
 	add_child(goliath)
+	duel = Duel.new()
+	duel.actor = player
+	duel.giant = goliath
+	duel.follow_camera = camera
+	add_child(duel)
 	challenge = Challenge.new()
+	challenge.playback_enabled = true
 	add_child(challenge)
+	challenge.throw_requested.connect(duel.throw)
+	duel.finished.connect(challenge.finish_throw)
 	challenge.completed.connect(_challenge_completed)
 	challenge.cancelled.connect(_challenge_cancelled)
 	marker = ObjectiveMarker.new()
@@ -132,7 +143,9 @@ func _dialogue_closed(id: StringName, completed: bool) -> void:
 	if step == 0 and id == &"brother_elah": step = 1
 	elif step == 1 and id == &"saul_elah": step = 2
 	elif step == 3 and id == &"elah_duel":
-		challenge.open_challenge()
+		if challenge.open_challenge():
+			duel.begin()
+			if is_instance_valid(touch): touch.hide()
 	_refresh()
 
 func _stone_collected() -> void:
@@ -142,16 +155,19 @@ func _stone_collected() -> void:
 	_refresh()
 
 func _challenge_completed(success: bool) -> void:
+	duel.end()
+	if is_instance_valid(touch): touch.show()
 	if step != 3 or complete: return
 	if success:
 		step = 4
 		complete = true
-		goliath.defeat()
 	else:
 		retry = true
 	_refresh()
 
 func _challenge_cancelled() -> void:
+	duel.end()
+	if is_instance_valid(touch): touch.show()
 	if step == 3:
 		retry = true
 		_refresh()
@@ -162,7 +178,7 @@ func _refresh() -> void:
 	guide.interaction_enabled = step == 3 and not challenge.active
 	for stone in stones:
 		stone.enabled = step == 2 and not stone.taken
-	marker.visible = not complete
+	marker.visible = not complete and not challenge.active
 	match step:
 		0:
 			marker.global_position = brother.global_position
@@ -181,8 +197,11 @@ func _refresh() -> void:
 			objective.text = "Chapitre 5 · %s — cinq pierres prêtes" % ("Réessaie le défi" if retry else "Rejoins le soldat")
 		4:
 			objective.text = "David a vaincu Goliath ! · Confiance en Dieu · 1 Samuel 17:45–50 · Pause → Menu"
-			if get_tree().current_scene == self and not Progress.new(checkpoint_path,progress_path).mark_five_complete():
-				objective.text = "Chapitre terminé · Sauvegarde impossible, réessaie."
+			if get_tree().current_scene == self:
+				if Progress.new(checkpoint_path,progress_path).mark_five_complete():
+					_show_final_transition.call_deferred()
+				else:
+					objective.text = "Chapitre terminé · Sauvegarde impossible, réessaie."
 
 func _physics_process(delta: float) -> void:
 	camera.update_follow(delta)
@@ -202,3 +221,6 @@ func return_to_main_menu() -> bool:
 	if challenge.active: challenge.cancel()
 	get_tree().paused = false
 	return get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn") == OK
+
+func _show_final_transition() -> void:
+	Transition.present(self, 5, "", false)

@@ -138,3 +138,11 @@ illustrées par David. Le carnet propose six réflexions et applications
 facultatives, et le premier chapitre accueille un voyageur à qui partager
 du pain sans récompense chiffrée. Voir [préversion Sprint 18](docs/SPRINT18_PREVIEW.md).
 Branche empilée `preview/sprint-18-heart`, exports de validation uniquement.
+
+
+### Sprint 19 — Réussites de chapitre et duel d’Éla
+Cartes de transition animées avec accès au chapitre suivant après sauvegarde,
+bruitages de pas moins intrusifs et duel arcade avec mise en scène non graphique.
+Voir [préversion Sprint 19](docs/SPRINT19_PREVIEW.md). La branche
+`preview/sprint-19-gameplay` prépare Windows, Web et captures sans publication
+automatique. Validation humaine obligatoire.

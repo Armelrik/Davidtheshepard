@@ -4,6 +4,7 @@ const Geometry = preload("res://scripts/world/geometry.gd")
 const ObjectiveMarker := preload("res://scripts/world/objective_marker.gd")
 const Interaction = preload("res://scripts/player/interaction.gd")
 const ChapterPresentation := preload("res://scripts/core/chapter_presentation.gd")
+const Transition := preload("res://scripts/ui/chapter_transition.gd")
 const Controls = preload("res://scripts/core/controls.gd")
 const State = preload("res://scripts/core/chapter_state.gd")
 const SaveService = preload("res://scripts/core/save_service.gd")
@@ -185,8 +186,10 @@ func _save_progress(_previous: int, next: int) -> void:
 	for animal in sheep:
 		if animal.following:
 			ids.append(animal.sheep_id)
-	_save_service.save_checkpoint(next, ids, checkpoint_settings)
+	var saved := _save_service.save_checkpoint(next, ids, checkpoint_settings)
 	_show_checkpoint_message(_save_service.last_message)
+	if saved and next == State.Stage.COMPLETE:
+		_show_transition.call_deferred(1, "res://scenes/world/chapter_two.tscn", true)
 
 func _show_checkpoint_message(message: String) -> void:
 	checkpoint_message = message
@@ -306,3 +309,6 @@ func return_to_main_menu() -> bool:
 	if get_tree().current_scene != self: return false
 	get_tree().paused = false
 	return get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn") == OK
+
+func _show_transition(chapter_number: int, next_scene_path: String, can_continue: bool) -> void:
+	Transition.present(self, chapter_number, next_scene_path, can_continue)

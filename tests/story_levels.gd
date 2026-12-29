@@ -63,8 +63,15 @@ func run() -> void:
 	interact(two,1)
 	interact(two,2)
 	check(two.complete and progress.unlocked(3), "Complete chapter two unlocks three")
+	await process_frame
+	await process_frame
+	var card_two := two.get_node_or_null("ChapterTransition")
+	check(is_instance_valid(card_two) and paused, "Chapter two opens completion modal")
+	if is_instance_valid(card_two):
+		check(card_two.can_continue and card_two.next_scene_path.ends_with("chapter_three.tscn"), "Chapter two offers next chapter")
 	current_scene = null
 	two.free()
+	check(not paused, "Removing completion card releases pause")
 	var three := Three.instantiate()
 	three.checkpoint_path = save_path
 	three.progress_path = levels_path
@@ -78,8 +85,15 @@ func run() -> void:
 	interact(three,2)
 	check(three.complete and not three.carrying and not three.bag.visible, "Delivery")
 	check(progress.unlocked(3) and progress.unlocked(4), "Save preserved and chapter four unlocked")
+	await process_frame
+	await process_frame
+	var card_three := three.get_node_or_null("ChapterTransition")
+	check(is_instance_valid(card_three) and paused, "Chapter three opens completion modal")
+	if is_instance_valid(card_three):
+		check(card_three.can_continue and card_three.next_scene_path.ends_with("chapter_four.tscn"), "Chapter three offers next chapter")
 	current_scene = null
 	three.free()
+	check(not paused, "Chapter three disposal releases pause")
 	menu = Menu.instantiate()
 	menu.checkpoint_path = save_path
 	menu.progress_path = levels_path

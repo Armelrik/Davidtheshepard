@@ -82,6 +82,35 @@ func _build_costume() -> void:
 		Geometry.box(_model,Vector3(float(side)*0.35,3.67,0.06),Vector3(0.12,0.39,0.48),BRONZE)
 	Geometry.sph(_model,Vector3(0,4.18,-0.07),Vector3(0.21,0.35,0.67),CLOTH)
 
+## Cinematic preview of the authored fall; no physics bodies or damage.
+## Only the final pose sets defeated and publishes the final label.
+func animate_defeat(progress: float) -> void:
+	if defeated or not is_instance_valid(_model):
+		return
+	var t := clampf(progress, 0.0, 1.0)
+	if t >= 1.0:
+		defeat()
+		return
+	var stagger := smoothstep(0.0, 0.25, t)
+	var collapse := smoothstep(0.25, 0.88, t)
+	_model.rotation.z = lerpf(-0.15 * stagger, -PI * 0.5, collapse)
+	_model.rotation.x = -sin(t * PI) * 0.10
+	_model.position = Vector3(-1.5 * collapse, 1.32 * collapse, -0.26 * sin(t * PI))
+	_label.position.y = lerpf(4.65, 2.65, collapse)
+
+func react_miss(progress: float) -> void:
+	if defeated or not is_instance_valid(_model):
+		return
+	var sway := sin(clampf(progress, 0.0, 1.0) * PI)
+	_model.rotation.y = 0.10 * sway
+	_model.position.x = -0.10 * sway
+
+func reset_reaction() -> void:
+	if defeated or not is_instance_valid(_model):
+		return
+	_model.transform = Transform3D.IDENTITY
+	_label.position = Vector3(0, 4.65, 0)
+
 func defeat() -> void:
 	if defeated:
 		return
@@ -91,7 +120,7 @@ func defeat() -> void:
 
 func _apply_defeat() -> void:
 	# A non-graphic, resting silhouette; no wounds, gore or death effects.
-	_model.rotation.z = -PI * 0.5
+	_model.rotation = Vector3(0, 0, -PI * 0.5)
 	_model.position = Vector3(-1.5,1.32,0)
 	_label.position = Vector3(0.75,2.65,0)
 	_label.text = "Goliath · vaincu"

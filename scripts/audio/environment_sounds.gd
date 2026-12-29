@@ -5,6 +5,7 @@ extends RefCounted
 const MIX_RATE := 22050
 const WIND_SECONDS := 5.0
 const STEP_SECONDS := 0.18
+const STEP_KINDS := [&"step", &"step_2", &"step_3", &"step_4"]
 const INTERACTION_SECONDS := 0.16
 const BLEAT_SECONDS := 0.48
 const WIND_CROSSFADE_SECONDS := 0.20
@@ -19,9 +20,9 @@ static func stream(kind: StringName) -> AudioStreamWAV:
 		&"wind":
 			samples = _wind()
 			peak = 0.32
-		&"step":
-			samples = _transient(STEP_SECONDS, 39267, false)
-			peak = 0.55
+		&"step", &"step_2", &"step_3", &"step_4":
+			samples = _sandal_step(STEP_KINDS.find(kind))
+			peak = 0.42
 		&"interaction":
 			samples = _transient(INTERACTION_SECONDS, 7026, true)
 			peak = 0.45
@@ -40,6 +41,34 @@ static func stream(kind: StringName) -> AudioStreamWAV:
 	sound.data = _encode(samples, peak)
 	_cache[kind] = sound
 	return sound
+
+static func step_stream(variant: int) -> AudioStreamWAV:
+	return stream(STEP_KINDS[posmod(variant, STEP_KINDS.size())])
+
+static func _sandal_step(variant: int) -> PackedFloat32Array:
+	# A soft sandal sole compressing dry earth, followed by a short dusty
+	# scuff. Broad filtered noise rather than a resonant/pitched impact.
+	# Distinct seeds and contact offsets avoid the same repetitive click.
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 39267 + variant * 9817
+	var samples := PackedFloat32Array()
+	samples.resize(roundi(STEP_SECONDS * MIX_RATE))
+	var low := 0.0
+	var mid := 0.0
+	var dust := 0.0
+	var toe_delay := 0.042 + float(variant) * 0.004
+	for i in samples.size():
+		var t := float(i) / float(MIX_RATE)
+		var noise := rng.randf_range(-1.0, 1.0)
+		low += 0.045 * (noise - low)
+		mid += 0.17 * (noise - mid)
+		dust += 0.24 * (rng.randf_range(-1.0, 1.0) - dust)
+		var sole := smoothstep(0.0, 0.015, t) * exp(-t * 29.0)
+		var scuff := smoothstep(toe_delay, toe_delay + 0.015, t) * exp(-maxf(t - toe_delay, 0.0) * 29.0)
+		var release := 1.0 - smoothstep(STEP_SECONDS - 0.045, STEP_SECONDS, t)
+		samples[i] = release * (sole * (0.82 * low + 0.18 * mid) + scuff * (0.18 * (mid - low) + 0.09 * dust))
+	samples[samples.size() - 1] = 0.0
+	return samples
 
 static func _encode(samples: PackedFloat32Array, peak: float) -> PackedByteArray:
 	var measured := 0.0

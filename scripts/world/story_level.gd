@@ -1,6 +1,7 @@
 extends Node3D
 ## Short authored chapters using the same controller, map and interaction router.
 const ChapterPresentation := preload("res://scripts/core/chapter_presentation.gd")
+const Transition := preload("res://scripts/ui/chapter_transition.gd")
 const Controls := preload("res://scripts/core/controls.gd")
 const Player := preload("res://scenes/player/player.tscn")
 const CameraController := preload("res://scripts/player/camera_controller.gd")
@@ -168,10 +169,15 @@ func _refresh() -> void:
 		objective.text = "Chapitre %d · %d/%d — %s" % [level,step + 1,targets.size(),objectives[step]]
 	else:
 		var message := "Mission accomplie ! · Pause → Menu principal"
-		if level == 2 and get_tree().current_scene == self:
-			message = "Chapitre 3 débloqué ! · Humilité devant Dieu · Pause → Menu principal" if Progress.new(checkpoint_path,progress_path).mark_two_complete() else "Sauvegarde impossible · réessaie ce chapitre."
-		if level == 3 and get_tree().current_scene == self:
-			message = "Chapitre 4 débloqué ! · Servir avec bonté · Pause → Menu principal" if Progress.new(checkpoint_path,progress_path).mark_three_complete() else "Sauvegarde impossible · réessaie ce chapitre."
+		if get_tree().current_scene == self:
+			var progress := Progress.new(checkpoint_path, progress_path)
+			var saved := progress.mark_two_complete() if level == 2 else progress.mark_three_complete()
+			if saved:
+				message = "Chapitre %d débloqué ! · Pause → Menu principal" % (level + 1)
+				var next_path := "res://scenes/world/chapter_three.tscn" if level == 2 else "res://scenes/world/chapter_four.tscn"
+				_show_transition.call_deferred(level, next_path, true)
+			else:
+				message = "Sauvegarde impossible · réessaie ce chapitre."
 		objective.text = message
 
 func _physics_process(delta: float) -> void:
@@ -190,3 +196,6 @@ func return_to_main_menu() -> bool:
 	if get_tree().current_scene != self: return false
 	get_tree().paused = false
 	return get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn") == OK
+
+func _show_transition(chapter_number: int, next_scene_path: String, can_continue: bool) -> void:
+	Transition.present(self, chapter_number, next_scene_path, can_continue)

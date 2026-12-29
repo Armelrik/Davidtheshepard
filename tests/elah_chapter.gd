@@ -23,6 +23,13 @@ func finish_dialogue(game: Node3D) -> void:
 		if not game.presenter.is_active(): break
 		game.presenter.advance()
 
+func wait_throw(game: Node3D) -> void:
+	for frame in range(300):
+		if not game.challenge.playing_throw:
+			return
+		await process_frame
+	check(false, "Cinematic must finish within five simulated seconds")
+
 func run() -> void:
 	var save := Save.new(CHECKPOINT)
 	var progress := Progress.new(CHECKPOINT, LEVELS)
@@ -63,23 +70,48 @@ func run() -> void:
 	interact(game,game.guide)
 	finish_dialogue(game)
 	check(game.challenge.active and paused, "Challenge pauses movement")
+	check(game.duel._shot_camera.current and not game.camera.current, "Duel frames both characters with an independent camera")
+	check(is_instance_valid(game.duel._skeleton) or is_instance_valid(game.duel._fallback_arm), "A poseable arm is available for the gesture")
 	game.challenge.cancel()
 	check(not paused and game.step == 3 and game.stone_count == 5 and not game.complete, "Cancel retry")
+	check(game.camera.current and not game.duel._shot_camera.current, "Cancel restores exploration camera")
 	interact(game,game.guide)
 	finish_dialogue(game)
 	for i in range(3):
 		game.challenge.phase = 0.0
-		game.challenge.attempt()
+		check(game.challenge.attempt(), "Miss accepted")
+		check(game.challenge.playing_throw and game.duel.playing and paused, "Cinematic owns lock")
+		check(not game.challenge.attempt(), "No double throw during cinematic")
+		await wait_throw(game)
+		check(not game.goliath.defeated and not game.complete, "Miss does not defeat Goliath")
 	check(not game.challenge.active and not game.complete and not paused, "Misses allow retry")
+	check(game.camera.current and game.stone_count == 5, "Three misses restore camera and preserve collected stones")
 	interact(game,game.guide)
 	finish_dialogue(game)
 	game.challenge.phase = 0.5
-	game.challenge.attempt()
-	check(game.complete and game.goliath.defeated and not paused, "Symbolic defeat")
+	check(game.challenge.attempt(), "Good strength accepted")
+	check(game.challenge.playing_throw and game.duel.playing and not game.complete and not game.goliath.defeated, "Victory waits for authored animation")
+	check(not progress.chapter_five_complete(), "Save not advanced at throw selection")
+	var observed_flight := false
+	var observed_fall := false
+	for frame in range(300):
+		if not game.challenge.playing_throw: break
+		await process_frame
+		observed_flight = observed_flight or game.duel.visible_flight
+		observed_fall = observed_fall or (absf(game.goliath.get_node("Warrior").rotation.z) > 0.1 and not game.goliath.defeated)
+	check(observed_flight and observed_fall, "3D stone flight and intermediate fall displayed")
+	check(game.complete and game.goliath.defeated, "Symbolic defeat")
 	check(progress.chapter_five_complete(), "Completion persisted")
 	check(progress.mark_four_complete() and progress.chapter_five_complete(), "Replay preserves completion")
+	await process_frame
+	await process_frame
+	var card := game.get_node_or_null("ChapterTransition")
+	check(is_instance_valid(card) and paused, "Final achievement appears after fall and save")
+	if is_instance_valid(card):
+		check(not card.can_continue and not card.next_button.visible, "Final card does not invent chapter six")
 	current_scene = null
 	game.free()
+	check(not paused, "Final card releases pause on disposal")
 	check(progress.clear() and not progress.unlocked(5), "Reset")
 	save.clear()
 	print("ELAH CHAPTER: ",checks," checks, ",failures," failures")
