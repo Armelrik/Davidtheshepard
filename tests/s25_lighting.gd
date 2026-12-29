@@ -52,13 +52,13 @@ func run() -> void:
 		check(sun.light_energy + env.ambient_light_energy <= 0.90 and sun.light_specular <= 0.4 and env.reflected_light_source == Environment.REFLECTION_SOURCE_DISABLED, "Direct/ambient/specular highlight budget reduced")
 		check(sun.rotation_degrees.is_equal_approx(fixture[2]) and is_equal_approx(sun.directional_shadow_max_distance,fixture[3]), "Sun orientation and shadow range preserved")
 		check(sun.shadow_enabled and sun.shadow_opacity >= 0.8 and sun.shadow_opacity <= 0.9, "Contact depth retained with softer shadow contrast")
-		check(env.background_mode == Environment.BG_SKY and env.sky != null and env.sky.radiance_size == Sky.RADIANCE_SIZE_64, "Background sky retained with small radiance resource")
+		check(env.background_mode == Environment.BG_SKY and env.sky != null and env.sky.radiance_size == Sky.RADIANCE_SIZE_256, "Background sky retains existing radiance allocation")
 		var atmosphere := env.sky.sky_material as ProceduralSkyMaterial
 		check(atmosphere != null and atmosphere.sky_top_color.b >= atmosphere.sky_top_color.r and atmosphere.sky_horizon_color.b >= atmosphere.sky_horizon_color.r, "Natural sky palette remains blue/neutral")
 		if i == 3:
 			check(sun.light_energy <= 0.35 and env.ambient_light_energy > sun.light_energy, "Psalm garden intentionally contemplative, no dramatic light gimmick")
 		if previous != null:
-			check(previous != env and previous.ambient_light_color.is_equal_approx(previous_color) and is_equal_approx(previous.ambient_light_energy,previous_energy), "Scene-local environment copies keep earlier stage unchanged")
+			check(previous != env and previous.ambient_light_color.is_equal_approx(previous_color) and is_equal_approx(previous.ambient_light_energy,previous_energy), "Scene-local environments keep earlier stage unchanged")
 		previous = env
 		previous_color = env.ambient_light_color
 		previous_energy = env.ambient_light_energy

@@ -34,9 +34,11 @@ func _ready() -> void:
 	_apply(world, sun, profile)
 
 func _apply(world: WorldEnvironment, sun: DirectionalLight3D, profile: Array) -> void:
-	# Resource copies make replay/scene instances independent. No external
-	# asset or material albedo is changed by this light pass.
-	var environment := world.environment.duplicate() as Environment
+	# Every late-map _ready constructs a fresh Environment and Sky, so
+	# modify those scene-local resources in place. Replacing an already
+	# registered Sky can leak its preallocated cubemap on Compatibility.
+	# There are no external/authored resources to mutate here.
+	var environment := world.environment
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	environment.ambient_light_color = profile[2]
 	environment.ambient_light_energy = profile[0]
@@ -45,16 +47,12 @@ func _apply(world: WorldEnvironment, sun: DirectionalLight3D, profile: Array) ->
 	# visible as background with the original map's horizon and ground shapes.
 	environment.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
 	if environment.sky != null:
-		var sky := environment.sky.duplicate() as Sky
+		var sky := environment.sky
 		if sky.sky_material is ProceduralSkyMaterial:
-			var atmosphere := sky.sky_material.duplicate() as ProceduralSkyMaterial
+			var atmosphere := sky.sky_material as ProceduralSkyMaterial
 			atmosphere.sky_top_color = profile[4]
 			atmosphere.sky_horizon_color = profile[5]
 			atmosphere.ground_horizon_color = profile[5]
-			sky.sky_material = atmosphere
-		sky.radiance_size = Sky.RADIANCE_SIZE_64
-		environment.sky = sky
-	world.environment = environment
 	# Preserve orientation, extent and splits of the original map's one
 	# shadow-casting key. A lower key/ambient ratio softens harsh contrast
 	# without expensive local lights or effects.
