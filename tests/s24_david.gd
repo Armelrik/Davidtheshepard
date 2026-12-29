@@ -94,10 +94,26 @@ func run() -> void:
 		var belt := first_detail(player, "LifeStageBeltAttachment") as BoneAttachment3D
 		check(circlet != null and belt != null and circlet.bone_name == "Head" and belt.bone_name == "spine_01", "Stage %d royal details are attached to correct bones" % player.life_stage)
 		if circlet != null:
-			var before := circlet.transform
-			player.visual.update_pose(0.25, 4.0, player.speed)
+			# The driver's manually advanced animation and Skeleton3D's deferred
+			# update can land on different frames in CI. Isolate the actor, let
+			# the attachment settle, then drive actual walk animation over
+			# several poses and verify both motion and bone alignment.
+			player.set_physics_process(false)
+			var skeleton := circlet.get_parent() as Skeleton3D
+			var index := skeleton.find_bone("Head")
 			await process_frame
-			check(not before.is_equal_approx(circlet.transform), "Circlet follows animated head")
+			await process_frame
+			var before := circlet.transform
+			var moved := false
+			var aligned := true
+			for i in 5:
+				player.visual.update_pose(0.17, 4.0, player.speed)
+				await process_frame
+				await process_frame
+				moved = moved or not before.is_equal_approx(circlet.transform)
+				aligned = aligned and circlet.transform.is_equal_approx(skeleton.get_bone_global_pose(index))
+			check(moved and aligned, "Circlet follows animated head")
+			player.set_physics_process(true)
 	await frames(12)
 	var before_pos := elder.global_position
 	Input.action_press("move_forward")
