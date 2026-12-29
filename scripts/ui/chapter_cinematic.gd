@@ -15,6 +15,9 @@ const SHOTS := {
 	7: ["Le refuge", Vector3(14, 17, 25), Vector3(9, 15, 23), Vector3(0, 1, -7), Vector3(0, 1, -7)],
 	8: ["La cour du roi", Vector3(-18, 19, 22), Vector3(0, 22, 27), Vector3(0, 0, -6), Vector3(0, 0, -3)],
 	9: ["La cour d’accueil", Vector3(9, 12, 15), Vector3(0, 11, 8), Vector3(0, 0, -5), Vector3(0, 0, -9)],
+	10: ["La cour de Nathan", Vector3(13,14,18), Vector3(8,12,16), Vector3(0,0.8,-2), Vector3(0,0.8,-2)],
+	11: ["Le jardin", Vector3(12,13,16), Vector3(0,18,18), Vector3(0,0,-3), Vector3(0,0,-4)],
+	12: ["La cour de transmission", Vector3(-15,14,20), Vector3(0,11,15), Vector3(0,1,-2), Vector3(0,1,-3)],
 }
 
 var chapter: Node3D

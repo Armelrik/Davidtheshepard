@@ -68,3 +68,8 @@ Les références néotestamentaires ne sont pas mises dans la bouche de David.
 ### Sprint 22 — Le règne et la bonté (préversion)
 8. **David devient roi** : reconnaître la responsabilité, entendre les besoins et organiser des ressources limitées pour servir concrètement les habitants. 2 Samuel 5:1–5 ; les tâches de gestion constituent une adaptation pédagogique.
 9. **La bonté envers Mephibosheth** : accueillir et honorer le fils de Jonathan, préparer sa place à table. 2 Samuel 9 ; l'hospitalité interactive est une adaptation respectueuse de sa dignité. Le parcours se termine par une réflexion, sans score religieux.
+
+### Sprint 23 — Vérité, grâce et transmission (préversion)
+10. **Nathan et David** : écouter la parabole, examiner les scènes symboliques, reconnaître la faute et ses conséquences. L'abus de pouvoir est rapporté, jamais incarné en gameplay ; le choix de dialogue permet de réfléchir, sans score religieux.
+11. **Un cœur renouvelé** : jardin contemplatif, haltes de réflexion tirées du Psaume 51 et geste de soin distinct. Aucun rituel ni action ne déverrouille le pardon divin ; le chapitre suit une progression ludique, non spirituelle.
+12. **David transmet à Salomon** : préparation de matériaux et transmission d'un plan pour illustrer l'héritage et la responsabilité. David ne construit pas le temple ; les activités sont une adaptation de 1 Chroniques 28–29.

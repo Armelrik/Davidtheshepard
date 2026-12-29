@@ -105,3 +105,10 @@ complétées uniquement en mémoire jusqu'à une réussite validée. Les drapeau
 sont strictement séquentiels. Les deux nouvelles scènes conservent le routeur
 d'interaction, les dialogues, la pause et la présentation commune ; leur
 inventaire et leurs tâches restent liés à la session.
+
+### Sprint 23 — Douze chapitres
+Progression v6 : onze drapeaux strictement séquentiels, lire v1–v5 sans écriture
+au chargement et migrer lors d'une réussite. Les scénarios 10–12 composent les
+systèmes existants (présentateur, interaction, caméra, pause, transition).
+La carte serpente en deux rangées de six ; les cartes d'ouverture et de
+transition restent des projections de l'état, sans autorité de sauvegarde.

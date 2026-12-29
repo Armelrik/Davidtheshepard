@@ -15,6 +15,9 @@ const CHAPTERS := {
 	7: ["David épargne Saül", "1 Samuel 24 · Plus tard (adaptation pédagogique)"],
 	8: ["David devient roi", "2 Samuel 5:1–5 · Des années plus tard (adaptation)"],
 	9: ["L’accueil de Mephibosheth", "2 Samuel 9 · Adaptation pédagogique"],
+	10: ["Nathan et David", "2 Samuel 11–12 · Adaptation familiale"],
+	11: ["Un cœur renouvelé", "Psaume 51 · Méditation pédagogique"],
+	12: ["David transmet à Salomon", "1 Chroniques 28–29 · Des années plus tard"],
 }
 
 # Pedagogical reflections for the player, never presented as dialogue or verses.
@@ -28,6 +31,9 @@ const REFLECTIONS := {
 	7: ["Miséricorde", "Dieu est miséricordieux. Choisis la paix plutôt que la vengeance."],
 	8: ["Responsabilité", "Dieu prend soin de son peuple. Mets ta responsabilité au service des autres."],
 	9: ["Bonté", "Dieu est bon et fidèle. Garde ta parole et accueille chacun avec dignité."],
+	10: ["Vérité", "Dieu est juste. Reconnaître nos fautes est important, même quand cela coûte."],
+	11: ["Grâce", "Dieu est miséricordieux. Sa grâce ne s’achète pas par nos actions."],
+	12: ["Transmission", "Dieu reste fidèle. Encourage ceux qui te succèdent à marcher avec lui."],
 }
 
 var root: Control

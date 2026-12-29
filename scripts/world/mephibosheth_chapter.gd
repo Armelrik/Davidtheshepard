@@ -206,7 +206,7 @@ func _refresh() -> void:
 			objective.text = "Chapitre terminé · La bonté et la fidélité · 2 Samuel 9"
 
 func _show_final_transition() -> void:
-	Transition.present(self,9,"",false)
+	Transition.present(self,9,"res://scenes/world/chapter_ten.tscn",true)
 
 func _physics_process(delta: float) -> void:
 	camera.update_follow(delta)

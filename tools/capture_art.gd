@@ -251,6 +251,13 @@ func _capture() -> void:
 			menu.refresh_checkpoint()
 			await create_timer(0.8, true).timeout
 			await _capture_frame("57_carte_neuf_chapitres")
+			if capture_levels.mark_nine_complete() and capture_levels.mark_ten_complete() and capture_levels.mark_eleven_complete():
+				menu.refresh_checkpoint()
+				await create_timer(0.8, true).timeout
+				await _capture_frame("66_carte_douze_chapitres")
+			else:
+				push_error("Cannot seed legacy journey fixture")
+				_capture_failed = true
 		else:
 			push_error("Cannot seed kingdom journey fixture")
 			_capture_failed = true
@@ -451,6 +458,117 @@ func _capture() -> void:
 		push_error("Cannot open welcome fixture")
 		_capture_failed = true
 	royal_guest.free()
+	paused = false
+	var truth_scene := preload("res://scenes/world/chapter_ten.tscn").instantiate()
+	root.add_child(truth_scene)
+	await physics_frame
+	_camera = truth_scene.camera
+	truth_scene.set_physics_process(false)
+	await _view("60_cour_nathan", Vector3(13,14,18), Vector3(0,0.8,-2), 55.0)
+	truth_scene.player.global_position = truth_scene.nathan.global_position + Vector3(0,0.1,1)
+	if truth_scene.nathan.interact(truth_scene.player):
+		while truth_scene.presenter.is_active(): truth_scene.presenter.advance()
+		var parable_panel: Node3D = truth_scene.panels[0]
+		truth_scene.player.global_position = parable_panel.global_position + Vector3(0,0.1,1.5)
+		_camera.global_position = parable_panel.global_position + Vector3(5,4,7)
+		_camera.look_at(parable_panel.global_position + Vector3.UP)
+		if parable_panel.interact(truth_scene.player):
+			await create_timer(0.5, true).timeout
+			await _capture_frame("61_parabole")
+			while truth_scene.presenter.is_active(): truth_scene.presenter.advance()
+			var truth_ok := true
+			for i in range(1,3):
+				var exhibit: Node3D = truth_scene.panels[i]
+				truth_scene.player.global_position = exhibit.global_position + Vector3(0,0.1,1.5)
+				if not exhibit.interact(truth_scene.player):
+					truth_ok = false
+					break
+				while truth_scene.presenter.is_active(): truth_scene.presenter.advance()
+			truth_scene.player.global_position = truth_scene.nathan.global_position + Vector3(0,0.1,1.5)
+			if truth_ok and truth_scene.nathan.interact(truth_scene.player):
+				while truth_scene.presenter.is_active(): truth_scene.presenter.advance()
+				await _view("67_choix_verite", Vector3(0,9,-3), Vector3(0,0.7,-12), 55.0)
+			else:
+				push_error("Cannot show truth choice")
+				_capture_failed = true
+		else:
+			push_error("Cannot show parable fixture")
+			_capture_failed = true
+	else:
+		push_error("Cannot open Nathan fixture")
+		_capture_failed = true
+	truth_scene.free()
+	paused = false
+	var psalm_scene := preload("res://scenes/world/chapter_eleven.tscn").instantiate()
+	root.add_child(psalm_scene)
+	await physics_frame
+	_camera = psalm_scene.camera
+	psalm_scene.set_physics_process(false)
+	await _view("62_jardin_psaume", Vector3(12,13,16), Vector3(0,0,-3), 55.0)
+	var reflection_station: Node3D = psalm_scene.stations[0]
+	psalm_scene.player.global_position = reflection_station.global_position + Vector3(0,0.1,1.5)
+	_camera.global_position = reflection_station.global_position + Vector3(5,4,7)
+	_camera.look_at(reflection_station.global_position + Vector3.UP)
+	if reflection_station.interact(psalm_scene.player):
+		await create_timer(0.5, true).timeout
+		await _capture_frame("63_meditation")
+		while psalm_scene.presenter.is_active(): psalm_scene.presenter.advance()
+		var psalm_ok := true
+		for i in range(1,3):
+			var halt: Node3D = psalm_scene.stations[i]
+			psalm_scene.player.global_position = halt.global_position + Vector3(0,0.1,1)
+			if not halt.interact(psalm_scene.player):
+				psalm_ok = false
+				break
+			while psalm_scene.presenter.is_active(): psalm_scene.presenter.advance()
+		if psalm_ok:
+			for target in [psalm_scene.water_target,psalm_scene.plant_target]:
+				psalm_scene.player.global_position = target.global_position + Vector3(0,0.1,1)
+				if not target.interact(psalm_scene.player):
+					psalm_ok = false
+					break
+		if psalm_ok and psalm_scene.garden.watered:
+			await _view("68_olivier_arrose", Vector3(12,5,-2), Vector3(7,0.5,-9), 50.0)
+		else:
+			push_error("Cannot show watered olive tree")
+			_capture_failed = true
+	else:
+		push_error("Cannot open meditation fixture")
+		_capture_failed = true
+	psalm_scene.free()
+	paused = false
+	var legacy_scene := preload("res://scenes/world/chapter_twelve.tscn").instantiate()
+	root.add_child(legacy_scene)
+	await physics_frame
+	_camera = legacy_scene.camera
+	legacy_scene.set_physics_process(false)
+	await _view("64_atelier_salomon", Vector3(-15,14,20), Vector3(0,1,-2), 55.0)
+	legacy_scene.player.global_position = legacy_scene.solomon.global_position + Vector3(0,0.1,1.5)
+	_camera.global_position = legacy_scene.solomon.global_position + Vector3(5,4,7)
+	_camera.look_at(legacy_scene.solomon.global_position + Vector3.UP)
+	if legacy_scene.solomon.interact(legacy_scene.player):
+		await create_timer(0.5, true).timeout
+		await _capture_frame("65_transmission")
+		while legacy_scene.presenter.is_active(): legacy_scene.presenter.advance()
+		var legacy_ok := true
+		for material in legacy_scene.material_targets:
+			legacy_scene.player.global_position = material.global_position + Vector3(0,0.1,1.8)
+			if not material.interact(legacy_scene.player):
+				legacy_ok = false
+				break
+			legacy_scene.player.global_position = legacy_scene.depot.global_position + Vector3(0,0.1,1.8)
+			if not legacy_scene.depot.interact(legacy_scene.player):
+				legacy_ok = false
+				break
+		if legacy_ok and legacy_scene.delivered == [true,true,true]:
+			await _view("69_preparation_temple", Vector3(7,6,6), Vector3(0,0.8,-3), 50.0)
+		else:
+			push_error("Cannot show preparation")
+			_capture_failed = true
+	else:
+		push_error("Cannot open Solomon fixture")
+		_capture_failed = true
+	legacy_scene.free()
 	paused = false
 	quit(1 if _capture_failed else 0)
 
