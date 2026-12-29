@@ -1,5 +1,5 @@
 # David le Berger — Melrik Studio
-**Préversion 0.2.0 · cinq chapitres · 3D originale · Godot 4.8 · GDScript**
+**Préversion 0.2.0 · sept chapitres · 3D originale · Godot 4.8 · GDScript**
 
 Un jeu d'aventure biblique familial : apprendre la fidélité à travers le soin d'un troupeau. Le premier chapitre est une fiction pédagogique inspirée de 1 Samuel 16–17 ; il ne prétend pas reconstituer des événements bibliques précis.
 
@@ -153,3 +153,10 @@ réactions des personnages et tableau final du duel. Voir
 [préversion Sprint 20](docs/SPRINT20_PREVIEW.md). La branche empilée
 `preview/sprint-20-journey` exporte Windows, Web et captures sans publication
 automatique. Validation humaine des Sprints 19 et 20 requise.
+
+### Sprint 21 — Un cœur selon Dieu
+Deux chapitres supplémentaires : l'amitié avec Jonathan et David épargne Saül.
+Progression à sept chapitres, migration des sauvegardes de progression
+historiques vers v4 à la prochaine réussite. Voir [préversion Sprint 21](docs/SPRINT21_PREVIEW.md).
+La branche empilée `preview/sprint-21-character` prépare Windows, Web et captures,
+sans publication automatique.

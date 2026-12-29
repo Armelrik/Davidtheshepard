@@ -1,13 +1,16 @@
 extends VBoxContainer
 ## Menu-only journey selector. Button callbacks and saved-level authority stay in MainMenu.
 
-const TITLES := ["Le troupeau", "L’appel de David", "Les provisions", "Auprès de Saül", "David et Goliath"]
+const CHAPTER_COUNT := 7
+const TITLES := ["Le troupeau", "L’appel de David", "Les provisions", "Auprès de Saül", "David et Goliath", "L’amitié avec Jonathan", "David épargne Saül"]
 const THEMES := [
 	"Fidélité · Prendre soin de chacun.",
 	"Humilité · Accueillir un appel sans chercher les honneurs.",
 	"Service · Aider avec simplicité.",
 	"Compassion · Mettre son talent au service des autres.",
 	"Courage · Choisir la confiance plutôt que sa seule force.",
+	"Loyauté · Faire grandir une amitié fidèle.",
+	"Miséricorde · Refuser la vengeance et choisir la paix.",
 ]
 
 var trail: Control
@@ -15,11 +18,12 @@ var title_label: Label
 var theme_label: Label
 var buttons: Array[Button] = []
 var status_labels: Array[Label] = []
-var unlocked: Array[bool] = [true, false, false, false, false]
-var completed: Array[bool] = [false, false, false, false, false]
+var unlocked: Array[bool] = [true, false, false, false, false, false, false]
+var completed: Array[bool] = [false, false, false, false, false, false, false]
 var selected := 1
 var _compact := false
 var _short := false
+var _two_rows := false
 var _elapsed := 0.0
 const REVEAL_TIME := 0.72
 
@@ -48,7 +52,7 @@ func _label(font_size: int, color: Color) -> Label:
 	return label
 
 func bind_nodes(nodes: Array[Button]) -> void:
-	if not buttons.is_empty() or nodes.size() != 5:
+	if not buttons.is_empty() or nodes.size() != CHAPTER_COUNT:
 		return
 	buttons = nodes
 	for index in range(buttons.size()):
@@ -65,22 +69,23 @@ func bind_nodes(nodes: Array[Button]) -> void:
 	_update_appearance()
 	_layout_trail()
 
-func set_layout(compact: bool, short: bool) -> void:
+func set_layout(compact: bool, short: bool, narrow: bool = false) -> void:
 	_compact = compact
 	_short = short
-	trail.custom_minimum_size.y = 65 if short else (81 if compact else 101)
+	_two_rows = narrow and not short
+	trail.custom_minimum_size.y = 164 if _two_rows else (65 if short else (81 if compact else 101))
 	title_label.add_theme_font_size_override("font_size", 17 if short else (20 if compact else 23))
 	theme_label.add_theme_font_size_override("font_size", 12 if short else (14 if compact else 16))
 	_layout_trail()
 
 func set_progress(available: Array[bool], finished: Array[bool]) -> void:
-	if available.size() != 5 or finished.size() != 5:
+	if available.size() != CHAPTER_COUNT or finished.size() != CHAPTER_COUNT:
 		return
 	unlocked = available.duplicate()
 	completed = finished.duplicate()
 	# Show the next playable chapter by default; after the last chapter, show the finale.
 	selected = 1
-	for index in range(5):
+	for index in range(CHAPTER_COUNT):
 		if unlocked[index]:
 			selected = index+1
 			if not completed[index]:
@@ -89,7 +94,7 @@ func set_progress(available: Array[bool], finished: Array[bool]) -> void:
 	_reveal()
 
 func preview(chapter: int) -> void:
-	if chapter < 1 or chapter > 5 or chapter == selected:
+	if chapter < 1 or chapter > CHAPTER_COUNT or chapter == selected:
 		return
 	selected = chapter
 	_update_appearance()
@@ -153,12 +158,18 @@ func _update_appearance() -> void:
 func _node_center(index: int) -> Vector2:
 	var lane_y := 23.0 if _short else (31.0 if _compact else 36.0)
 	var bend := 2.0 if _short else 6.0
-	return Vector2((float(index)+0.5) * trail.size.x / 5.0, lane_y + (bend if index % 2 == 1 else -bend))
+	if _two_rows:
+		# Four nodes on top, then the path turns right and returns along the second row.
+		var column := index if index < 4 else 7-index
+		var row_y := lane_y if index < 4 else lane_y+80.0
+		return Vector2((float(column)+0.5)*trail.size.x/4.0, row_y + (bend if index % 2 == 1 else -bend))
+	return Vector2((float(index)+0.5)*trail.size.x/float(CHAPTER_COUNT), lane_y + (bend if index % 2 == 1 else -bend))
 
 func _layout_trail() -> void:
 	if buttons.is_empty():
 		return
-	var diameter := minf(38.0 if _short else (48.0 if _compact else 56.0), trail.size.x / 5.0 - 8.0)
+	var lane_width := trail.size.x / (4.0 if _two_rows else float(CHAPTER_COUNT))
+	var diameter := minf(38.0 if _short else (48.0 if _compact else 56.0), lane_width - 8.0)
 	diameter = maxf(24, diameter)
 	for index in range(buttons.size()):
 		var center := _node_center(index)
@@ -168,15 +179,15 @@ func _layout_trail() -> void:
 		button.position = center - Vector2.ONE * diameter * 0.5
 		button.add_theme_font_size_override("font_size", 17 if _short else 20)
 		var label := status_labels[index]
-		label.add_theme_font_size_override("font_size", 10 if _short else 12)
-		label.size = Vector2(trail.size.x / 5.0, 15)
+		label.add_theme_font_size_override("font_size", 10 if _short or lane_width < 48.0 else 12)
+		label.size = Vector2(lane_width, 15)
 		label.position = Vector2(center.x - label.size.x * 0.5, center.y + diameter*0.5 + 2.0)
 	trail.queue_redraw()
 
 func _draw_trail() -> void:
 	if buttons.is_empty():
 		return
-	for index in range(4):
+	for index in range(CHAPTER_COUNT-1):
 		var a := _node_center(index)
 		var b := _node_center(index+1)
 		var earned := completed[index] and unlocked[index+1]

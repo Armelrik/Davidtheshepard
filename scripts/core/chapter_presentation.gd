@@ -7,7 +7,7 @@ const EnvironmentAudio := preload("res://scripts/audio/environment_audio.gd")
 static func install(chapter: Node, actor: CharacterBody3D, chapter_number: int) -> bool:
 	if not is_instance_valid(chapter) or not chapter.is_inside_tree() or chapter.get_tree().current_scene != chapter:
 		return false
-	if not is_instance_valid(actor) or actor.get_parent() != chapter or chapter_number < 1 or chapter_number > 5 or chapter.has_node("EnvironmentAudio"):
+	if not is_instance_valid(actor) or actor.get_parent() != chapter or chapter_number < 1 or chapter_number > 7 or chapter.has_node("EnvironmentAudio"):
 		return false
 	var ambience := EnvironmentAudio.new()
 	ambience.name = "EnvironmentAudio"

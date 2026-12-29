@@ -1,7 +1,7 @@
 extends SceneTree
 ## Chapter completion modal: presentation, layout, pause ownership and navigation.
 const Transition := preload("res://scripts/ui/chapter_transition.gd")
-const PATHS := ["res://scenes/world/chapter_two.tscn", "res://scenes/world/chapter_three.tscn", "res://scenes/world/chapter_four.tscn", "res://scenes/world/chapter_five.tscn", ""]
+const PATHS := ["res://scenes/world/chapter_two.tscn", "res://scenes/world/chapter_three.tscn", "res://scenes/world/chapter_four.tscn", "res://scenes/world/chapter_five.tscn", "res://scenes/world/chapter_six.tscn", "res://scenes/world/chapter_seven.tscn", ""]
 var checks := 0
 var failures := 0
 var destinations: Array[String] = []
@@ -30,16 +30,16 @@ func run() -> void:
 	paused = true
 	check(not Transition.present(chapter, 1, PATHS[0], true) and paused, "Refuses to steal existing pause")
 	paused = false
-	for number in range(1, 6):
+	for number in range(1, 8):
 		check(Transition.present(chapter, number, PATHS[number - 1], true), "Present chapter %d" % number)
 		var card := chapter.get_node(Transition.NAME)
 		card.navigation_requested.connect(func(path: String): destinations.append(path))
 		check(paused and card.root_control.visible, "Modal pauses scene")
 		check(not Transition.present(chapter, number, PATHS[number - 1], true), "Presentation deduplication")
-		check(card.progress_label.text == "Chapitre %d sur 5" % number, "Progress is chapters, not faith")
-		check(card._progress_steps.get_child_count() == 5 and card._progress_steps.get_child(number - 1).color == Color("#b5d1a3"), "Progress steps show completion")
+		check(card.progress_label.text == "Chapitre %d sur 7" % number, "Progress is chapters, not faith")
+		check(card._progress_steps.get_child_count() == 7 and card._progress_steps.get_child(number - 1).color == Color("#b5d1a3"), "Progress steps show completion")
 		check("Dieu" in card.reflection_label.text and not ("«" in card.reflection_label.text), "God-centered reflection, no scripture quotation")
-		check(card.next_button.visible == (number < 5) and card.menu_button.visible, "Correct next/menu options")
+		check(card.next_button.visible == (number < 7) and card.menu_button.visible, "Correct next/menu options")
 		check(card._medal.reveal < 1.0, "Medal starts unrevealed")
 		card.stay_button.pressed.emit()
 		check(card.root_control.visible and paused, "Initial press is locked")
@@ -76,7 +76,7 @@ func run() -> void:
 	blocked.queue_free()
 	await process_frame
 	check(not paused, "Destroying owned modal releases pause")
-	check(Transition.present(chapter, 5, "", false), "Final chapter can present")
+	check(Transition.present(chapter, 7, "", false), "Final chapter can present")
 	var final_card := chapter.get_node(Transition.NAME)
 	final_card.navigation_requested.connect(func(path: String): destinations.append(path))
 	final_card._process(1.0)

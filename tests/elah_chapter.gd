@@ -117,7 +117,7 @@ func run() -> void:
 	var card := game.get_node_or_null("ChapterTransition")
 	check(is_instance_valid(card) and paused, "Final achievement appears after fall and save")
 	if is_instance_valid(card):
-		check(not card.can_continue and not card.next_button.visible, "Final card does not invent chapter six")
+		check(card.can_continue and card.next_button.visible and card.next_scene_path.ends_with("chapter_six.tscn"), "Chapter five offers Jonathan after victory")
 	current_scene = null
 	game.free()
 	check(not paused, "Final card releases pause on disposal")
