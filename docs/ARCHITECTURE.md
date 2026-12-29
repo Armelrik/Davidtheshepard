@@ -119,3 +119,17 @@ personnage. Les variantes sont purement visuelles, indépendantes de la
 progression enregistrée ; le retour à un chapitre précédent rétablit son stade
 naturel. Les overrides de matériaux sont locaux à chaque instance. Les
 réactions de dialogue préservent l'autorité du présentateur et de la pause.
+
+### Sprint 25 — Immersion sans changement de gameplay
+- `RoyalLighting` est une présentation cosmétique par scène, appliquée
+  après l'initialisation des cartes des chapitres 8–12. Aucun nouveau
+  projecteur, passage de post-traitement ou dépendance de gameplay.
+- `CourtCraftDetails` regroupe les détails décoratifs déterministes par
+  famille de matériaux via MultiMesh. Les colliders et cibles restent
+  aux cartes et chapitres ; les détails n'ont aucune autorité physique.
+- `DialoguePresenter` conserve ses signaux et la pause modale, mais
+  présente les répliques dans un panneau inférieur redimensionnable.
+  Les balises d'auteur existantes distinguent récit, fiction et réflexion.
+- `ChapterCinematic` conserve le parcours optionnel et restitue la caméra
+  et la pause ; les thèmes existants et la progression temporelle sont
+  présentés sans modifier ni évaluer la foi ou la progression de quête.

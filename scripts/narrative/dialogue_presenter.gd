@@ -18,6 +18,10 @@ var reference_label: Label
 var continue_button: Button
 var close_button: Button
 var root_control: Control
+var mode_label: Label
+var _panel_style: StyleBoxFlat
+var _dock_margin: MarginContainer
+var _rows: VBoxContainer
 
 var current: DialogueData
 var line_index := 0
@@ -35,47 +39,52 @@ func _ready() -> void:
 	root_control.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root_control.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	overlay = ColorRect.new()
-	overlay.color = Color("#102329b8")
+	# Only a gentle veil: the actors and environment remain visible.
+	overlay.color = Color("#10232919")
 	root_control.add_child(overlay)
 	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
-	var center := CenterContainer.new()
-	overlay.add_child(center)
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var shell := MarginContainer.new()
-	center.add_child(shell)
+	# A lower dock rather than a centred modal. Container layout adapts
+	# to the current (possibly wrapped) line, and never needs to know
+	# the character or camera transform.
+	_dock_margin = MarginContainer.new()
+	overlay.add_child(_dock_margin)
+	_dock_margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var dock := VBoxContainer.new()
+	dock.alignment = BoxContainer.ALIGNMENT_END
+	_dock_margin.add_child(dock)
 	panel = PanelContainer.new()
-	shell.add_child(panel)
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#203c3a")
-	style.border_color = Color("#a6c3b9")
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(16)
-	for side in [SIDE_LEFT, SIDE_RIGHT, SIDE_TOP, SIDE_BOTTOM]:
-		style.set_content_margin(side, 20.0)
-	panel.add_theme_stylebox_override("panel", style)
-	var rows := VBoxContainer.new()
-	rows.add_theme_constant_override("separation", 8)
-	panel.add_child(rows)
+	panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	dock.add_child(panel)
+	_panel_style = StyleBoxFlat.new()
+	_panel_style.bg_color = Color("#203c3af7")
+	_panel_style.border_color = Color("#a6c3b9")
+	_panel_style.set_border_width_all(1)
+	_panel_style.set_corner_radius_all(14)
+	panel.add_theme_stylebox_override("panel", _panel_style)
+	_rows = VBoxContainer.new()
+	panel.add_child(_rows)
 	var meta := HBoxContainer.new()
-	rows.add_child(meta)
-	var fiction := _label("DIALOGUE IMAGINÉ · FICTION PÉDAGOGIQUE", 13, Color("#c3d6ce"))
-	fiction.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	meta.add_child(fiction)
+	_rows.add_child(meta)
+	mode_label = _label("DIALOGUE IMAGINÉ · FICTION PÉDAGOGIQUE", 13, Color("#c3d6ce"))
+	mode_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	mode_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	meta.add_child(mode_label)
 	progress_label = _label("", 13, Color("#c3d6ce"))
 	meta.add_child(progress_label)
 	title_label = _label("", 26)
-	rows.add_child(title_label)
+	title_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_rows.add_child(title_label)
 	body_label = _label("", 21)
 	body_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	body_label.custom_minimum_size.y = 68
-	rows.add_child(body_label)
+	body_label.custom_minimum_size.y = 44
+	_rows.add_child(body_label)
 	reference_label = _label("", 14, Color("#c3d6ce"))
 	reference_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	rows.add_child(reference_label)
+	_rows.add_child(reference_label)
 	var buttons := HBoxContainer.new()
 	buttons.add_theme_constant_override("separation", 12)
-	rows.add_child(buttons)
+	_rows.add_child(buttons)
 	close_button = _make_button("Fermer")
 	continue_button = _make_button("Continuer")
 	for button in [close_button, continue_button]:
@@ -114,8 +123,20 @@ func _layout() -> void:
 		return
 	var extent := root_control.size
 	var compact := extent.x < 800 or extent.y < 500
-	panel.custom_minimum_size.x = minf(670.0, maxf(260.0, extent.x - 26.0))
-	title_label.add_theme_font_size_override("font_size", 22 if compact else 26)
+	var short := extent.y < 360.0
+	var edge := 8 if compact else 18
+	for side in ["margin_left", "margin_right", "margin_top", "margin_bottom"]:
+		_dock_margin.add_theme_constant_override(side, edge)
+	panel.custom_minimum_size.x = minf(760.0, maxf(1.0, extent.x - edge * 2.0))
+	for side in [SIDE_LEFT, SIDE_RIGHT]:
+		_panel_style.set_content_margin(side, 12.0 if compact else 20.0)
+	for side in [SIDE_TOP, SIDE_BOTTOM]:
+		_panel_style.set_content_margin(side, 7.0 if short else (10.0 if compact else 14.0))
+	_rows.add_theme_constant_override("separation", 3 if short else (5 if compact else 8))
+	mode_label.add_theme_font_size_override("font_size", 11 if compact else 13)
+	progress_label.add_theme_font_size_override("font_size", 11 if compact else 13)
+	title_label.add_theme_font_size_override("font_size", 19 if short else (22 if compact else 26))
+	body_label.custom_minimum_size.y = 20 if short else (32 if compact else 44)
 	body_label.add_theme_font_size_override("font_size", 17 if compact else 21)
 	reference_label.add_theme_font_size_override("font_size", 12 if compact else 14)
 	for button in [close_button, continue_button]:
@@ -156,6 +177,27 @@ func _clear_play_input() -> void:
 func _render_line() -> void:
 	title_label.text = current.speaker_name
 	body_label.text = current.line_text(line_index)
+	# Existing author tags distinguish speech, narration and reflection.
+	# Keep the body verbatim; change only the UI metadata so an explicit
+	# Christian reflection is not visually attributed to David or Salomon.
+	mode_label.text = "DIALOGUE IMAGINÉ · FICTION PÉDAGOGIQUE"
+	if String(current.dialogue_id).begins_with("psalm_"):
+		mode_label.text = "MÉDITATION · HORS RÉCIT"
+	elif body_label.text.begins_with("[Réflexion chrétienne]"):
+		mode_label.text = "RÉFLEXION CHRÉTIENNE · HORS RÉCIT"
+		title_label.text = "Réflexion chrétienne"
+	elif body_label.text.begins_with("[Réflexion]"):
+		mode_label.text = "RÉFLEXION · PÉDAGOGIQUE"
+		title_label.text = "Réflexion"
+	elif body_label.text.begins_with("[Récit]"):
+		mode_label.text = "RÉCIT · PARAPHRASE"
+		title_label.text = "Récit"
+	elif body_label.text.begins_with("[Mission imaginée]"):
+		mode_label.text = "MISSION · FICTION PÉDAGOGIQUE"
+		title_label.text = "Mission imaginée"
+	elif body_label.text.begins_with("[Activité imaginée]"):
+		mode_label.text = "ACTIVITÉ · FICTION PÉDAGOGIQUE"
+		title_label.text = "Activité imaginée"
 	progress_label.text = "%d / %d" % [line_index + 1, current.line_count()]
 	reference_label.visible = not current.biblical_reference.strip_edges().is_empty()
 	reference_label.text = "Repère biblique (hors dialogue) : " + current.biblical_reference

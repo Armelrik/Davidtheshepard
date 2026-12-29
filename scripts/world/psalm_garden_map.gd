@@ -57,6 +57,7 @@ func _ready() -> void:
 	basin_surface.hide()
 	# Water jar stands on a low stone apron.
 	G.box(self,Vector3(-7,0.14,-10.25),Vector3(2.25,0.28,1.1),STONE,true)
+	preload("res://scripts/world/court_craft_detail.gd").install(self, "psalm")
 
 func water_tree() -> void:
 	if watered: return

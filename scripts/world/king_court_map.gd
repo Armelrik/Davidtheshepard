@@ -73,6 +73,7 @@ func _ready() -> void:
 	for side in [-1,1]:
 		for i in range(4):
 			G.sph(self,Vector3(29.0*side,-1.5,-18.0+i*12),Vector3(10,6,14),GREEN)
+	preload("res://scripts/world/court_craft_detail.gd").install(self, "king")
 
 func _column(pos: Vector3) -> void:
 	G.box(self,pos+Vector3(0,0.18,0),Vector3(0.88,0.36,0.88),STONE,true)

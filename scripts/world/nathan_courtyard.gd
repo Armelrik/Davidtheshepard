@@ -66,6 +66,7 @@ func _ready() -> void:
 		for z in [-16.0,16.0]:
 			G.cylinder(self,Vector3(x,0.40,z),0.33,0.44,0.8,Color("#9a8072"),9)
 			G.sph(self,Vector3(x,1.00,z),Vector3(0.88,0.8,0.88),SAGE)
+	preload("res://scripts/world/court_craft_detail.gd").install(self, "nathan")
 
 func _tree(at: Vector3) -> void:
 	G.cylinder(self,at+Vector3(0,0.87,0),0.18,0.29,1.74,WOOD,8)

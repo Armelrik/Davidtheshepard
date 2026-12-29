@@ -70,6 +70,7 @@ func _ready() -> void:
 	G.cylinder(meal,Vector3(0.95,0.25,0),0.23,0.31,0.48,CLAY,12)
 	G.cylinder(meal,Vector3(0.95,0.52,0),0.12,0.16,0.16,CLAY,12)
 	meal.hide()
+	preload("res://scripts/world/court_craft_detail.gd").install(self, "hospitality")
 
 func clear_path() -> void:
 	if cleared:

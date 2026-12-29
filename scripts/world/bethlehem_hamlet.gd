@@ -39,6 +39,7 @@ func _ready() -> void:
 	_build_courtyard_props()
 	_build_rooftop_activity()
 	_build_market_produce()
+	preload("res://scripts/world/court_craft_detail.gd").install(self, "bethlehem")
 
 func _process(delta: float) -> void:
 	# Wind movement is bounded, cosmetic and inherits normal game pause.
