@@ -39,6 +39,39 @@ var _walking := false
 var _step := 0.0
 var _idle := 0.0
 var _walk_blend := 0.0
+var _head_pivot: Node3D
+var _placeholder_expression: PlaceholderExpression
+
+# Keep only the original head pivot alive while the modal freezes gameplay.
+# No change to arms, feet, root transforms or custom visual_override models.
+class PlaceholderExpression extends Node:
+	var head: Node3D
+	var presenter: DialoguePresenter
+	var data: DialogueData
+	var selected := false
+	var _last_line := -1
+	var _elapsed := 0.0
+
+	func _ready() -> void:
+		process_mode = Node.PROCESS_MODE_ALWAYS
+
+	func clear() -> void:
+		selected = false
+		_last_line = -1
+		if is_instance_valid(head):
+			head.rotation.x = 0.0
+
+	func _process(delta: float) -> void:
+		if not selected or not is_instance_valid(head) or not is_instance_valid(presenter) or not get_tree().paused or not presenter.is_active() or presenter.current != data:
+			clear()
+			return
+		if not is_finite(delta) or delta <= 0.0:
+			return
+		if _last_line != presenter.line_index:
+			_last_line = presenter.line_index
+			_elapsed = 0.0
+		_elapsed = minf(NPCVisual.NOD_SECONDS, _elapsed + delta)
+		head.rotation.x = NPCVisual.acknowledgement(_elapsed)
 
 func _ready() -> void:
 	add_to_group(Interaction.TARGET_GROUP)
@@ -111,6 +144,7 @@ func _try_character_model() -> bool:
 	driver.call_animation = &""
 	driver.presenter = presenter
 	driver.dialogue_resource = dialogue_resource
+	driver.requires_dialogue_selection = true
 	_visual.add_child(driver)
 	if not driver.is_active():
 		_visual.remove_child(driver)
@@ -132,7 +166,25 @@ func can_interact(candidate: Node3D) -> bool:
 func interact(candidate: Node3D) -> bool:
 	if not can_interact(candidate):
 		return false
-	return presenter.open_dialogue(dialogue_resource)
+	if not presenter.open_dialogue(dialogue_resource):
+		return false
+	# This actor alone owns the gesture, even if another NPC uses the same
+	# dialogue resource. The presenter still owns all pause and dialogue state.
+	if not presenter.dialogue_closed.is_connected(_on_dialogue_closed):
+		presenter.dialogue_closed.connect(_on_dialogue_closed)
+	if has_rigged_visual():
+		_rigged.select_for_dialogue()
+	if is_instance_valid(_placeholder_expression):
+		_placeholder_expression.presenter = presenter
+		_placeholder_expression.data = dialogue_resource
+		_placeholder_expression.selected = true
+	return true
+
+func _on_dialogue_closed(_id: StringName, _completed: bool) -> void:
+	if has_rigged_visual():
+		_rigged.deselect_dialogue()
+	if is_instance_valid(_placeholder_expression):
+		_placeholder_expression.clear()
 
 ## Read-only routine status for the integration and tests.
 func routine_is_valid() -> bool:
@@ -246,11 +298,19 @@ func _build_placeholder() -> void:
 	var hair := Color("#6a5a46") if elder else Color("#453a2d")
 	Geometry.cylinder(_visual, Vector3(0, 0.98, 0), 0.29, 0.43, 1.27, robe, 10)
 	Geometry.cylinder(_visual, Vector3(0, 1.09, 0), 0.33, 0.35, 0.11, accent, 10)
-	Geometry.sph(_visual, Vector3(0, 1.79, 0), Vector3(0.55,0.65,0.52), skin)
-	Geometry.sph(_visual, Vector3(0, 2.01,-0.01), Vector3(0.57,0.28,0.54), hair)
-	Geometry.sph(_visual, Vector3(0, 1.77,0.26), Vector3(0.12,0.14,0.12), skin.lightened(0.06))
+	_head_pivot = Node3D.new()
+	_head_pivot.name = "HeadPivot"
+	_head_pivot.position = Vector3(0, 1.62, 0)
+	_visual.add_child(_head_pivot)
+	Geometry.sph(_head_pivot, Vector3(0, 0.17, 0), Vector3(0.55,0.65,0.52), skin)
+	Geometry.sph(_head_pivot, Vector3(0, 0.39,-0.01), Vector3(0.57,0.28,0.54), hair)
+	Geometry.sph(_head_pivot, Vector3(0, 0.15,0.26), Vector3(0.12,0.14,0.12), skin.lightened(0.06))
 	if elder:
-		Geometry.sph(_visual, Vector3(0, 1.58,0.19), Vector3(0.45,0.32,0.27), hair)
+		Geometry.sph(_head_pivot, Vector3(0, -0.04,0.19), Vector3(0.45,0.32,0.27), hair)
+	_placeholder_expression = PlaceholderExpression.new()
+	_placeholder_expression.name = "DialogueExpression"
+	_placeholder_expression.head = _head_pivot
+	_visual.add_child(_placeholder_expression)
 	for side in [-1, 1]:
 		var arm_pivot := Node3D.new()
 		arm_pivot.position = Vector3(side * 0.31, 1.42, 0)
@@ -261,5 +321,5 @@ func _build_placeholder() -> void:
 		var arm := Geometry.cylinder(arm_pivot, Vector3(side * 0.09,-0.30,0.04), 0.095, 0.08, 0.53, skin, 7)
 		arm.rotation.z = side * 0.17
 		Geometry.sph(arm_pivot, Vector3(side * 0.13,-0.56,0.05), Vector3(0.19,0.24,0.18), skin)
-		Geometry.sph(_visual, Vector3(side * 0.105,1.83,0.23), Vector3(0.075,0.075,0.042), Color("#302b22"))
+		Geometry.sph(_head_pivot, Vector3(side * 0.105,0.21,0.23), Vector3(0.075,0.075,0.042), Color("#302b22"))
 		_feet.append(Geometry.box(_visual, Vector3(side * 0.16,0.12,0.02), Vector3(0.21,0.22,0.39), Color("#67503b")))

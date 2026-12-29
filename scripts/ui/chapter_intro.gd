@@ -35,6 +35,13 @@ var _elapsed := 0.0
 var _finished := false
 var _rows: VBoxContainer
 var _style: StyleBoxFlat
+var preview_button: Button
+var _preview := Callable()
+var _preview_touch := -1
+
+func enable_preview(action: Callable) -> void:
+	if not is_inside_tree():
+		_preview = action
 
 ## Configure before insertion. Invalid chapter IDs do not display a title card.
 func configure(chapter_number: int) -> bool:
@@ -93,6 +100,21 @@ func _ready() -> void:
 	reflection_label = _label(REFLECTIONS[_chapter][1], Color("#f1f5f2"))
 	_rows.add_child(virtue_label)
 	_rows.add_child(reflection_label)
+	if _preview.is_valid():
+		preview_button = Button.new()
+		preview_button.text = "Découvrir le lieu  ·  V"
+		preview_button.focus_mode = Control.FOCUS_NONE
+		preview_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		var button_style := StyleBoxFlat.new()
+		button_style.bg_color = Color("#35574f")
+		button_style.border_color = Color("#a6c3b9")
+		button_style.set_border_width_all(1)
+		button_style.set_corner_radius_all(8)
+		for edge in [SIDE_LEFT, SIDE_RIGHT]:
+			button_style.set_content_margin(edge, 12.0)
+		preview_button.add_theme_stylebox_override("normal", button_style)
+		_rows.add_child(preview_button)
+		preview_button.pressed.connect(_request_preview)
 	root.resized.connect(_layout)
 	_layout()
 
@@ -121,6 +143,9 @@ func _layout() -> void:
 	reference_label.add_theme_font_size_override("font_size", 11 if short else (12 if compact else 16))
 	virtue_label.add_theme_font_size_override("font_size", 11 if short else (12 if compact else 15))
 	reflection_label.add_theme_font_size_override("font_size", 12 if short else (14 if compact else 18))
+	if is_instance_valid(preview_button):
+		preview_button.custom_minimum_size.y = 31 if short else 44
+		preview_button.add_theme_font_size_override("font_size", 13 if compact else 16)
 
 func _process(delta: float) -> void:
 	_elapsed += maxf(0.0, delta)
@@ -130,6 +155,30 @@ func _process(delta: float) -> void:
 	var alpha_in := smoothstep(0.0, FADE_IN, _elapsed)
 	var alpha_out := 1.0 - smoothstep(DURATION - FADE_OUT, DURATION, _elapsed)
 	root.modulate.a = minf(alpha_in, alpha_out)
+
+func _request_preview() -> void:
+	if _finished or not _preview.is_valid() or not is_inside_tree() or get_tree().paused or _elapsed < 0.3:
+		return
+	if _preview.call() == true:
+		skip()
+
+func _input(event: InputEvent) -> void:
+	if _finished or not is_instance_valid(preview_button) or _elapsed < 0.3 or get_tree().paused:
+		return
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_V:
+		get_viewport().set_input_as_handled()
+		_request_preview()
+	elif event is InputEventScreenTouch:
+		if event.pressed and not event.canceled and _preview_touch == -1 and preview_button.get_global_rect().has_point(event.position):
+			_preview_touch = event.index
+			get_viewport().set_input_as_handled()
+		elif event.index == _preview_touch and (not event.pressed or event.canceled):
+			_preview_touch = -1
+			get_viewport().set_input_as_handled()
+			if not event.canceled and preview_button.get_global_rect().has_point(event.position):
+				_request_preview()
+	elif event is InputEventScreenDrag and event.index == _preview_touch:
+		get_viewport().set_input_as_handled()
 
 func is_showing() -> bool:
 	return is_instance_valid(root) and root.visible and not _finished

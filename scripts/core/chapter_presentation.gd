@@ -1,6 +1,7 @@
 extends RefCounted
 ## Composition only; no gameplay, persistence or access authority.
 const Intro := preload("res://scripts/ui/chapter_intro.gd")
+const Cinematic := preload("res://scripts/ui/chapter_cinematic.gd")
 const EnvironmentAudio := preload("res://scripts/audio/environment_audio.gd")
 
 static func install(chapter: Node, actor: CharacterBody3D, chapter_number: int) -> bool:
@@ -15,6 +16,16 @@ static func install(chapter: Node, actor: CharacterBody3D, chapter_number: int) 
 	var intro := Intro.new()
 	intro.name = "ChapterIntro"
 	if intro.configure(chapter_number):
+		var camera := chapter.get_viewport().get_camera_3d()
+		if chapter is Node3D and is_instance_valid(camera) and chapter.is_ancestor_of(camera):
+			var cinematic := Cinematic.new()
+			cinematic.name = "ChapterCinematic"
+			if cinematic.configure(chapter, camera, chapter_number):
+				intro.enable_preview(cinematic.start)
+				chapter.add_child(intro)
+				chapter.add_child(cinematic)
+				return true
+			cinematic.free()
 		chapter.add_child(intro)
 	else:
 		intro.free()

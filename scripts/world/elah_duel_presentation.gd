@@ -8,12 +8,16 @@ const WINDUP := 0.72
 const FLIGHT := 0.60
 const FALL := 1.45
 const MISS := 0.42
+const VICTORY_HOLD := 0.95
+const WIDE_FOV := 52.0
+const VICTORY_FOV := 49.0
 
 var actor: CharacterBody3D
 var giant: Node3D
 var follow_camera: Camera3D
 var playing := false
 var visible_flight := false
+var victory_hold := false
 var _active := false
 var _elapsed := 0.0
 var _result := false
@@ -37,7 +41,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_shot_camera = Camera3D.new()
 	_shot_camera.name = "DuelCamera"
-	_shot_camera.fov = 52.0
+	_shot_camera.fov = WIDE_FOV
 	add_child(_shot_camera)
 	_shot_camera.current = false
 	_sling = Node3D.new()
@@ -61,6 +65,7 @@ func begin() -> void:
 	if _active:
 		return
 	_active = true
+	_shot_camera.fov = WIDE_FOV
 	_visual = actor.get_node("Visual") as Node3D
 	var aim := giant.global_position - actor.global_position
 	if Vector2(aim.x, aim.z).length_squared() > 0.001:
@@ -82,6 +87,8 @@ func throw(success: bool, strength: float) -> void:
 	_result = success
 	_strength = strength
 	_elapsed = 0.0
+	victory_hold = false
+	_shot_camera.fov = WIDE_FOV
 	_orb.hide()
 	visible_flight = false
 	_sling.show()
@@ -157,18 +164,28 @@ func _process(delta: float) -> void:
 	visible_flight = false
 	var reaction := (_elapsed - WINDUP - FLIGHT) / (FALL if _result else MISS)
 	if _result:
-		giant.animate_defeat(reaction)
+		# A brief quiet tableau: both characters stay framed, the camera
+		# gently closes in, and the chapter waits before recording completion.
+		var hold_time := maxf(0.0, _elapsed - WINDUP - FLIGHT - FALL)
+		victory_hold = reaction >= 1.0
+		_shot_camera.fov = lerpf(WIDE_FOV, VICTORY_FOV, smoothstep(0.0, VICTORY_HOLD, hold_time))
+		giant.animate_defeat(minf(reaction, 0.99) if hold_time < VICTORY_HOLD else 1.0)
+		if reaction < 1.0 or hold_time < VICTORY_HOLD:
+			return
 	else:
 		giant.react_miss(reaction)
-	if reaction >= 1.0:
-		playing = false
-		if not _result:
-			giant.reset_reaction()
-		finished.emit()
+		if reaction < 1.0:
+			return
+		giant.reset_reaction()
+	playing = false
+	victory_hold = false
+	finished.emit()
 
 func end() -> void:
 	playing = false
 	visible_flight = false
+	victory_hold = false
+	_shot_camera.fov = WIDE_FOV
 	_active = false
 	_orb.hide()
 	_sling.hide()

@@ -1,0 +1,109 @@
+name: Windows preview — Sprint 20
+on:
+  push:
+    branches:
+      - "preview/sprint-20-journey"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  export-windows:
+    name: Export Windows x64
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GODOT_VERSION: "4.8"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot and matching Windows export templates
+        shell: bash
+        run: |
+          set -euo pipefail
+          url="https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable"
+          engine="Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          templates="Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          curl --fail --location --retry 3 "$url/$engine" -o "$RUNNER_TEMP/$engine"
+          unzip -q "$RUNNER_TEMP/$engine" -d "$RUNNER_TEMP/godot"
+          godot="$RUNNER_TEMP/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64"
+          chmod +x "$godot"
+          "$godot" --version
+          echo "GODOT=$godot" >> "$GITHUB_ENV"
+          curl --fail --location --retry 3 "$url/$templates" -o "$RUNNER_TEMP/$templates"
+          template_dir="$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
+          mkdir -p "$template_dir"
+          unzip -jo "$RUNNER_TEMP/$templates" 'templates/windows_release_x86_64.exe' 'templates/windows_debug_x86_64.exe' -d "$template_dir"
+          test -s "$template_dir/windows_release_x86_64.exe"
+      - name: Test Sprint 20
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            bash tests/run.sh
+          } 2>&1 | tee preview-validation.log
+          if grep -Eq 'SCRIPT ERROR:|Parse Error:|FAIL:' preview-validation.log; then exit 1; fi
+      - name: Export standalone Windows executable
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p export/windows
+          "$GODOT" --headless --path . --export-release "Windows Desktop" export/windows/David_le_Berger.exe 2>&1 | tee export-windows.log
+          if grep -Eq 'ERROR:|Parse Error:|FAIL:' export-windows.log; then exit 1; fi
+          test -s export/windows/David_le_Berger.exe
+          file export/windows/David_le_Berger.exe
+          python3 - <<'PY'
+          import pathlib,struct
+          p=pathlib.Path("export/windows/David_le_Berger.exe")
+          with p.open("rb") as f:
+              assert f.read(2)==b"MZ", "Missing DOS header"
+              f.seek(0x3c)
+              offset=struct.unpack("<I", f.read(4))[0]
+              f.seek(offset)
+              assert f.read(4)==b"PE\0\0", "Missing PE header"
+              assert struct.unpack("<H",f.read(2))[0]==0x8664,"Not Windows x64"
+          print("Windows PE x64:",p.stat().st_size,"bytes")
+          PY
+          cp docs/SPRINT20_PREVIEW.md export/windows/LIRE_MOI.txt
+          (cd export/windows && sha256sum David_le_Berger.exe > SHA256.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: David_le_Berger_Windows_Sprint20_x64
+          path: export/windows/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-preview-build-logs
+          path: |
+            preview-validation.log
+            export-windows.log
+          if-no-files-found: ignore
+  boot-windows:
+    name: Boot exported executable on Windows
+    needs: export-windows
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: David_le_Berger_Windows_Sprint20_x64
+          path: preview
+      - name: Start actual Windows executable headless
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $exe = (Resolve-Path 'preview/David_le_Berger.exe').Path
+          $log = Join-Path $PWD 'windows-boot.log'
+          $process = Start-Process -FilePath $exe -ArgumentList @('--headless','--quit-after','120','--log-file',"`"$log`"") -PassThru
+          if (-not $process.WaitForExit(60000)) { $process.Kill(); throw "Windows preview did not exit" }
+          if ($process.ExitCode -ne 0) { throw "Windows preview exited with $($process.ExitCode)" }
+          if (-not (Test-Path $log)) { throw "No Windows engine log" }
+          Get-Content $log
+          if (Select-String -Path $log -Pattern 'SCRIPT ERROR:|Parse Error:|ERROR:' -Quiet) { throw "Windows engine errors found" }
+          Write-Host "WINDOWS BOOT OK"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-preview-boot-log
+          path: windows-boot.log
+          if-no-files-found: ignore

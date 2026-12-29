@@ -146,3 +146,10 @@ bruitages de pas moins intrusifs et duel arcade avec mise en scène non graphiqu
 Voir [préversion Sprint 19](docs/SPRINT19_PREVIEW.md). La branche
 `preview/sprint-19-gameplay` prépare Windows, Web et captures sans publication
 automatique. Validation humaine obligatoire.
+
+### Sprint 20 — Le chemin de David
+Parcours visuel des cinq chapitres, découverte cinématographique facultative,
+réactions des personnages et tableau final du duel. Voir
+[préversion Sprint 20](docs/SPRINT20_PREVIEW.md). La branche empilée
+`preview/sprint-20-journey` exporte Windows, Web et captures sans publication
+automatique. Validation humaine des Sprints 19 et 20 requise.
