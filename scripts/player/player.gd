@@ -5,11 +5,14 @@ signal flock_called(origin: Vector3)
 const Interaction = preload("res://scripts/player/interaction.gd")
 
 @export var speed := 6.5
+## Visual only: 0 shepherd, 1 king, 2 elder. Set before entering the scene.
+@export_range(0, 2, 1) var life_stage := 0
 var view_yaw := 0.0
 @onready var visual: Node3D = $Visual
 @onready var interaction: Node3D = $Interaction
 
 func _ready() -> void:
+	visual.set_life_stage(life_stage)
 	interaction.target_interacted.connect(_on_target_interacted)
 
 func _on_target_interacted(target: Node3D) -> void:

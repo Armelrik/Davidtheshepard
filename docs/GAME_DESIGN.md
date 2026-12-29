@@ -73,3 +73,10 @@ Les références néotestamentaires ne sont pas mises dans la bouche de David.
 10. **Nathan et David** : écouter la parabole, examiner les scènes symboliques, reconnaître la faute et ses conséquences. L'abus de pouvoir est rapporté, jamais incarné en gameplay ; le choix de dialogue permet de réfléchir, sans score religieux.
 11. **Un cœur renouvelé** : jardin contemplatif, haltes de réflexion tirées du Psaume 51 et geste de soin distinct. Aucun rituel ni action ne déverrouille le pardon divin ; le chapitre suit une progression ludique, non spirituelle.
 12. **David transmet à Salomon** : préparation de matériaux et transmission d'un plan pour illustrer l'héritage et la responsabilité. David ne construit pas le temple ; les activités sont une adaptation de 1 Chroniques 28–29.
+
+### Sprint 24 — Identité et progression visuelle (préversion)
+Le même David évolue visuellement au cours de l'aventure : jeune berger et
+serviteur (1–7), roi (8–11), David vieillissant (12). Les stades sont des
+interprétations artistiques et non des âges historiques mesurés. Les personnages
+récurrents gardent une identité visuelle cohérente. Les expressions sont des
+gestes discrets qui accompagnent les dialogues, sans influencer les choix.

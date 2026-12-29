@@ -173,3 +173,9 @@ et David transmet à Salomon. La carte et les sauvegardes passent à douze chapi
 Les versions 1 à 5 restent lisibles ; les nouvelles écritures utilisent le schéma 6.
 Voir [préversion Sprint 23](docs/SPRINT23_PREVIEW.md). La branche
 `preview/sprint-23-legacy` prépare les exports Windows et Web, sans publication automatique.
+
+### Sprint 24 — Identité des personnages
+Les douze chapitres utilisent désormais une direction visuelle adaptée aux
+stades de vie de David, avec un casting différencié et des réactions de dialogue.
+Voir [préversion Sprint 24](docs/SPRINT24_PREVIEW.md). Les modèles CC0 existants
+sont conservés ; la progression et le moteur de jeu restent inchangés.

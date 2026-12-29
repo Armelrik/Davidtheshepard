@@ -44,6 +44,7 @@ var save_failed := false
 func _ready() -> void:
 	Controls.install()
 	player = Player.instantiate()
+	player.life_stage = 2
 	player.position = Vector3(0,0.1,17)
 	add_child(player)
 	camera = CameraController.new()

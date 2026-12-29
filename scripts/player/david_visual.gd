@@ -3,6 +3,7 @@ extends Node3D
 ## The player and chapter keep all movement, collision and recruitment authority.
 
 const RiggedVisualDriver := preload("res://scripts/player/rigged_visual_driver.gd")
+const DavidLifeStage := preload("res://scripts/player/david_life_stage.gd")
 
 const CALL_DURATION := 0.85
 const PICKUP_DURATION := 0.68
@@ -29,6 +30,9 @@ var _call_left := 0.0
 var _pickup_left := 0.0
 var _pulse_material: StandardMaterial3D
 var _using_external_model := false
+## Public cosmetic stage for chapter integration and verification.
+var life_stage := DavidLifeStage.YOUNG
+var _life_stage_visual := DavidLifeStage.new()
 
 func _ready() -> void:
 	# A unique material per instance avoids cross-instance cue alpha changes.
@@ -36,6 +40,11 @@ func _ready() -> void:
 	call_pulse.material_override = _pulse_material
 	call_pulse.hide()
 	_sync_fallback()
+
+func set_life_stage(value: int) -> void:
+	life_stage = clampi(value, DavidLifeStage.YOUNG, DavidLifeStage.ELDER)
+	if is_node_ready():
+		_life_stage_visual.sync(model_driver, self, life_stage)
 
 func play_call() -> void:
 	_pickup_left = 0.0
@@ -118,6 +127,8 @@ func update_pose(delta: float, planar_speed: float, nominal_speed: float) -> voi
 	head.rotation.x = lerpf(head.rotation.x, -0.16, pickup_blend)
 
 func _sync_fallback() -> void:
+	# Cheap no-op unless a stage or mount changes. Also handles rebuilds.
+	_life_stage_visual.sync(model_driver, self, life_stage)
 	var active := model_driver.is_active()
 	model_driver.visible = active
 	if active == _using_external_model:

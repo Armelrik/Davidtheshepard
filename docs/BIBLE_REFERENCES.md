@@ -78,3 +78,9 @@ Relecture biblique et théologique par Armel avant fusion/publication.
 - **Chapitre 10, 2 Samuel 11–12:1–13 :** David abuse de son pouvoir, fait du tort à Bath-Shéba et provoque la mort d'Urie. Nathan lui présente la parabole de la brebis et le confronte ; David reconnaît sa faute. Les événements graves sont racontés sobrement, non rejoués. Les panneaux interactifs et les réponses sont une adaptation pédagogique, pas le texte de la Bible. Le récit comporte aussi des conséquences que le jeu ne prétend pas toutes représenter.
 - **Chapitre 11, Psaume 51 :** une méditation inspirée de la demande de pardon et d'un esprit renouvelé. Le jardin, les stations et les gestes de soin sont imaginés ; ni activités, ni réponses, ni accomplissement ne produisent ou achètent le pardon de Dieu. Aucune mesure de foi, ni injonction à dévoiler une faute personnelle.
 - **Chapitre 12, 1 Chroniques 28–29 ; 1 Rois 2:1–4 :** David transmet à Salomon sa responsabilité et prépare le projet du temple ; Salomon le construira ensuite. Les activités de collecte et la cour sont imaginées. L'application chrétienne éventuelle distingue clairement David, homme faillible, de Jésus, hors dialogue historique.
+
+## Sprint 24 — Personnages et stades de vie
+Les chapitres suivent des ellipses narratives ; le design visuel n'est pas une
+reconstitution de l'apparence ou de l'âge précis des personnages. Les couleurs,
+vêtements et accessoires sont des choix artistiques. Le vieillissement ne
+modifie pas la valeur, la capacité spirituelle ou le fonctionnement du personnage.

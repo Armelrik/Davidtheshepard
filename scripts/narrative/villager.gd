@@ -7,6 +7,7 @@ const Interaction = preload("res://scripts/player/interaction.gd")
 const MobileControls = preload("res://scripts/ui/mobile_controls.gd")
 const NavigationMap := preload("res://scripts/animals/obstacle_navigation.gd")
 const NPCVisual := preload("res://scripts/narrative/npc_rigged_visual.gd")
+const CastStyle := preload("res://scripts/narrative/npc_cast_style.gd")
 const CHARACTER_MODELS := "res://assets/models/quaternius/"
 const WALK_SPEED := 1.25
 const STOP_RADIUS := 4.0
@@ -41,6 +42,7 @@ var _idle := 0.0
 var _walk_blend := 0.0
 var _head_pivot: Node3D
 var _placeholder_expression: PlaceholderExpression
+var _cast_role: StringName = &""
 
 # Keep only the original head pivot alive while the modal freezes gameplay.
 # No change to arms, feet, root transforms or custom visual_override models.
@@ -74,6 +76,9 @@ class PlaceholderExpression extends Node:
 		head.rotation.x = NPCVisual.acknowledgement(_elapsed)
 
 func _ready() -> void:
+	# Lock the identity before the first scene import; later dialogue IDs may
+	# change (chapter conclusions) without physically recasting the character.
+	_cast_role = _resolve_cast_role()
 	add_to_group(Interaction.TARGET_GROUP)
 	_visual = Node3D.new()
 	_visual.name = "Visual"
@@ -98,22 +103,18 @@ func _ready() -> void:
 				actor = child
 				break
 
-## Role-based model path, independent of translated dialogue line contents.
-## Stable dialogue IDs take precedence over localized speaker names.
-func character_model_path() -> String:
+## Stable role independent of changes to the current dialogue page or text.
+func _resolve_cast_role() -> StringName:
 	if dialogue_resource == null:
-		return CHARACTER_MODELS + "Villager.glb"
-	var id := String(dialogue_resource.dialogue_id).to_lower()
-	var speaker := dialogue_resource.speaker_name.strip_edges().to_lower()
-	if id.begins_with("jesse_") or speaker == "isaï":
-		return CHARACTER_MODELS + "Isaie.glb"
-	if id.begins_with("samuel_") or speaker == "samuel":
-		return CHARACTER_MODELS + "Samuel.glb"
-	if id.begins_with("brother_") or speaker == "un frère":
-		return CHARACTER_MODELS + "Brother.glb"
-	if "villageoise" in speaker or speaker in ["la potière", "la voisine"]:
-		return CHARACTER_MODELS + "Villageoise.glb"
-	return CHARACTER_MODELS + "Villager.glb"
+		return &"villager"
+	return CastStyle.role_for(dialogue_resource.dialogue_id, dialogue_resource.speaker_name)
+
+func character_role() -> StringName:
+	return _cast_role if not _cast_role.is_empty() else _resolve_cast_role()
+
+## Only the approved local cast is eligible for story tailoring.
+func character_model_path() -> String:
+	return CastStyle.model_path(character_role())
 
 func has_rigged_visual() -> bool:
 	return is_instance_valid(_rigged) and _rigged.is_active()
@@ -151,6 +152,7 @@ func _try_character_model() -> bool:
 		driver.queue_free()
 		return false
 	_rigged = driver
+	CastStyle.apply(driver._mount, character_role())
 	return true
 
 func can_interact(candidate: Node3D) -> bool:
@@ -293,7 +295,7 @@ func _build_placeholder() -> void:
 	# approved rigged model without changing interaction or dialogue identity.
 	var elder := dialogue_resource != null and dialogue_resource.dialogue_id == &"jesse_greeting"
 	var skin := Color("#b17c56")
-	var robe := Color("#c4a26a") if elder else Color("#b76d43")
+	var robe := CastStyle.fallback_fabric(character_role(), Color("#c4a26a") if elder else Color("#b76d43"))
 	var accent := Color("#69533d") if elder else Color("#547a74")
 	var hair := Color("#6a5a46") if elder else Color("#453a2d")
 	Geometry.cylinder(_visual, Vector3(0, 0.98, 0), 0.29, 0.43, 1.27, robe, 10)
